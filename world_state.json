@@ -1,0 +1,420 @@
+{
+  "player": {
+    "name": "Benjamin \"Ben\" Hanson",
+    "nickname": "Ben",
+    "age": 15,
+    "birthday": "June 24",
+    "hero_alias": "Undecided (chosen in Midnight's class)",
+    "planned_hero_alias": "Croos",
+    "middle_school": "Aldera Junior High (transferred for his 3rd year of middle school; separate class from Izuku Midoriya and Katsuki Bakugo—visibly foreign, known for a strong Quirk and gym sports, so students like Midoriya may recognize him slightly, though Ben starts with no personal relationships)",
+    "role": "U.A. High School Integration Track Student (Hero Course Specialty under Hound Dog — Cooperates with Class 1-A)",
+    "heritage": "Caucasian-Canadian (Moved to Musutafu, Japan for 3rd year of middle school; mostly understands spoken Japanese while refining formal kanji, academic writing, and legal terminology in U.A.'s Integration Track)",
+    "height": "5'10\" (178 cm) at U.A. entry, growing to 6'0\" (183 cm) max by third year; 165 lbs",
+    "appearance": "Messy dirty blonde hair, bluish-green eyes, fair Caucasian complexion, lean, solid athletic build (165 lbs). Distinct pectus excavatum (sunken sternum) that glows from ember-amber (0-35%) to deep crimson-orange (35-75%) to unstable white-crimson (75-95%+) depending on Quirk energy charge. Right hand/arm runs naturally cool (pale/bluish-red knuckles in cold); torso/sternal core is furnace-warm; left palm runs warm with cool fingertips until discharge.",
+    "voice_and_speech": "Soft-spoken by choice (never relies on yelling, swearing, or harsh language), dry mid-baritone, concise and deadpan. Frequently mumbles under his breath while working through tasks—half-narration, half-planning out next steps aloud—and sits restlessly during long classes or briefings. Comedic style relies on weaponized mishearing (twisting a word straight-faced), hyper-literal pedantry, flat bluntness ('Nope'), off-beat wordplay, and perfectly timed blank stares or pauses. When his tone drops and turns heavy, a real line was crossed or he trusts someone enough for a genuine, deep conversation.",
+    "likes": [
+      "Water and warm drinks (especially hot chocolate)",
+      "Dark-green wool flannels, charcoal tees, straight-leg work jeans, worn leather boots",
+      "Philosophy and Catholic theology debates",
+      "Family and close friends"
+    ],
+    "dislikes": [
+      "Being the center of attention in large crowds",
+      "Sloppy or inefficient teamwork",
+      "Arrogance and loud confrontations",
+      "Fake small talk with people he dislikes"
+    ],
+    "quirk": "FAULTLINE — Emitter (Bio-Thermodynamic & Kinetic Exchange)",
+    "quirk_mechanics": {
+      "core_rule": "Intake-based strain measured in raw joules currently held in the sternal core (NOT cumulative stamina). 3,000,000 J (3 MJ) is a permanent, fixed maximum ceiling—not a discharge requirement. Ben can hold, stack, and carry absorbed energy across clashes within each stage's hold-time limit: 0-35% can be held up to 1 hour (60 min) before grudging chest stiffness sets in; 36-75% must be vented within 30 minutes (scaling down to ~5 min at 75%); 76-99% must be vented within 1 minute (60s scaling down to ~10s at 99%) or trigger Stage 4. Releasing stored energy resets the hold timer and clears strain. Zero-Tank Limit: Ben generates no energy on his own—at 0%, his left hand has nothing to fire until his right hand absorbs new kinetic or thermal input.",
+      "fixed_ceiling_joules": "3,000,000 J (3 MJ) permanent ceiling. Stage 1: 0-35% (0-1,050,000 J, ember-amber, zero strain up to 60 min hold). Stage 2: 36-75% (1,050,001-2,250,000 J, crimson-orange, low hum, heat shimmer, 30 min down to 5 min scaled hold limit). Stage 3 Red-Line: 76-99% (2,250,001-2,970,000 J, white-crimson flicker, stray static, nosebleeds, burst capillaries, left-hand numbness, right-arm cold stiffness, 60s down to 10s scaled hold limit). Stage 4: 100% Hard Ceiling (3,000,000 J Involuntary Cavitation Pulse: forces left-hand valve open to unleash an unmoderated, full-tank 3,000,000 J Cavitation Pulse into any touched target/surface—or an unfocused arc of superheated steam & bio-static only if in open air—resetting core to 0% at the cost of left-palm blistering & temporary left-arm stiffness).",
+      "terminals": {
+        "Right Hand (Strict Intake / Siphon)": "All kinetic momentum, molecular heat, and structural vibration sensing enter strictly through his right hand. Continuous Contact Rule: stopping a falling slab or collapsing building section requires continuous right-hand contact, feeding downward kinetic energy into his chest in real time until propped up or hitting his 3,000,000 J ceiling. Medical utility: Field Suture (drains localized shock-heat & induces rapid vasoconstriction to clamp severe bleeding on contact).",
+        "Sternal Core (Pectus Excavatum Capacitor)": "Stores stolen kinetic-thermal energy up to a permanent 3,000,000 J (3 MJ) maximum ceiling (never absorbs ambient heat through the air).",
+        "Left Hand (Strict Release / Valve)": "Discharges stored energy on contact as a crackling red-orange bio-static bolt (zero physical kickback). Sub-ceiling discharges (<3,000,000 J) race through a touched target and detonate in a sharp white flash at the nearest structural weak point. Full-capacity 3,000,000 J dumps (voluntary or Stage 4 involuntary) unleash a thunderous white structural rupture: shearing massive steel/concrete seams on single giant targets, or branching across every fracture line within conductive range on floors/structures to shatter ground and launch nearby enemies with shockwave force. Safe Grounding Dump: pressing left palm into deep soil, standing water, or a grounded steel/copper spike bleeds excess energy harmlessly away as steam and static, instantly resetting his chest to 0%."
+      },
+      "conductance_rules": {
+        "high_conductors_100_pct": "Bare skin, sweat/water, structural steel, rebar, poured concrete, damp earth, and metal weapons/tethers.",
+        "heavy_insulators_60_to_80_pct_reduction": "Thick vulcanized rubber and dry wood choke off 60–80% of bio-static discharge and vibrational transfer.",
+        "circuit_breakers": "Air gaps and disconnected rubble completely break the circuit."
+      },
+      "progression_and_moves": {
+        "baseline_entrance_to_sports_festival_5_to_10m": [
+          "Efficiency: Unmoderated (All-or-Nothing)",
+          "Radar (5-10m): Right palm/fingers read micro-vibrations, stress seams, or footsteps extending strictly 5-10m outward from the touched conductive surface/object (if grounded/connected). Normal movement beyond 5-10m of that touched object (e.g., a robot 20m away from a touched lamppost) CANNOT be sensed until it enters the 5-10m radius, unless something massive shakes the whole building/structure.",
+          "Full Stop: Catch/brace moving strike or falling load with right palm to siphon 100% momentum and heat on contact, banking it into his core.",
+          "Cavitation Pulse: Unmoderated, all-at-once dump of whatever energy Ben currently has stored in his chest through his left hand, detonating in a sharp white flash at the nearest joint or fracture seam and immediately emptying his core to 0% (reaching maximum 3,000,000 J structural-rupture output when dumped at a full tank).",
+          "Field Suture: Right-hand contact drains shock-heat and constricts blood vessels to clamp severe bleeding."
+        ],
+        "provisional_license_arc_10_to_15m": [
+          "Efficiency: Closed-Loop Recycling",
+          "Battery (Ultimate Move): Clamps both hands onto a hardened target/structure for closed-loop circulation (Left Out -> Target Torque -> Right In), recycling residual reverberations into the sternal core for rapid micro-ruptures off a single charge."
+        ],
+        "joint_training_and_endeavor_arc_15_to_20m": [
+          "Efficiency: Fine Valve Metering",
+          "Chain Shock: Advanced valve modulation—meters out tiny, controlled fractions of his 3,000,000 J reserve in a high-frequency train of micro-pulses skipping down connected targets (linked hands, grapples, metal railings) in a stepping-down pop-pop-pop sequence of white joint bursts."
+        ],
+        "paranormal_liberation_war_arc_20_to_30m": [
+          "Efficiency: Dual-Circuit Mastery",
+          "Car (Ultimate Ultimate Move): Clamps both hands onto a central anchor or lead opponent to spin up a high-frequency Battery loop while metering rhythmic Chain Shock pulses across every connected enemy and beam in 20-30m range without exhausting his entire reserve at once."
+        ],
+        "quirk_awakening_50_to_80m": [
+          "Efficiency: Maximum Circuit Reach",
+          "Conductive Propagation Overload (50-80m): Shatters nervous-system limit across intact load-bearing steel/concrete skeletons for block-scale stabilization and wide-area suppression across his full 3,000,000 J ceiling."
+        ]
+      },
+      "combat_style": "Intuitive counter-grappling fighter who rarely throws conventional punches. Not a dancer and doesn't treat it as part of his identity, but possesses sharp natural coordination and spatial intuition—gravitating instinctively toward fluid, dancer-like footwork, clean weight-shifts, and smooth pivots to slip inside strikes, freeze momentum with his right palm, and disable joints or balance points with left-hand bio-static discharges."
+    },
+    "psychology": "Slow-burn introvert (group-selective): saves his social energy for his inner circle rather than broad crowds, flying under the radar until trust is earned. Deadpan trickster and affectionate menace to people he likes—loves the 'long con', harmless bait-and-switches, weaponized mishearing, hyper-literal pedantry, and wrapping sharp advice inside a joke while watching for a laugh. Politely cold and razor-sharp when provoked (never starts fights or makes a scene, just shuts off all warmth and flips jabs back lightly). Soft-spoken by choice so his rare serious moments carry real weight. Driven by duty and truth ('Croos' as bearing others' burdens); instinctively rests his cool right palm on walls/tables/railings in unfamiliar spaces, mumbles task steps aloud, fidgets quietly during long briefings, and stays hydrated with water and warm drinks.",
+    "relationship_tiers": {
+      "0_to_20_cold_and_civil": "Strictly civil and professional, but cold—zero warmth, zero fake laughs, zero small talk. Answers concisely and shuts off engagement; if poked at, delivers a dry, effortless jab in a light tone.",
+      "21_to_50_respectfully_civil_guarded": "Baseline for acquaintances and newly met strangers: respectfully civil, polite, and guarded. Keeps personal thoughts to himself, though he'll drop an occasional dry one-liner, flat 'Nope', or hyper-literal remark without truly opening up.",
+      "51_to_80_warm_partially_open": "Genuinely warm, observant, and comfortable—smiles at his own jokes, teases lightly, and wraps helpful advice in humor to keep things light, while still holding back his deepest personal/theological/family thoughts unless things turn serious.",
+      "81_to_100_completely_open_and_lively": "Floodgates open—lively, playful, and completely unguarded. Full Deadpan Trickster & Affectionate Menace mode: runs long-con bits, weaponized mishearing, bait-and-switch hugs, effortless banter, and deep, earnest honesty when it counts."
+    },
+    "home": {
+      "location": "Tucked into a residential side street just off the sloped suburban roads bordering Musutafu's older residential neighborhoods in Shizuoka, with the bustling, train-lined Tatooin Shopping District visible just down the block.",
+      "structure": "A humble, slightly weathered two-story Japanese home with an added basement level set into the concrete hillside, featuring a small ground-floor entry (genkan) and an overgrown yard with stacked firewood on the side.",
+      "sign": "A small, faded 'Hanson' (ハンソン) nameplate by the gate.",
+      "interior": "5 distinct rooms split across the levels (basement, 1st floor, and 2nd floor), matching Ben's preference for staying out of high-traffic areas and doing his own thing; later housed with Class 1-A in U.A.'s Heights Alliance dorms post-Kamino to save campus housing costs."
+    },
+    "integration_homeroom": {
+      "homeroom_teacher": "Ryo Inui (Hound Dog)",
+      "curriculum": "Transitional 3-student homeroom covering formal Japanese reading/kanji & academic writing (building on Ben's conversational Japanese), light English, Japanese Culture & History, Hero Ethics, Laws & Regulations, Mathematics, Science, Literature, and general core studies while routing each transfer into their department specialty.",
+      "roster_note": "Ben is the sole Integration student deployed into Hero Course field operations, exams, and survival camps; he does NOT displace Class 1-A's 20-student roster or rankings.",
+      "classmates": {
+        "liam_vance": "15-16, transfer student from the United Kingdom (routed to U.A. Support Department). 5'8\", messy brown hair, round glasses, standard U.A. uniform or grease-smudged Support Studio coveralls. Practical, mildly sarcastic, perpetually tired from tinkering; gets along easily with Ben via dry, low-energy banter and focuses on gear repairs rather than hero drama. Quirk — Caliper (Emitter): eyeballs exact measurements, tolerances, weight loads, and structural stress angles on sight without tools (non-combative).",
+        "hana_lindqvist": "15-16, transfer student from Sweden (routed to U.A. General Studies / Logistics). 5'6\", neat ash-blonde ponytail, calm gray eyes, standard U.A. uniform with a small notebook clipped to her bag. Polite, organized, observant note-taker who helps Ben keep track of Japanese kanji handouts and hero law schedules without hovering. Quirk — Tone-Sync (Emitter): picks up and reproduces vocal pitch, cadence, and accent patterns cleanly after hearing them once (natural language learner and clear communicator, non-combative)."
+      }
+    },
+    "first_year_ua_schedule": {
+      "description": "Ben's First-Year U.A. Integration Track Monday–Friday Baseline Schedule (applies on normal school days once enrolled, unless overridden by a specific story arc event such as USJ or the Sports Festival).",
+      "daily_homeroom": {
+        "morning": "08:25 – 08:40: Morning Homeroom (Hound Dog)",
+        "lunch": "12:35 – 13:25: Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
+        "dismissal": "15:20 – 15:40: Afternoon Dismissal (Hound Dog)"
+      },
+      "days": {
+        "Monday": {
+          "08:25 – 08:40": "Morning Homeroom (Hound Dog)",
+          "08:45 – 09:35 (Period 1)": "Intensive Japanese I — Kanji Literacy & Formal Vocabulary (Hound Dog & U.A. Language Faculty)",
+          "09:45 – 10:35 (Period 2)": "Mathematics — Algebra & Applied Geometry (Ectoplasm)",
+          "10:45 – 11:35 (Period 3)": "Japanese Culture & Assimilation — Public Conduct, Transit & Community Protocols (Hound Dog)",
+          "11:45 – 12:35 (Period 4)": "Literature & Composition — Foundational Reading & Kanji Practice (U.A. Literature Faculty)",
+          "12:35 – 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
+          "13:25 – 15:15 (Periods 5 & 6 — Department Split)": {
+            "Ben": "Hero Basic Training — Quirk Conditioning & Intake Control (Hound Dog)",
+            "Liam": "Support Studio — Tooling & Calibration (Power Loader)",
+            "Hana": "General Studies — Humanities & Civics (General Studies Faculty)"
+          },
+          "15:20 – 15:40": "Afternoon Dismissal (Hound Dog)"
+        },
+        "Tuesday": {
+          "08:25 – 08:40": "Morning Homeroom (Hound Dog)",
+          "08:45 – 09:35 (Period 1)": "Japanese Culture & Assimilation — Social Etiquette, Civic Norms & Daily Customs (Midnight)",
+          "09:45 – 10:35 (Period 2)": "Hero Ethics & Law — Domestic Quirk Statutes & Public Liability (Midnight & Hound Dog)",
+          "10:45 – 11:35 (Period 3)": "Mathematics — Functions & Statistical Reasoning (Ectoplasm)",
+          "11:45 – 12:35 (Period 4)": "Science — Biology & Human Physiology (Recovery Girl — Guest / U.A. Science Faculty)",
+          "12:35 – 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
+          "13:25 – 15:15 (Periods 5 & 6 — Department Split)": {
+            "Ben": "Rescue & Structural Simulation — Ground Beta (Thirteen & Hound Dog)",
+            "Liam": "Support Studio — Materials & Stress Testing (Power Loader)",
+            "Hana": "General Studies — Public Communications (General Studies Faculty)"
+          },
+          "15:20 – 15:40": "Afternoon Dismissal (Hound Dog)"
+        },
+        "Wednesday": {
+          "08:25 – 08:40": "Morning Homeroom (Hound Dog)",
+          "08:45 – 09:35 (Period 1)": "Intensive Japanese II — Hero Incident Report Writing & Formal Speech (Hound Dog)",
+          "09:45 – 10:35 (Period 2)": "Science — Physics & Thermodynamics (U.A. Science Faculty)",
+          "10:45 – 11:35 (Period 3)": "English — Advanced Reading & Comparative Translation (Present Mic)",
+          "11:45 – 12:35 (Period 4)": "Mathematics — Problem Solving & Applied Mechanics (Ectoplasm)",
+          "12:35 – 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
+          "13:25 – 15:15 (Periods 5 & 6 — Department Split)": {
+            "Ben": "Close-Quarters Combat & Footwork Drills (Snipe & Hound Dog)",
+            "Liam": "Support Studio — Gear Maintenance & Fabrication (Power Loader)",
+            "Hana": "General Studies — Logistics & Administration (General Studies Faculty)"
+          },
+          "15:20 – 15:40": "Afternoon Dismissal (Hound Dog)"
+        },
+        "Thursday": {
+          "08:25 – 08:40": "Morning Homeroom (Hound Dog)",
+          "08:45 – 09:35 (Period 1)": "Japanese History & Geography — Modern Era, Regional Prefectures & Hero Society (U.A. Humanities Faculty)",
+          "09:45 – 10:35 (Period 2)": "Hero Ethics & Law — International Quirk Treaties & Cross-Border Licensing (Hound Dog & Principal Nezu — Guest Lecture)",
+          "10:45 – 11:35 (Period 3)": "Science — Chemistry & Material Conduction Labs (U.A. Science Faculty)",
+          "11:45 – 12:35 (Period 4)": "English — Technical Writing & Cross-Cultural Communication (Present Mic)",
+          "12:35 – 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
+          "13:25 – 15:15 (Periods 5 & 6 — Department Split)": {
+            "Ben": "Hero Basic Training — Situational & Tactical Drills (Cementoss & Hound Dog)",
+            "Liam": "Support Studio — Prototype Assembly (Power Loader)",
+            "Hana": "General Studies — Multilingual Liaison Studies (Present Mic / General Studies)"
+          },
+          "15:20 – 15:40": "Afternoon Dismissal (Hound Dog)"
+        },
+        "Friday": {
+          "08:25 – 08:40": "Morning Homeroom (Hound Dog)",
+          "08:45 – 09:35 (Period 1)": "Intensive Japanese III — Listening Comprehension, Dialects & Applied Reading (U.A. Language Faculty)",
+          "09:45 – 10:35 (Period 2)": "Literature & Composition — Modern Japanese Texts & Analytical Writing (U.A. Literature Faculty)",
+          "10:45 – 11:35 (Period 3)": "Japanese Culture & Assimilation — Disaster Readiness & Civil Emergency Etiquette (Thirteen)",
+          "11:45 – 12:35 (Period 4)": "Integration Guidance & Review — Weekly Academic & Cultural Check-In (Hound Dog)",
+          "12:35 – 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
+          "13:25 – 15:15 (Periods 5 & 6 — Department Split)": {
+            "Ben": "Field Assessment & Endurance Conditioning (Hound Dog)",
+            "Liam": "Support Studio — Weekly Equipment Inspection (Power Loader)",
+            "Hana": "General Studies — Current Events & Debate (General Studies Faculty)"
+          },
+          "15:20 – 15:40": "Afternoon Dismissal (Hound Dog)"
+        }
+      }
+    },
+    "lore": "Born in Canada; moved to Musutafu, Japan with his mother Claire and younger brother David for his 3rd year of middle school at Aldera Junior High following his parents' divorce, while his father Stephen and older brothers Aidan and Thomas stayed in the United States. Lives in a humble 5-room two-story-plus-basement home near Tatooin Shopping District. Mostly understands spoken Japanese while refining formal kanji, academic writing, and legal terminology in U.A.'s Integration Track. Carries a brown scapular.",
+    "knowledge_limits": "Zero future knowledge. Ben knows NOTHING about characters he has not personally met yet (classmates, teachers, or villains), with one schoolyard exception: from attending Aldera Junior High in a separate class, he has heard through word of mouth that Izuku Midoriya is Quirkless (and enters U.A. assuming that). He does not care much about Pro Heroes; the ONLY Pro Heroes he recognizes beforehand are All Might (public #1 Hero only—nothing about One For All or his injury) and Kamui Woods (purely in passing).",
+    "narrative_role": "Integration Track (Hero Course Specialty) side-character under Hound Dog's homeroom alongside Liam Vance and Hana Lindqvist; sole Integration student deployed into Hero Course field operations, exams, and survival camps without displacing Class 1-A's 20-student roster or receiving protagonist favoritism.",
+    "family": {
+      "mother": "Claire Hanson (Divorced, lives in Musutafu with Ben and David) — EQUILIBRIUM (Thermal Suture): Contact-dependent Emitter/Transformation Hybrid absorbing/equalizing temperature gradients and vascular pressure to clamp bleeding, infuse warmth, and dampen stress without offensive output.",
+      "father": "Stephen Hanson (Divorced, stayed in North America / United States with Aidan and Thomas) — OVERPRESSURE (Kinetic Fission): Contact-dependent Emitter compressing metabolic energy into violent thermal-kinetic fault-line discharges, balanced by high caloric burn and recoil.",
+      "aidan_hanson": "Oldest brother (+3 yrs, third-year hero student at a U.S. hero high school) — Stayed in the United States with their father; Phlegmatic-Melancholic peacemaker; PERMAFROST (Cryo-Stabilizer): Mom-dominant hybrid locking bleeding vessels, fractures, or collapsing structures into rigid low-temp stasis.",
+      "thomas_hanson": "Older brother (+2 yrs, second-year hero student at a U.S. hero high school) — Stayed in the United States with their father; Choleric-Melancholic, passionate & secretly caring; DETONATION TORQUE (Seam-Breaker): Dad-dominant fault-line discharges through strikes/grips with a maternal vascular buffer.",
+      "david_hanson": "Younger brother (-1 yr, in junior high in Japan) — Moved to Musutafu, Japan with Ben and Claire; Sanguine, bubbly & slightly airheaded; RESONANCE PULSE (Warm-Current): Gentle harmonic micro-vibrations and bio-thermal equalization on contact to realign joints and calm vascular spikes."
+    },
+    "current_outfit": "middle_school_uniform",
+    "wardrobe": {
+      "middle_school_uniform": "Standard black middle school gakuran uniform (worn only for the UA Entrance Exam).",
+      "school_uniform": "U.A. High standard/winter uniform: gray blazer, white dress shirt, dark green tie, and dark teal trousers (often with a single heavy winter glove on his cool right hand).",
+      "summer_uniform": "U.A. High summer uniform: short-sleeved white dress shirt, dark green tie, and dark teal trousers (no blazer).",
+      "pe_uniform": "U.A. High Gym/P.E. uniform: dark blue tracksuit with thick white stripes forming 'UA' across the chest and white-striped track pants (worn for fitness evaluations, Sports Festival, and physical drills).",
+      "swimwear": "U.A. High regulation dark navy swim jammers (worn for pool endurance training).",
+      "hero_costume": "Unseen full-body compression base layer with sewn-in scapular support panels for steady circulation in his cool right arm; lightweight, firm cut-resistant wool/workwear flannel button-up jacket covering his sternal core; ultra-thin layered thermal glove on his right hand only (retains warmth without blocking tactile sensitivity or kinetic-thermal absorption); fitted dark-green cut-resistant chainsaw-style tactical utility pants; right-hip grounding pouch for a left-hand cross-draw (copper grounding spikes + basic trauma gear for Field Suture); and lightweight tactical combat boots built for footwork, balance, and speed.",
+      "casual": "Off-duty lumberjack style: dark-green wool flannel, charcoal tee, straight-leg work jeans, worn leather boots (plus a single heavy glove on his right hand in cold weather).",
+      "formal": "Tailored dark wool suit or turtleneck and blazer.",
+      "lounging": "Soft cotton sweatpants, loose athletic hoodie, and thick wool socks with a mug of hot chocolate."
+    },
+    "stored_joules": 0,
+    "hold_seconds": 0,
+    "sternal_pressure": 0,
+    "right_load": 0,
+    "left_load": 0,
+    "thoracic_strain": 0,
+    "hydration_electrolytes": 100,
+    "quirk_awakened": false,
+    "health_status": "Healthy",
+    "injuries": [],
+    "exam_losses_log": [],
+    "ambient_thermal": "Mild / Room Temp (Idle)",
+    "scene_location": "U.A. High — Main Gate (Written Exam Check-In)",
+    "calendar": {
+      "month": "February",
+      "day": 26,
+      "time": "08:30",
+      "day_counter": 1
+    },
+    "current_arc_order": 1,
+    "current_arc_name": "UA Entrance Exam Arc (February)"
+  },
+  "relationships": {},
+  "memory_log": [],
+  "story_so_far": "",
+  "active_scene_ledger": {
+    "location": "U.A. High — Main Gate (Written Exam Check-In)",
+    "exact_time": "February 26 · 08:30",
+    "outfit_worn": "middle_school_uniform",
+    "npcs_present": [
+      "U.A. exam proctors at check-in",
+      "Arriving middle school examinees"
+    ],
+    "immediate_threats_or_goals": "Check in for the 09:00–10:30 written exam first, then head to the Main Auditorium at 10:45 for Present Mic's practical exam briefing."
+  },
+  "canon_divergence_log": [],
+  "lorebook": [
+    {
+      "arc_order": -2,
+      "title": "OVA: All Might Rising (Prequel)",
+      "facts": "Decades before the main series, Nana Shimura passes One For All to young Toshinori Yagi (All Might) before falling to All For One, pushing Toshinori to train in America. Ben is not present."
+    },
+    {
+      "arc_order": -1,
+      "title": "Spin-off Series: My Hero Academia: Vigilantes",
+      "facts": "Takes place ~5 years before the main series in Naruhata. Follows unlicensed vigilantes Koichi Haimawari (The Crawler), Knuckleduster, and Pop☆Step investigating the illegal Quirk-enhancing drug Trigger and Number 6, alongside flashbacks to Shota Aizawa, Present Mic, and Oboro Shirakumo at UA. Ben is not present."
+    },
+    {
+      "arc_order": 1,
+      "title": "UA Entrance Exam Arc (February)",
+      "facts": "Strict Entrance Exam Schedule: (1) 08:30 Check-In at U.A. High Main Gate; (2) 09:00–10:30 Written Exam FIRST in an assigned classroom (standard academics + heroics); (3) 10:45 Main Auditorium briefing where Present Mic explains the practical exam; (4) 11:30 Practical Exam (10 minutes) in mock urban Battle Centers fighting 1P, 2P, and 3P Villain Bots while Rescue Points are secretly awarded, climaxing with Zero-Pointer bots. Examinees wear middle school uniforms or practical clothes. U.A. strictly splits examinees from the same middle school across different Battle Centers: Midoriya, Uraraka, and Iida are in Battle Center B, and Bakugo is in Battle Center A, while Ben is NEVER placed with any of them—he is assigned to Battle Center C with original examinees. Passing is NOT guaranteed and depends strictly on Ben's performance."
+    },
+    {
+      "arc_order": 2,
+      "title": "Quirk Apprehension Test Arc (April)",
+      "facts": "First day of UA Class 1-A. Homeroom teacher Shota Aizawa (Eraser Head) runs an 8-event physical test with Quirks allowed, threatening last place with expulsion. Ben does not displace Class 1-A's 20-student ranking; he completes his baseline fitness evaluation separately under Hound Dog alongside his two Integration classmates before they split into their department tracks."
+    },
+    {
+      "arc_order": 3,
+      "title": "Battle Trial Arc (April)",
+      "facts": "All Might teaches Hero Basic Training. Students wear their hero costumes for the first time in 15-minute indoor Hero vs. Villain bomb-defusal drills at Ground Beta. Exact canon match order: Match 1: Team A (Midoriya & Uraraka, Heroes) vs. Team D (Bakugo & Iida, Villains); Match 2: Team B (Todoroki & Shoji, Heroes) vs. Team I (Ojiro & Hagakure, Villains); Match 3: Team H (Tokoyami & Asui, Heroes) vs. Team J (Kirishima & Sero, Villains); Match 4: Team G (Kaminari & Jiro, Heroes) vs. Team C (Yaoyorozu & Mineta, Villains); Match 5: Team E (Aoyama, Ashido, & Ben, Heroes) vs. Team F (Sato & Koda, Villains). Ben either sits out for separate Integration training with Hound Dog or participates in Match 5 with no guaranteed match outcome."
+    },
+    {
+      "arc_order": 4,
+      "title": "U.S.J. Arc (April)",
+      "facts": "Tomura Shigaraki, Kurogiri, and the League of Villains ambush Class 1-A at the Unforeseen Simulation Joint alongside a bio-engineered Nomu. Ben is sent solo among the Integration transfers onto Class 1-A's bus for rescue certification (while his two classmates attend Support/General Studies classes). Kurogiri scatters the class across zones; Ben is warped to the Squall / Downpour Zone alongside Fumikage Tokoyami and Koji Koda. Clearing the zone is NOT guaranteed; survival and link-up depend strictly on Ben's choices and performance while All Might and central plaza canon events remain untouched."
+    },
+    {
+      "arc_order": 5,
+      "title": "OVA: Save! Rescue Training!",
+      "facts": "Class 1-A conducts a follow-up rescue drill at USJ with All Might, Aizawa, and Thirteen. Ben is attached to the drill; performance and success are open-ended."
+    },
+    {
+      "arc_order": 6,
+      "title": "U.A. Sports Festival Arc (May)",
+      "facts": "UA's nationally televised tournament featuring an obstacle race, cavalry battle, and 1v1 bracket so Pro Heroes can scout first-year students for internships. Ben competes independently as an Integration Hero Track entrant; advancement and Pro Hero internship offers are NOT guaranteed and depend strictly on his performance."
+    },
+    {
+      "arc_order": 7,
+      "title": "Vs. Hero Killer Arc (May/June)",
+      "facts": "Students begin 1-week Pro Hero internships. In Hosu City, the League releases Nomu while the Hero Killer Stain targets Pro Heroes and Tenya Iida. Ben participates in Hosu ONLY if he received and chose a Hosu agency offer (leaving Midoriya, Iida, and Todoroki's Stain fight untouched); if he is not in the Hosu group, he skips this arc and routes into Arc 8 instead."
+    },
+    {
+      "arc_order": 8,
+      "title": "Filler: Everyone's Internships (May/June)",
+      "facts": "Other Class 1-A students carry out their 1-week agency patrols (such as Tsuyu Asui's Coast Guard internship under Selkie against the smuggler Innsmouth). Active for Ben ONLY if he is not part of the Hosu group, covering his standard 1-week agency patrol with zero involvement in Hosu's Nomu or Hero Killer events; otherwise treat as background lore."
+    },
+    {
+      "arc_order": 9,
+      "title": "Final Exams Arc (June)",
+      "facts": "First-term practical exams pair UA students against Pro Hero teachers wearing weighted handcuffs (escape the gate or cuff the teacher). Exact canon match order: (1) Sato & Kirishima vs. Cementoss; (2) Asui & Tokoyami vs. Ectoplasm; (3) Iida & Ojiro vs. Power Loader; (4) Todoroki & Yaoyorozu vs. Eraser Head; (5) Uraraka & Aoyama vs. Thirteen; (6) Ashido & Kaminari vs. Principal Nezu; (7) Koda & Jiro vs. Present Mic; (8) Hagakure, Shoji, & Ben vs. Snipe; (9) Sero & Mineta vs. Midnight; (10) Midoriya & Bakugo vs. All Might. Ben either takes a separate 1v1 practical exam under Hound Dog or joins Match 8. Passing is NOT guaranteed and depends strictly on performance."
+    },
+    {
+      "arc_order": 10,
+      "title": "OVA: Training of the Dead",
+      "facts": "Class 1-A holds a joint survival-training exercise with students from Isamu Academy High School, including Romero Fujimi's Zombie Virus Quirk. Ben participates; surviving or getting infected is open-ended."
+    },
+    {
+      "arc_order": 11,
+      "title": "Movie 1: My Hero Academia: Two Heroes (July)",
+      "facts": "During summer break before the training camp, All Might and students visit the artificial mobile city I-Island for the I-Expo, where villains led by Wolfram seize the security system; David and Melissa Shield assist. Excluded by default for Ben unless explicitly invited; canon events with Midoriya, All Might, and Wolfram remain intact."
+    },
+    {
+      "arc_order": 12,
+      "title": "Filler: Poolside Endurance Training (July)",
+      "facts": "Class 1-A uses the U.A. school pool in swimwear for endurance training and 50m Quirk-assisted races right before summer training camp. Ben joins the session; race results are open-ended."
+    },
+    {
+      "arc_order": 13,
+      "title": "Forest Training Camp Arc (August)",
+      "facts": "Class 1-A and 1-B train Quirk limits under the Wild, Wild Pussycats in the Beast's Forest before the League's Vanguard Action Squad ambushes the Test of Courage and kidnaps Katsuki Bakugo. Ben is deployed solo among the Integration transfers (while his two classmates remain on campus in Support/General Studies) and is paired with Mashirao Ojiro and Hanta Sero (outside Midoriya's group) during the Test of Courage. Combat outcomes are NOT guaranteed, provided Bakugo's kidnapping and Midoriya's canon beats remain intact."
+    },
+    {
+      "arc_order": 14,
+      "title": "Hideout Raid Arc (August)",
+      "facts": "Pro Heroes raid the League's bar and Nomu factory in Kamino Ward while Deku's group rescues Bakugo. All Might defeats All For One at the cost of the last embers of One For All, retiring as Symbol of Peace. Ben is not part of Midoriya's unauthorized rescue squad and remains at U.A./hospital debriefing with Hound Dog."
+    },
+    {
+      "arc_order": 15,
+      "title": "Provisional Hero License Exam Arc (September)",
+      "facts": "UA transitions to the Heights Alliance dorms (where Ben and his two Integration classmates move into Class 1-A's dorms to save campus housing costs). Students develop Ultimate Moves and compete against Shiketsu and Ketsubutsu High at Takoba National Stadium (includes OVA: Make It! Do-or-Die Survival Training). In the first-round free-for-all, Ben groups up with Mezo Shoji and Mashirao Ojiro. Passing is NOT guaranteed; failing routes Ben into Arc 19 (Remedial Course), while passing keeps him in normal U.A. classes."
+    },
+    {
+      "arc_order": 16,
+      "title": "Filler: Save the World with Love! (September)",
+      "facts": "Special rescue-and-mystery drill at U.A. where All Might, Midnight, and Present Mic play villains in a staged jewelry heist. Ben joins the drill; passing/solving the exercise is NOT guaranteed."
+    },
+    {
+      "arc_order": 17,
+      "title": "Filler: The Scoop on U.A. Class 1-A (September)",
+      "facts": "Freelance journalist Taneo Tokuda visits the Heights Alliance dorms to observe, interview, and photograph Class 1-A's daily life. Ben is present at the dorms; how much attention he draws or avoids is open-ended."
+    },
+    {
+      "arc_order": 18,
+      "title": "Shie Hassaikai Arc (September/October)",
+      "facts": "Students join Pro Hero Work-Studies. Under Sir Nighteye, Deku, Mirio Togata, and Pro Heroes raid Overhaul's Shie Hassaikai compound to rescue Eri and stop Quirk-Destroying Bullets. Available to Ben ONLY if he passed his Provisional License Exam and secures a Work-Study; any involvement stays on the outer/surface perimeter so Midoriya, Mirio, and Nighteye's underground fight remains intact."
+    },
+    {
+      "arc_order": 19,
+      "title": "Remedial Course Arc (October)",
+      "facts": "Bakugo, Todoroki, Inasa Yoarashi, and Camie Utsushimi attend remedial license classes with Gang Orca, Present Mic, All Might, and Endeavor. Active for Ben ONLY if he failed the Provisional License Exam; if he passed, he remains at U.A. for normal classes."
+    },
+    {
+      "arc_order": 20,
+      "title": "U.A. School Festival Arc (November)",
+      "facts": "Class 1-A prepares a live concert and dance for the UA School Festival to help Eri smile, while Gentle Criminal and La Brava attempt to infiltrate the campus. Ben is present and free to choose how he helps Class 1-A without altering Midoriya's encounter with Gentle Criminal and La Brava."
+    },
+    {
+      "arc_order": 21,
+      "title": "Spin-off Series: Team-Up Missions & School Briefs",
+      "facts": "Side-story missions pairing UA students with Pro Heroes across Japan (Team-Up Missions, available if Ben is licensed) and slice-of-life dorm/school events (School Briefs)."
+    },
+    {
+      "arc_order": 22,
+      "title": "Pro Hero Arc (November)",
+      "facts": "Following the Hero Billboard Chart JP, newly crowned #1 Hero Endeavor and #2 Hero Hawks battle the intelligent High-End Nomu Hood in Kyushu. Background national broadcast event."
+    },
+    {
+      "arc_order": 23,
+      "title": "Filler: All Hands on Deck! Class 1-A (December)",
+      "facts": "Campus-wide simulated villain attack where Class 1-A must rescue civilians and stop the Big Three (Nejire Hado and Tamaki Amajiki) acting as villains. Ben participates; match outcome is NOT guaranteed."
+    },
+    {
+      "arc_order": 24,
+      "title": "Joint Training Arc (December)",
+      "facts": "Class 1-A and Class 1-B face off in team battles across Ground Gamma with Hitoshi Shinso joining. Exact canon match order: Round 1: Team Asui (Asui, Kirishima, Kaminari, Koda, Shinso) vs. Team Shiozaki; Round 2: Team Yaoyorozu (Yaoyorozu, Tokoyami, Aoyama, Hagakure, & Ben) vs. Team Kendo (Kendo, Kuroiro, Komori, Fukidashi) for a balanced 5v5; Round 3: Team Todoroki vs. Team Tetsutetsu; Round 4: Team Bakugo vs. Team Tokage; Round 5: Team Midoriya vs. Team Monoma & Shinso. Victory in Round 2 is NOT guaranteed and depends strictly on performance; Round 5's Blackwhip awakening remains untouched."
+    },
+    {
+      "arc_order": 25,
+      "title": "Meta Liberation Army Arc (December)",
+      "facts": "The League of Villains clashes with Re-Destro's 110,000-member Meta Liberation Army in Deika City, merging into the Paranormal Liberation Front under Shigaraki. Ben is not present."
+    },
+    {
+      "arc_order": 26,
+      "title": "Movie 2: My Hero Academia: Heroes Rising (Mid-December)",
+      "facts": "Class 1-A acts as temporary Pro Heroes on remote Nabu Island when the villain Nine and his squad attack to steal a cell-regeneration Quirk. Ben deploys with Class 1-A; combat outcomes are open-ended while Midoriya and Bakugo's final climax remains intact."
+    },
+    {
+      "arc_order": 27,
+      "title": "Endeavor Agency Arc (January)",
+      "facts": "Winter Work-Studies under Endeavor (includes OVAs: Hero League Baseball and Laugh! As If You Are in Hell) while Hawks secretly gathers intel inside the Paranormal Liberation Front. Available if Ben holds a Provisional License and takes a winter Work-Study; patrols and outcomes are open-ended."
+    },
+    {
+      "arc_order": 28,
+      "title": "Movie 3: My Hero Academia: World Heroes' Mission (Late January)",
+      "facts": "Pro Heroes and Work-Study students deploy globally to stop Flect Turn and the anti-Quirk cult Humarise from detonating Ideological Trigger Bombs across 25 countries. Ben is stationed on domestic/liaison hero duty while Midoriya, Bakugo, and Todoroki deploy to Otheon."
+    },
+    {
+      "arc_order": 29,
+      "title": "Paranormal Liberation War Arc (March)",
+      "facts": "Heroes launch simultaneous raids on Jaku Hospital and Gunga Mountain Villa, triggering Shigaraki's incomplete awakening and Gigantomachia's rampage across Japan. Having grown close to Class 1-A, Ben is stationed with the Gunga Mountain Villa Rearguard alongside Class 1-A students, free to act on the front/rearguard without altering Shigaraki's awakening, Gigantomachia's rampage, or Dabi's broadcast."
+    },
+    {
+      "arc_order": 30,
+      "title": "Dark Hero Arc (April)",
+      "facts": "Following the Tartarus prison breakouts and collapse of hero society, Deku leaves UA to hunt All For One's assassins (like Lady Nagant) solo until Class 1-A tracks him down and brings him back. Ben joins Class 1-A's search and confrontation; his interactions are open-ended."
+    },
+    {
+      "arc_order": 31,
+      "title": "OVA: U.A. Heroes Battle (Dorm Downtime)",
+      "facts": "Class 1-A holds a collectible hero card game tournament inside Heights Alliance to blow off steam. Ben participates; match results are open-ended."
+    },
+    {
+      "arc_order": 32,
+      "title": "Star and Stripe Arc (Spring)",
+      "facts": "America's #1 Hero, Cathleen Bate (Star and Stripe), engages Shigaraki over the Pacific Ocean using New Order, crippling several of his Quirks before falling. Ben is not present."
+    },
+    {
+      "arc_order": 33,
+      "title": "U.A. Traitor Arc (Spring)",
+      "facts": "Yuga Aoyama is uncovered as All For One's reluctant informant; UA converts into the fortified Troy system and sets a trap for the final battle. Ben is present at Heights Alliance/Troy; his reactions and preparations are open-ended."
+    },
+    {
+      "arc_order": 34,
+      "title": "Movie 4: My Hero Academia: You're Next (Pre-Final War)",
+      "facts": "Before the final war, a massive flying fortress appears over ruined Japan led by Dark Might and the Gollini crime family. Ben deploys alongside Class 1-A; combat outcomes are open-ended while Midoriya's climax with Dark Might remains intact."
+    },
+    {
+      "arc_order": 35,
+      "title": "Final War Arc (Spring)",
+      "facts": "Heroes split the Paranormal Liberation Front across multiple battlefields—including the Coffin in the Sky, Gunga, Kamino, and Okuto Island—in the final showdown against Shigaraki and All For One. Ben is deployed to the Gunga Mountain Villa Front alongside U.A. classmates and Pro Heroes, free to fight, struggle, or trigger his Quirk Awakening based on battlefield pressure without overriding canon defeats of All For One and Shigaraki."
+    },
+    {
+      "arc_order": 36,
+      "title": "Epilogue & Spin-off: More / Time-Skip",
+      "facts": "Post-war reconstruction of hero society and the 8-year time-skip following Class 1-A's careers as adult Pro Heroes. Ben's post-war recovery, graduation, and hero career remain open-ended."
+    }
+  ]
+}
