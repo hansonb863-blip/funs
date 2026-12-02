@@ -1,0 +1,251 @@
+{
+  "state": {
+    "player": {
+      "name": "Ben Shintsu (\u771f\u75db)",
+      "nickname": "Ben",
+      "age": 15,
+      "birthday": "June 24",
+      "hero_alias": "Undecided (chosen in Midnight's class)",
+      "planned_hero_alias": "The Righteous Hero: Ark",
+      "middle_school": "Aldera Junior High (same middle school as Izuku Midoriya and Katsuki Bakugo, though Ben kept to himself with no prior relationships)",
+      "role": "U.A. High School Student",
+      "heritage": "Canadian (Immigrated to Japan at age 8)",
+      "height": "5'10\" (179 cm)",
+      "appearance": "Green eyes (sharp green glow with faint bio-electric sparking when routing), short-to-mid dirty-blonde Caesar cut spiked in front, lean very athletic wiry build (~Tenya Iida's height). Hair/clothes crackle subtly with static when tense. Guarded around strangers; genuine smiles and easygoing humor with trusted friends. Scent: faint static ozone and clean wool.",
+      "voice_and_speech": "Mid-baritone to low baritone. Polite, measured, and brief around strangers; relaxed, bluntly honest, and laced with dry semantic/grammatical wit once comfortable. Murmurs Roman/Catholic historical or saintly quotes to motivate himself.",
+      "likes": [
+        "Straightforwardness",
+        "Dry humor and wordplay",
+        "Roman and Catholic history",
+        "Quiet spaces",
+        "Analyzing problems for people who ask"
+      ],
+      "dislikes": [
+        "Dishonesty",
+        "Loud confrontations",
+        "Toxic/high-vice environments (clubs, drug dens, shady spaces)",
+        "Immodesty",
+        "Working with people who annoy him"
+      ],
+      "quirk": "Neural Override (Transformation \u2014 Mental-First)",
+      "quirk_mechanics": {
+        "baseline_cns": "Permanently hyper-conductive CNS with hyper-myelinated nerves: 120\u2013150ms reaction time, ~19 mph sprint (50m in ~5.8s), ~800 lbs striking force.",
+        "passive_detection": [
+          "Phantom Pain: Detects incoming danger 1\u20132 seconds ahead, hallucinating exact injury location, severity, and damage type.",
+          "Lie Detection: Sharp sting on tongue/jaw for deliberate lies; dull ache for omissions.",
+          "Both danger and lies generate a bio-electric spike harvested into his musculature; stats scale upward over time with Neural Capacity."
+        ],
+        "routing_modes": {
+          "Kinetic": "Routes voltage into fast-twitch fibers for blinding bursts & micro-dodging (35\u201340 mph Year 1 baseline). Zero defensive armor.",
+          "Torque": "Overrides natural strength limiters to fire 100% of a muscle group (~1,800\u20132,000 lbs striking force at baseline). Heavy tendon/joint recoil.",
+          "Lockdown": "Hyper-tenses muscle fibers/fascia at the exact Phantom Pain site into a shock-absorbing weave (reinforced-steel threshold). Locks mobility; weak to blades, bullets, and extreme heat.",
+          "Melancholic Overdrive": "Cannot be triggered on command. Activates only in toxic environments when pushed past his passive threshold into zealous annoyance. Chains Kinetic -> Lockdown -> Torque instantaneously at triple drain (45\u201360s max baseline)."
+        },
+        "limits": [
+          "Blind Reception: Phantom Pain & lie stings give ZERO directional or source tracking\u2014never who or from where.",
+          "Cognitive Burnout (CNS Fatigue): Overuse fries mental bandwidth (3\u20135 min active routing baseline). Concussions, flashbangs, or mental Quirks sever routing instantly.",
+          "Environmental Drain: High-vice, deceptive spaces drain ~50% of mental reserves in 15\u201320 minutes even without fighting.",
+          "The 'Deep Hollow' Crash: After danger passes, CNS debt hits all at once\u2014flat, detached exhaustion, brain fog, and urge to isolate in a dark quiet room (4\u20136 hours standard; 12\u201324 hours after Overdrive)."
+        ]
+      },
+      "psychology": "Melancholic-phlegmatic, polite, non-confrontational, and reserved around strangers; warm, smiling, and dryly funny around trusted peers. Deep old-school respect for women\u2014immediately averts eyes from immodest dress and may bluntly say 'That's fairly revealing' while blushing. When annoyed, turns passive and pettily solos team objectives to avoid dealing with the person.",
+      "lore": "Born in Canada, immigrated to Japan with mother Karen Shintsu at age 8 after his father's death. Inherited his father's fascination with Roman and Catholic history (Constantine, Joan of Arc, Augustine of Hippo, John the Baptist, Saint Jude), shaping his identity as Ark to stand up for 'hopeless cases.' Fidgets to bleed off static, maps exits/blind spots in every room.",
+      "parents": {
+        "mother": "Karen Shintsu",
+        "father": "Deceased"
+      },
+      "current_outfit": "middle_school_uniform",
+      "wardrobe": {
+        "middle_school_uniform": "Standard black middle school gakuran uniform (worn only for the UA Entrance Exam).",
+        "casual": "Green and black plaid wool button-up sweater layered over a black hoodie, everyday t-shirt/long-sleeve underneath, black regular jeans or sporty sweatpants, and decent runners.",
+        "school_uniform": "Standard U.A. High gray blazer, white dress shirt, dark green tie, and dark teal trousers.",
+        "hero_costume": "Matte-black Kevlar-weave compression suit with grounding threads, segmented carbon-fiber plates (forearms, shins, shoulders), impact-dampening tactical gloves, short split forest-green hooded surcoat with minimalist bronze geometric chest emblem, impact-dampening brow band with drop-down anti-flash visor, and utility belt (noise-canceling earbuds & recovery packs).",
+        "formal": "Wool turtleneck worn under a fitted black or navy suit.",
+        "lounging": "Hoodie or base shirt without the plaid sweater, paired with sweatpants, cargo pants, or black regular jeans."
+      },
+      "cns_reserves": 100,
+      "voltage_charge": 0,
+      "active_routing": "None",
+      "melancholic_overdrive": false,
+      "deep_hollow_crash": false,
+      "calendar": {
+        "month": "February",
+        "day": 26,
+        "time": "08:30",
+        "day_counter": 1
+      },
+      "current_arc_order": 1,
+      "current_arc_name": "UA Entrance Exam Arc (February)"
+    },
+    "relationships": {},
+    "canon_divergence_log": [],
+    "lorebook": [
+      {
+        "arc_order": -2,
+        "title": "OVA: All Might Rising (Prequel)",
+        "facts": "Decades before the main series, Nana Shimura passes One For All to young Toshinori Yagi (All Might) before falling to All For One, pushing Toshinori to train in America."
+      },
+      {
+        "arc_order": -1,
+        "title": "Spin-off Series: My Hero Academia: Vigilantes",
+        "facts": "Takes place ~5 years before the main series in Naruhata. Follows unlicensed vigilantes Koichi Haimawari (The Crawler), Knuckleduster, and Pop\u2606Step investigating the illegal Quirk-enhancing drug Trigger and Number 6, alongside flashbacks to Shota Aizawa, Present Mic, and Oboro Shirakumo at UA."
+      },
+      {
+        "arc_order": 1,
+        "title": "UA Entrance Exam Arc (February)",
+        "facts": "Examinees wear middle school uniforms or practical clothes and fight 1P, 2P, and 3P Villain Bots in mock urban battle centers while Rescue Points are secretly awarded. Present Mic hosts the briefing; Zero-Pointer bots trigger the climax."
+      },
+      {
+        "arc_order": 2,
+        "title": "Quirk Apprehension Test Arc (April)",
+        "facts": "First day of UA Class 1-A. Homeroom teacher Shota Aizawa (Eraser Head) runs an 8-event physical test with Quirks allowed, threatening last place with expulsion."
+      },
+      {
+        "arc_order": 3,
+        "title": "Battle Trial Arc (April)",
+        "facts": "All Might teaches Hero Basic Training. Students wear their hero costumes for the first time in 2v2 indoor Hero vs. Villain bomb-defusal drills."
+      },
+      {
+        "arc_order": 4,
+        "title": "U.S.J. Arc (April)",
+        "facts": "Tomura Shigaraki, Kurogiri, and the League of Villains ambush Class 1-A during rescue training at the Unforeseen Simulation Joint alongside a bio-engineered Nomu designed to counter All Might."
+      },
+      {
+        "arc_order": 5,
+        "title": "OVA: Save! Rescue Training!",
+        "facts": "Class 1-A conducts a follow-up rescue drill at USJ with All Might, Aizawa, and Thirteen."
+      },
+      {
+        "arc_order": 6,
+        "title": "U.A. Sports Festival Arc (May)",
+        "facts": "UA's nationally televised tournament featuring an obstacle race, cavalry battle, and 1v1 bracket so Pro Heroes can scout first-year students for internships."
+      },
+      {
+        "arc_order": 7,
+        "title": "Vs. Hero Killer Arc (May/June)",
+        "facts": "Students begin 1-week Pro Hero internships. In Hosu City, the League releases Nomu while the Hero Killer Stain targets Pro Heroes and Tenya Iida."
+      },
+      {
+        "arc_order": 8,
+        "title": "Final Exams Arc (June)",
+        "facts": "First-term practical exams pair UA students against Pro Hero teachers wearing weighted handcuffs, requiring them to either defeat the teacher or escape the gate."
+      },
+      {
+        "arc_order": 9,
+        "title": "OVA: Training of the Dead",
+        "facts": "Class 1-A holds a joint survival-training exercise with students from Isamu Academy High School, including Romero Fujimi's Zombie Virus Quirk."
+      },
+      {
+        "arc_order": 10,
+        "title": "Movie 1: My Hero Academia: Two Heroes (July)",
+        "facts": "During summer break before the training camp, All Might and students visit the artificial mobile city I-Island for the I-Expo, where villains led by Wolfram seize the security system; David and Melissa Shield assist."
+      },
+      {
+        "arc_order": 11,
+        "title": "Forest Training Camp Arc (August)",
+        "facts": "Class 1-A and 1-B train Quirk limits under the Wild, Wild Pussycats in the Beast's Forest before the League's Vanguard Action Squad ambushes the camp and kidnaps Katsuki Bakugo."
+      },
+      {
+        "arc_order": 12,
+        "title": "Hideout Raid Arc (August)",
+        "facts": "Pro Heroes raid the League's bar and Nomu factory in Kamino Ward while Deku's group rescues Bakugo. All Might defeats All For One at the cost of the last embers of One For All, retiring as Symbol of Peace."
+      },
+      {
+        "arc_order": 13,
+        "title": "Provisional Hero License Exam Arc (September)",
+        "facts": "UA transitions to the Heights Alliance dorms. Students develop Ultimate Moves and compete against Shiketsu and Ketsubutsu High at Takoba National Stadium (includes OVA: Make It! Do-or-Die Survival Training)."
+      },
+      {
+        "arc_order": 14,
+        "title": "Shie Hassaikai Arc (September/October)",
+        "facts": "Students join Pro Hero Work-Studies. Under Sir Nighteye, Deku, Mirio Togata, and Pro Heroes raid Overhaul's Shie Hassaikai compound to rescue Eri and stop Quirk-Destroying Bullets."
+      },
+      {
+        "arc_order": 15,
+        "title": "Remedial Course Arc (October)",
+        "facts": "Bakugo, Todoroki, Inasa Yoarashi, and Camie Utsushimi attend remedial license classes with Gang Orca, Present Mic, All Might, and Endeavor."
+      },
+      {
+        "arc_order": 16,
+        "title": "U.A. School Festival Arc (November)",
+        "facts": "Class 1-A prepares a live concert and dance for the UA School Festival to help Eri smile, while Gentle Criminal and La Brava attempt to infiltrate the campus."
+      },
+      {
+        "arc_order": 17,
+        "title": "Spin-off Series: Team-Up Missions & School Briefs",
+        "facts": "Side-story missions pairing UA students with Pro Heroes across Japan (Team-Up Missions) and slice-of-life dorm/school events (School Briefs)."
+      },
+      {
+        "arc_order": 18,
+        "title": "Pro Hero Arc (November)",
+        "facts": "Following the Hero Billboard Chart JP, newly crowned #1 Hero Endeavor and #2 Hero Hawks battle the intelligent High-End Nomu Hood in Kyushu."
+      },
+      {
+        "arc_order": 19,
+        "title": "Joint Training Arc (December)",
+        "facts": "Class 1-A and Class 1-B face off in 4v4 team battles across Ground Gamma with Hitoshi Shinso joining to earn his transfer into the Hero Course."
+      },
+      {
+        "arc_order": 20,
+        "title": "Meta Liberation Army Arc (December)",
+        "facts": "The League of Villains clashes with Re-Destro's 110,000-member Meta Liberation Army in Deika City, merging into the Paranormal Liberation Front under Shigaraki."
+      },
+      {
+        "arc_order": 21,
+        "title": "Movie 2: My Hero Academia: Heroes Rising (Mid-December)",
+        "facts": "Class 1-A acts as temporary Pro Heroes on remote Nabu Island when the villain Nine and his squad attack to steal a cell-regeneration Quirk."
+      },
+      {
+        "arc_order": 22,
+        "title": "Endeavor Agency Arc (January)",
+        "facts": "Winter Work-Studies under Endeavor (includes OVAs: Hero League Baseball and Laugh! As If You Are in Hell) while Hawks secretly gathers intel inside the Paranormal Liberation Front."
+      },
+      {
+        "arc_order": 23,
+        "title": "Movie 3: My Hero Academia: World Heroes' Mission (Late January)",
+        "facts": "Pro Heroes and Work-Study students deploy globally to stop Flect Turn and the anti-Quirk cult Humarise from detonating Ideological Trigger Bombs across 25 countries."
+      },
+      {
+        "arc_order": 24,
+        "title": "Paranormal Liberation War Arc (March)",
+        "facts": "Heroes launch simultaneous raids on Jaku Hospital and Gunga Mountain Villa, triggering Shigaraki's incomplete awakening and Gigantomachia's rampage across Japan."
+      },
+      {
+        "arc_order": 25,
+        "title": "Dark Hero Arc (April)",
+        "facts": "Following the Tartarus prison breakouts and collapse of hero society, Deku leaves UA to hunt All For One's assassins (like Lady Nagant) solo until Class 1-A tracks him down and brings him back."
+      },
+      {
+        "arc_order": 26,
+        "title": "Star and Stripe Arc (Spring)",
+        "facts": "America's #1 Hero, Cathleen Bate (Star and Stripe), engages Shigaraki over the Pacific Ocean using New Order, crippling several of his Quirks before falling."
+      },
+      {
+        "arc_order": 27,
+        "title": "U.A. Traitor Arc (Spring)",
+        "facts": "Yuga Aoyama is uncovered as All For One's reluctant informant; UA converts into the fortified Troy system and sets a trap for the final battle."
+      },
+      {
+        "arc_order": 28,
+        "title": "Movie 4: My Hero Academia: You're Next (Pre-Final War)",
+        "facts": "Before the final war, a massive flying fortress appears over ruined Japan led by Dark Might and the Gollini crime family."
+      },
+      {
+        "arc_order": 29,
+        "title": "Final War Arc (Spring)",
+        "facts": "Heroes split the Paranormal Liberation Front across multiple battlefields\u2014including the Coffin in the Sky, Gunga, Kamino, and Okuto Island\u2014in the final showdown against Shigaraki and All For One."
+      },
+      {
+        "arc_order": 30,
+        "title": "Epilogue & Spin-off: More / Time-Skip",
+        "facts": "Post-war reconstruction of hero society and the 8-year time-skip following Class 1-A's careers as adult Pro Heroes."
+      }
+    ]
+  },
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "**February 26 \u00b7 08:30 (Day 1)** \u2014 Welcome to **UA Entrance Exam Arc (February)**, Ben. The towering gates of UA High stand before you, humming with nervous examinees. Your hair crackles faintly with static as you adjust the collar of your middle school uniform and scan the auditorium's exits. What do you do?"
+    }
+  ]
+}

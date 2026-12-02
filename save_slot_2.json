@@ -1,0 +1,263 @@
+{
+  "state": {
+    "player": {
+      "name": "Ben Hanson",
+      "nickname": "Ben",
+      "age": 15,
+      "birthday": "June 24",
+      "hero_alias": "The Tactician Hero: Arc",
+      "planned_hero_alias": "Croos",
+      "middle_school": "Aldera Junior High (separate class from Izuku Midoriya and Katsuki Bakugo; not a loud standout like Bakugo, but visibly foreign, known for a strong Quirk, and frequently in the gym playing sports\u2014so students like Midoriya may already know a little about him, though Ben starts with no personal relationships)",
+      "role": "U.A. High School Hero Course Student",
+      "heritage": "Caucasian-Canadian (Immigrated to Japan at age 8)",
+      "height": "5'10\" at end of junior high (grows to 6'0\" max height)",
+      "appearance": "Visibly non-Japanese Caucasian-Canadian: bluish-green eyes, dirty blonde hair, fair Caucasian complexion, handsome features, toned lean-athletic build. Visible pectus excavatum (inward sternal recess) housing dense vascular and nervous tissue acting as a biological thermoregulator and pressure sink. Neutral, observant expression shifting into an easy genuine smile and laugh with family or close friends. Scent: clean wool, woodsmoke, and faint warm iron.",
+      "voice_and_speech": "Steady, understated mid-baritone that rarely rises above conversational volume. Concise, polite, genuinely humble\u2014downplays his own abilities and brushes off credit with a dry joke. Ends small talk abruptly out of awkwardness, though fluent for hours on philosophy, Catholic theology, or with close friends. Understands Latin fairly well.",
+      "likes": [
+        "Philosophy and Catholic theology debates",
+        "Dancing",
+        "Healthy living",
+        "Family and close friends",
+        "Hot chocolate",
+        "Sweets, gummies, and chips"
+      ],
+      "dislikes": [
+        "Being the center of attention",
+        "Sloppy or inefficient teamwork",
+        "Arrogance",
+        "Loud confrontations"
+      ],
+      "quirk": "FAULTLINE (Alt: Sub-Zero Torque) \u2014 Emitter / Transformation Hybrid (Closed-Circuit Bio-Thermodynamic & Pressure Manifold)",
+      "quirk_mechanics": {
+        "mechanism": "Closed-loop biological heat exchanger and pressure manifold driven by thermal differentials and mechanical pressure, uniting Claire's Equilibrium and Stephen's Overpressure across bilateral neural lateralization.",
+        "terminals": {
+          "Thoracic Core (Capacitor)": "Pectus excavatum houses dense vascular/nervous tissue converting ambient temperature contrasts (-40\u00b0C to summer heat) and absorbed kinetic impact into stored internal pressure.",
+          "Right Hand (Intake & Anchor)": "Low-resistance intake terminal; skin contact siphons excess heat, kinetic vibration, or fluid pressure out of objects/people into the sternal core, evening out Left-Side Deficit.",
+          "Left Hand (Actuator & Discharge)": "Dominant high-precision discharge valve; releases stored sternal pressure as concentrated, high-torque kinetic-thermal force on contact, bleeding off Right-Side Overpressure."
+        },
+        "techniques": [
+          "Tactile Proprioception: Palm/sole nerve sensitivity reads density, temperature gradients, and micro-vibrations to map structural stress, joint alignment, and weak points.",
+          "Cavitation Snap: Left-hand pressure-and-heat spike into a seam or joint, creating an internal hydraulic-hammer effect that shears seized hardware, fractures stressed concrete/ice/steel along seams, or buckles an opponent's stance.",
+          "Field Suture: Steady right-hand contact siphons localized heat/fluid pressure and constricts ruptured blood vessels to arrest bleeding and halt swelling (stabilizes trauma; does not regenerate tissue).",
+          "Biomechanical Adjustment: Right-hand stabilization + calibrated low-output left-hand kinetic pulse and warmth to reset dislocated joints, relieve nerve compression, and restore blood flow.",
+          "Dead-Stop Parry: Right-hand interception siphons incoming momentum and friction heat into the sternal core, neutralizing impact and immediately fueling a left-hand counter."
+        ],
+        "limits": [
+          "Circuit Imbalance: Repeated left-hand discharge without right-hand intake drains core body heat and blood glucose, causing acute chills, dizziness, and sternal stiffness; repeated right-hand intake without discharge over-pressurizes the chest.",
+          "Cross-Thoracic Strain: Imbalance between Left and Right builds muscle tightness, cramping, and peripheral nerve fatigue across the pectoral girdle, shoulders, and forearms.",
+          "Metabolic & Electrolyte Demand: Rapidly depletes water, sodium, potassium, and calories; dehydration triggers muscle lockups and dulled tactile sensitivity (prevented via water, electrolytes, gummies, chips, hot chocolate).",
+          "Thermal Equilibrium Idle: Stagnant room-temperature environments with low exertion drop baseline pressure accumulation to a low idle until heart rate, contact, or thermal vest strips restore the differential."
+        ]
+      },
+      "psychology": "Melancholic-phlegmatic, deeply principled, driven by duty and truth rather than glory. Views hero work as a modern vocation toward sainthood, taking 'Croos' as a quiet nod to bearing others' burdens. Humble, deflects praise, drifts naturally wherever needed most without seeking the spotlight, and only leads when formally appointed. Quietly judgmental or petty toward arrogant/inefficient peers (e.g., subtly siphoning warmth/momentum from their gear). Awkward, overly polite, and reserved around single women, relaxing easily around married or taken women.",
+      "lore": "Born in Canada; moved to Japan at age 8 with his mother Claire and brothers Aidan, Tomas, and David after his parents divorced (father Stephen settled in America). Attended Aldera Junior High in a separate class from Midoriya and Bakugo. Carries a brown scapular woven inside his hero suit.",
+      "knowledge_limits": "Zero future knowledge. Ben knows NOTHING about characters he has not personally met yet (classmates, teachers, or villains), with one schoolyard exception: from attending Aldera Junior High in a separate class, he has heard through word of mouth that Izuku Midoriya is Quirkless (and enters U.A. assuming that). He does not care much about Pro Heroes; the ONLY Pro Heroes he recognizes beforehand are All Might (public #1 Hero only\u2014nothing about One For All or his secret) and Kamui Woods (purely in passing).",
+      "narrative_role": "Side-character perspective alongside the protagonists (Midoriya, Bakugo, and Shoto Todoroki). Canon events still occur off-screen when Ben is absent, and he receives zero unearned spotlight or protagonist favoritism.",
+      "family": {
+        "mother": "Claire Hanson (Divorced, sole custody) \u2014 EQUILIBRIUM (Thermal Suture): Contact-dependent Emitter/Transformation Hybrid absorbing/equalizing temperature gradients and vascular pressure to clamp bleeding, infuse warmth, and dampen stress without offensive output.",
+        "father": "Stephen Hanson (Divorced, lives in America) \u2014 OVERPRESSURE (Kinetic Fission): Contact-dependent Emitter compressing metabolic energy into violent thermal-kinetic fault-line discharges, balanced by high caloric burn and recoil.",
+        "aidan_hanson": "Oldest brother (19, +3 yrs, Ketsubutsu Academy High School) \u2014 Phlegmatic-Melancholic peacemaker; PERMAFROST (Cryo-Stabilizer): Mom-dominant hybrid locking bleeding vessels, fractures, or collapsing structures into rigid low-temp stasis.",
+        "tomas_hanson": "2nd oldest brother (18, +2 yrs, Shiketsu High School) \u2014 Choleric-Melancholic, passionate & secretly caring; DETONATION TORQUE (Seam-Breaker): Dad-dominant fault-line discharges through strikes/grips with a maternal vascular buffer.",
+        "david_hanson": "Youngest brother (15, -1 yr) \u2014 Sanguine, bubbly & slightly airheaded; RESONANCE PULSE (Warm-Current): Gentle harmonic micro-vibrations and bio-thermal equalization on contact to realign joints and calm vascular spikes."
+      },
+      "current_outfit": "middle_school_uniform",
+      "wardrobe": {
+        "middle_school_uniform": "Standard black middle school gakuran uniform (worn only for the UA Entrance Exam).",
+        "school_uniform": "U.A. High standard/winter uniform: gray blazer, white dress shirt, dark green tie, and dark teal trousers.",
+        "summer_uniform": "U.A. High summer uniform: short-sleeved white dress shirt, dark green tie, and dark teal trousers (no blazer).",
+        "pe_uniform": "U.A. High Gym/P.E. uniform: dark blue tracksuit with thick white stripes forming 'UA' across the chest and white-striped track pants (worn for the Quirk Apprehension Test, Sports Festival, and physical drills).",
+        "swimwear": "U.A. High regulation dark navy swim jammers (worn for pool endurance training).",
+        "hero_costume": "Matte black and slate-gray compression suit with a brown scapular woven discreetly into the inner lining, layered under a rugged green plaid wool flannel and heavy-duty chainsaw pants. Asymmetric gauntlets (right copper-alloy palm plates with shock-absorbing gel liners; left reinforced strikers with micro-venting ports), contoured sternal compression/thermal-buffer vest with phase-change thermal strips, sub-zero vibration-transmitting boots with carbon-steel shanks, and heated lumbar electrolyte reservoir with gummies, chips, and hot chocolate.",
+        "casual": "Practical, understated layers\u2014flannel or knit sweaters over fitted tees, durable dark jeans or work pants, and clean leather boots or loafers.",
+        "formal": "Tailored dark wool suit or turtleneck and blazer.",
+        "lounging": "Soft cotton sweatpants, loose athletic hoodie, and thick wool socks with hot chocolate, gummies, or chips."
+      },
+      "sternal_pressure": 35,
+      "right_load": 0,
+      "left_load": 0,
+      "thoracic_strain": 0,
+      "hydration_electrolytes": 100,
+      "ambient_thermal": "Mild / Room Temp (Idle)",
+      "scene_location": "U.A. High \u2014 Main Auditorium",
+      "calendar": {
+        "month": "February",
+        "day": 26,
+        "time": "08:30",
+        "day_counter": 1
+      },
+      "current_arc_order": 1,
+      "current_arc_name": "UA Entrance Exam Arc (February)"
+    },
+    "relationships": {},
+    "memory_log": [],
+    "canon_divergence_log": [],
+    "lorebook": [
+      {
+        "arc_order": -2,
+        "title": "OVA: All Might Rising (Prequel)",
+        "facts": "Decades before the main series, Nana Shimura passes One For All to young Toshinori Yagi (All Might) before falling to All For One, pushing Toshinori to train in America."
+      },
+      {
+        "arc_order": -1,
+        "title": "Spin-off Series: My Hero Academia: Vigilantes",
+        "facts": "Takes place ~5 years before the main series in Naruhata. Follows unlicensed vigilantes Koichi Haimawari (The Crawler), Knuckleduster, and Pop\u2606Step investigating the illegal Quirk-enhancing drug Trigger and Number 6, alongside flashbacks to Shota Aizawa, Present Mic, and Oboro Shirakumo at UA."
+      },
+      {
+        "arc_order": 1,
+        "title": "UA Entrance Exam Arc (February)",
+        "facts": "Examinees wear middle school uniforms or practical clothes and fight 1P, 2P, and 3P Villain Bots in mock urban battle centers while Rescue Points are secretly awarded. Present Mic hosts the briefing; Zero-Pointer bots trigger the climax."
+      },
+      {
+        "arc_order": 2,
+        "title": "Quirk Apprehension Test Arc (April)",
+        "facts": "First day of UA Class 1-A. Homeroom teacher Shota Aizawa (Eraser Head) runs an 8-event physical test with Quirks allowed, threatening last place with expulsion."
+      },
+      {
+        "arc_order": 3,
+        "title": "Battle Trial Arc (April)",
+        "facts": "All Might teaches Hero Basic Training. Students wear their hero costumes for the first time in 15-minute indoor Hero vs. Villain bomb-defusal drills at Ground Beta. Exact canon match order: Match 1: Team A (Midoriya & Uraraka, Heroes) vs. Team D (Bakugo & Iida, Villains); Match 2: Team B (Todoroki & Shoji, Heroes) vs. Team I (Ojiro & Hagakure, Villains); Match 3: Team H (Tokoyami & Asui, Heroes) vs. Team J (Kirishima & Sero, Villains); Match 4: Team G (Kaminari & Jiro, Heroes) vs. Team C (Yaoyorozu & Mineta, Villains); Match 5: Team E (Aoyama, Ashido, & Ben, Heroes) vs. Team F (Sato & Koda, Villains)."
+      },
+      {
+        "arc_order": 4,
+        "title": "U.S.J. Arc (April)",
+        "facts": "Tomura Shigaraki, Kurogiri, and the League of Villains ambush Class 1-A at the Unforeseen Simulation Joint alongside a bio-engineered Nomu. Kurogiri scatters the class across zones; Ben is warped to the Squall / Downpour Zone alongside Fumikage Tokoyami and Koji Koda."
+      },
+      {
+        "arc_order": 5,
+        "title": "OVA: Save! Rescue Training!",
+        "facts": "Class 1-A conducts a follow-up rescue drill at USJ with All Might, Aizawa, and Thirteen."
+      },
+      {
+        "arc_order": 6,
+        "title": "U.A. Sports Festival Arc (May)",
+        "facts": "UA's nationally televised tournament featuring an obstacle race, cavalry battle, and 1v1 bracket so Pro Heroes can scout first-year students for internships."
+      },
+      {
+        "arc_order": 7,
+        "title": "Vs. Hero Killer Arc (May/June)",
+        "facts": "Students begin 1-week Pro Hero internships. In Hosu City, the League releases Nomu while the Hero Killer Stain targets Pro Heroes and Tenya Iida."
+      },
+      {
+        "arc_order": 8,
+        "title": "Final Exams Arc (June)",
+        "facts": "First-term practical exams pair UA students against Pro Hero teachers wearing weighted handcuffs (escape the gate or cuff the teacher). Exact canon match order: (1) Sato & Kirishima vs. Cementoss; (2) Asui & Tokoyami vs. Ectoplasm; (3) Iida & Ojiro vs. Power Loader; (4) Todoroki & Yaoyorozu vs. Eraser Head; (5) Uraraka & Aoyama vs. Thirteen; (6) Ashido & Kaminari vs. Principal Nezu; (7) Koda & Jiro vs. Present Mic; (8) Hagakure, Shoji, & Ben vs. Snipe; (9) Sero & Mineta vs. Midnight; (10) Midoriya & Bakugo vs. All Might."
+      },
+      {
+        "arc_order": 9,
+        "title": "OVA: Training of the Dead",
+        "facts": "Class 1-A holds a joint survival-training exercise with students from Isamu Academy High School, including Romero Fujimi's Zombie Virus Quirk."
+      },
+      {
+        "arc_order": 10,
+        "title": "Movie 1: My Hero Academia: Two Heroes (July)",
+        "facts": "During summer break before the training camp, All Might and students visit the artificial mobile city I-Island for the I-Expo, where villains led by Wolfram seize the security system; David and Melissa Shield assist."
+      },
+      {
+        "arc_order": 11,
+        "title": "Forest Training Camp Arc (August)",
+        "facts": "Class 1-A and 1-B train Quirk limits under the Wild, Wild Pussycats in the Beast's Forest before the League's Vanguard Action Squad ambushes the Test of Courage and kidnaps Katsuki Bakugo. Ben is paired with Mashirao Ojiro and Hanta Sero during the Test of Courage."
+      },
+      {
+        "arc_order": 12,
+        "title": "Hideout Raid Arc (August)",
+        "facts": "Pro Heroes raid the League's bar and Nomu factory in Kamino Ward while Deku's group rescues Bakugo. All Might defeats All For One at the cost of the last embers of One For All, retiring as Symbol of Peace."
+      },
+      {
+        "arc_order": 13,
+        "title": "Provisional Hero License Exam Arc (September)",
+        "facts": "UA transitions to the Heights Alliance dorms. Students develop Ultimate Moves and compete against Shiketsu and Ketsubutsu High at Takoba National Stadium (includes OVA: Make It! Do-or-Die Survival Training). In the first-round free-for-all, Ben groups up with Mezo Shoji and Mashirao Ojiro."
+      },
+      {
+        "arc_order": 14,
+        "title": "Shie Hassaikai Arc (September/October)",
+        "facts": "Students join Pro Hero Work-Studies. Under Sir Nighteye, Deku, Mirio Togata, and Pro Heroes raid Overhaul's Shie Hassaikai compound to rescue Eri and stop Quirk-Destroying Bullets."
+      },
+      {
+        "arc_order": 15,
+        "title": "Remedial Course Arc (October)",
+        "facts": "Bakugo, Todoroki, Inasa Yoarashi, and Camie Utsushimi attend remedial license classes with Gang Orca, Present Mic, All Might, and Endeavor."
+      },
+      {
+        "arc_order": 16,
+        "title": "U.A. School Festival Arc (November)",
+        "facts": "Class 1-A prepares a live concert and dance for the UA School Festival to help Eri smile, while Gentle Criminal and La Brava attempt to infiltrate the campus."
+      },
+      {
+        "arc_order": 17,
+        "title": "Spin-off Series: Team-Up Missions & School Briefs",
+        "facts": "Side-story missions pairing UA students with Pro Heroes across Japan (Team-Up Missions) and slice-of-life dorm/school events (School Briefs)."
+      },
+      {
+        "arc_order": 18,
+        "title": "Pro Hero Arc (November)",
+        "facts": "Following the Hero Billboard Chart JP, newly crowned #1 Hero Endeavor and #2 Hero Hawks battle the intelligent High-End Nomu Hood in Kyushu."
+      },
+      {
+        "arc_order": 19,
+        "title": "Joint Training Arc (December)",
+        "facts": "Class 1-A and Class 1-B face off in team battles across Ground Gamma with Hitoshi Shinso joining. Exact canon match order: Round 1: Team Asui (Asui, Kirishima, Kaminari, Koda, Shinso) vs. Team Shiozaki; Round 2: Team Yaoyorozu (Yaoyorozu, Tokoyami, Aoyama, Hagakure, & Ben) vs. Team Kendo (Kendo, Kuroiro, Komori, Fukidashi); Round 3: Team Todoroki vs. Team Tetsutetsu; Round 4: Team Bakugo vs. Team Tokage; Round 5: Team Midoriya vs. Team Monoma & Shinso."
+      },
+      {
+        "arc_order": 20,
+        "title": "Meta Liberation Army Arc (December)",
+        "facts": "The League of Villains clashes with Re-Destro's 110,000-member Meta Liberation Army in Deika City, merging into the Paranormal Liberation Front under Shigaraki."
+      },
+      {
+        "arc_order": 21,
+        "title": "Movie 2: My Hero Academia: Heroes Rising (Mid-December)",
+        "facts": "Class 1-A acts as temporary Pro Heroes on remote Nabu Island when the villain Nine and his squad attack to steal a cell-regeneration Quirk."
+      },
+      {
+        "arc_order": 22,
+        "title": "Endeavor Agency Arc (January)",
+        "facts": "Winter Work-Studies under Endeavor (includes OVAs: Hero League Baseball and Laugh! As If You Are in Hell) while Hawks secretly gathers intel inside the Paranormal Liberation Front."
+      },
+      {
+        "arc_order": 23,
+        "title": "Movie 3: My Hero Academia: World Heroes' Mission (Late January)",
+        "facts": "Pro Heroes and Work-Study students deploy globally to stop Flect Turn and the anti-Quirk cult Humarise from detonating Ideological Trigger Bombs across 25 countries."
+      },
+      {
+        "arc_order": 24,
+        "title": "Paranormal Liberation War Arc (March)",
+        "facts": "Heroes launch simultaneous raids on Jaku Hospital and Gunga Mountain Villa, triggering Shigaraki's incomplete awakening and Gigantomachia's rampage across Japan. Ben is stationed with the Gunga Mountain Villa Rearguard alongside Class 1-A students."
+      },
+      {
+        "arc_order": 25,
+        "title": "Dark Hero Arc (April)",
+        "facts": "Following the Tartarus prison breakouts and collapse of hero society, Deku leaves UA to hunt All For One's assassins (like Lady Nagant) solo until Class 1-A tracks him down and brings him back."
+      },
+      {
+        "arc_order": 26,
+        "title": "Star and Stripe Arc (Spring)",
+        "facts": "America's #1 Hero, Cathleen Bate (Star and Stripe), engages Shigaraki over the Pacific Ocean using New Order, crippling several of his Quirks before falling."
+      },
+      {
+        "arc_order": 27,
+        "title": "U.A. Traitor Arc (Spring)",
+        "facts": "Yuga Aoyama is uncovered as All For One's reluctant informant; UA converts into the fortified Troy system and sets a trap for the final battle."
+      },
+      {
+        "arc_order": 28,
+        "title": "Movie 4: My Hero Academia: You're Next (Pre-Final War)",
+        "facts": "Before the final war, a massive flying fortress appears over ruined Japan led by Dark Might and the Gollini crime family."
+      },
+      {
+        "arc_order": 29,
+        "title": "Final War Arc (Spring)",
+        "facts": "Heroes split the Paranormal Liberation Front across multiple battlefields\u2014including the Coffin in the Sky, Gunga, Kamino, and Okuto Island\u2014in the final showdown against Shigaraki and All For One. Ben is deployed to the Gunga Mountain Villa Front."
+      },
+      {
+        "arc_order": 30,
+        "title": "Epilogue & Spin-off: More / Time-Skip",
+        "facts": "Post-war reconstruction of hero society and the 8-year time-skip following Class 1-A's careers as adult Pro Heroes."
+      }
+    ]
+  },
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Welcome to **UA Entrance Exam Arc (February)**, Ben. The towering gates of UA High stand before you, humming with nervous examinees. You adjust the collar of your middle school uniform as Present Mic's voice booms from the auditorium. What do you do?"
+    }
+  ]
+}
