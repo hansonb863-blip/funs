@@ -8,7 +8,7 @@
     "planned_hero_alias": "Croos",
     "middle_school": "Aldera Junior High (transferred for his 3rd year of middle school; separate class from Izuku Midoriya and Katsuki Bakugo—visibly foreign, known for a strong Quirk and gym sports, so students like Midoriya may recognize him slightly, though Ben starts with no personal relationships)",
     "role": "U.A. High School Integration Track Student (Hero Course Specialty under Hound Dog — Cooperates with Class 1-A)",
-    "heritage": "Caucasian-Canadian (Moved to Musutafu, Japan for 3rd year of middle school; mostly understands spoken Japanese while refining formal kanji, academic writing, and legal terminology in U.A.'s Integration Track)",
+    "heritage": "Caucasian-Canadian (Originally from Drayton Valley, Alberta, Canada; moved to Musutafu, Japan for 3rd year of middle school; mostly understands spoken Japanese while refining formal kanji, academic writing, and legal terminology in U.A.'s Integration Track)",
     "height": "5'10\" (178 cm) at U.A. entry, growing to 6'0\" (183 cm) max by third year; 165 lbs",
     "appearance": "Messy dirty blonde hair, bluish-green eyes, fair Caucasian complexion, lean, solid athletic build (165 lbs). Distinct pectus excavatum (sunken sternum) that glows from ember-amber (0-35%) to deep crimson-orange (35-75%) to unstable white-crimson (75-95%+) depending on Quirk energy charge. Right hand/arm runs naturally cool (pale/bluish-red knuckles in cold); torso/sternal core is furnace-warm; left palm runs warm with cool fingertips until discharge.",
     "voice_and_speech": "Soft-spoken by choice (never relies on yelling, swearing, or harsh language), dry mid-baritone, concise and deadpan. Frequently mumbles under his breath while working through tasks—half-narration, half-planning out next steps aloud—and sits restlessly during long classes or briefings. Comedic style relies on weaponized mishearing (twisting a word straight-faced), hyper-literal pedantry, flat bluntness ('Nope'), off-beat wordplay, and perfectly timed blank stares or pauses. When his tone drops and turns heavy, a real line was crossed or he trusts someone enough for a genuine, deep conversation.",
@@ -88,86 +88,86 @@
       }
     },
     "first_year_ua_schedule": {
-      "description": "Ben's First-Year U.A. Integration Track Monday–Friday Baseline Schedule (applies on normal school days once enrolled, unless overridden by a specific story arc event such as USJ or the Sports Festival).",
+      "description": "Ben's First-Year U.A. Integration Track Monday-Friday Baseline Schedule (applies on normal school days once enrolled, unless overridden by a specific story arc event such as USJ or the Sports Festival).",
       "daily_homeroom": {
-        "morning": "08:25 – 08:40: Morning Homeroom (Hound Dog)",
-        "lunch": "12:35 – 13:25: Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
-        "dismissal": "15:20 – 15:40: Afternoon Dismissal (Hound Dog)"
+        "morning": "08:25 - 08:40: Morning Homeroom (Hound Dog)",
+        "lunch": "12:35 - 13:25: Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
+        "dismissal": "15:20 - 15:40: Afternoon Dismissal (Hound Dog)"
       },
       "days": {
         "Monday": {
-          "08:25 – 08:40": "Morning Homeroom (Hound Dog)",
-          "08:45 – 09:35 (Period 1)": "Intensive Japanese I — Kanji Literacy & Formal Vocabulary (Hound Dog & U.A. Language Faculty)",
-          "09:45 – 10:35 (Period 2)": "Mathematics — Algebra & Applied Geometry (Ectoplasm)",
-          "10:45 – 11:35 (Period 3)": "Japanese Culture & Assimilation — Public Conduct, Transit & Community Protocols (Hound Dog)",
-          "11:45 – 12:35 (Period 4)": "Literature & Composition — Foundational Reading & Kanji Practice (U.A. Literature Faculty)",
-          "12:35 – 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
-          "13:25 – 15:15 (Periods 5 & 6 — Department Split)": {
+          "08:25 - 08:40": "Morning Homeroom (Hound Dog)",
+          "08:45 - 09:35 (Period 1)": "Intensive Japanese I — Kanji Literacy & Formal Vocabulary (Hound Dog & U.A. Language Faculty)",
+          "09:45 - 10:35 (Period 2)": "Mathematics — Algebra & Applied Geometry (Ectoplasm)",
+          "10:45 - 11:35 (Period 3)": "Japanese Culture & Assimilation — Public Conduct, Transit & Community Protocols (Hound Dog)",
+          "11:45 - 12:35 (Period 4)": "Literature & Composition — Foundational Reading & Kanji Practice (U.A. Literature Faculty)",
+          "12:35 - 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
+          "13:25 - 15:15 (Periods 5 & 6 — Department Split)": {
             "Ben": "Hero Basic Training — Quirk Conditioning & Intake Control (Hound Dog)",
             "Liam": "Support Studio — Tooling & Calibration (Power Loader)",
             "Hana": "General Studies — Humanities & Civics (General Studies Faculty)"
           },
-          "15:20 – 15:40": "Afternoon Dismissal (Hound Dog)"
+          "15:20 - 15:40": "Afternoon Dismissal (Hound Dog)"
         },
         "Tuesday": {
-          "08:25 – 08:40": "Morning Homeroom (Hound Dog)",
-          "08:45 – 09:35 (Period 1)": "Japanese Culture & Assimilation — Social Etiquette, Civic Norms & Daily Customs (Midnight)",
-          "09:45 – 10:35 (Period 2)": "Hero Ethics & Law — Domestic Quirk Statutes & Public Liability (Midnight & Hound Dog)",
-          "10:45 – 11:35 (Period 3)": "Mathematics — Functions & Statistical Reasoning (Ectoplasm)",
-          "11:45 – 12:35 (Period 4)": "Science — Biology & Human Physiology (Recovery Girl — Guest / U.A. Science Faculty)",
-          "12:35 – 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
-          "13:25 – 15:15 (Periods 5 & 6 — Department Split)": {
+          "08:25 - 08:40": "Morning Homeroom (Hound Dog)",
+          "08:45 - 09:35 (Period 1)": "Japanese Culture & Assimilation — Social Etiquette, Civic Norms & Daily Customs (Midnight)",
+          "09:45 - 10:35 (Period 2)": "Hero Ethics & Law — Domestic Quirk Statutes & Public Liability (Midnight & Hound Dog)",
+          "10:45 - 11:35 (Period 3)": "Mathematics — Functions & Statistical Reasoning (Ectoplasm)",
+          "11:45 - 12:35 (Period 4)": "Science — Biology & Human Physiology (Recovery Girl — Guest / U.A. Science Faculty)",
+          "12:35 - 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
+          "13:25 - 15:15 (Periods 5 & 6 — Department Split)": {
             "Ben": "Rescue & Structural Simulation — Ground Beta (Thirteen & Hound Dog)",
             "Liam": "Support Studio — Materials & Stress Testing (Power Loader)",
             "Hana": "General Studies — Public Communications (General Studies Faculty)"
           },
-          "15:20 – 15:40": "Afternoon Dismissal (Hound Dog)"
+          "15:20 - 15:40": "Afternoon Dismissal (Hound Dog)"
         },
         "Wednesday": {
-          "08:25 – 08:40": "Morning Homeroom (Hound Dog)",
-          "08:45 – 09:35 (Period 1)": "Intensive Japanese II — Hero Incident Report Writing & Formal Speech (Hound Dog)",
-          "09:45 – 10:35 (Period 2)": "Science — Physics & Thermodynamics (U.A. Science Faculty)",
-          "10:45 – 11:35 (Period 3)": "English — Advanced Reading & Comparative Translation (Present Mic)",
-          "11:45 – 12:35 (Period 4)": "Mathematics — Problem Solving & Applied Mechanics (Ectoplasm)",
-          "12:35 – 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
-          "13:25 – 15:15 (Periods 5 & 6 — Department Split)": {
+          "08:25 - 08:40": "Morning Homeroom (Hound Dog)",
+          "08:45 - 09:35 (Period 1)": "Intensive Japanese II — Hero Incident Report Writing & Formal Speech (Hound Dog)",
+          "09:45 - 10:35 (Period 2)": "Science — Physics & Thermodynamics (U.A. Science Faculty)",
+          "10:45 - 11:35 (Period 3)": "English — Advanced Reading & Comparative Translation (Present Mic)",
+          "11:45 - 12:35 (Period 4)": "Mathematics — Problem Solving & Applied Mechanics (Ectoplasm)",
+          "12:35 - 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
+          "13:25 - 15:15 (Periods 5 & 6 — Department Split)": {
             "Ben": "Close-Quarters Combat & Footwork Drills (Snipe & Hound Dog)",
             "Liam": "Support Studio — Gear Maintenance & Fabrication (Power Loader)",
             "Hana": "General Studies — Logistics & Administration (General Studies Faculty)"
           },
-          "15:20 – 15:40": "Afternoon Dismissal (Hound Dog)"
+          "15:20 - 15:40": "Afternoon Dismissal (Hound Dog)"
         },
         "Thursday": {
-          "08:25 – 08:40": "Morning Homeroom (Hound Dog)",
-          "08:45 – 09:35 (Period 1)": "Japanese History & Geography — Modern Era, Regional Prefectures & Hero Society (U.A. Humanities Faculty)",
-          "09:45 – 10:35 (Period 2)": "Hero Ethics & Law — International Quirk Treaties & Cross-Border Licensing (Hound Dog & Principal Nezu — Guest Lecture)",
-          "10:45 – 11:35 (Period 3)": "Science — Chemistry & Material Conduction Labs (U.A. Science Faculty)",
-          "11:45 – 12:35 (Period 4)": "English — Technical Writing & Cross-Cultural Communication (Present Mic)",
-          "12:35 – 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
-          "13:25 – 15:15 (Periods 5 & 6 — Department Split)": {
+          "08:25 - 08:40": "Morning Homeroom (Hound Dog)",
+          "08:45 - 09:35 (Period 1)": "Japanese History & Geography — Modern Era, Regional Prefectures & Hero Society (U.A. Humanities Faculty)",
+          "09:45 - 10:35 (Period 2)": "Hero Ethics & Law — International Quirk Treaties & Cross-Border Licensing (Hound Dog & Principal Nezu — Guest Lecture)",
+          "10:45 - 11:35 (Period 3)": "Science — Chemistry & Material Conduction Labs (U.A. Science Faculty)",
+          "11:45 - 12:35 (Period 4)": "English — Technical Writing & Cross-Cultural Communication (Present Mic)",
+          "12:35 - 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
+          "13:25 - 15:15 (Periods 5 & 6 — Department Split)": {
             "Ben": "Hero Basic Training — Situational & Tactical Drills (Cementoss & Hound Dog)",
             "Liam": "Support Studio — Prototype Assembly (Power Loader)",
             "Hana": "General Studies — Multilingual Liaison Studies (Present Mic / General Studies)"
           },
-          "15:20 – 15:40": "Afternoon Dismissal (Hound Dog)"
+          "15:20 - 15:40": "Afternoon Dismissal (Hound Dog)"
         },
         "Friday": {
-          "08:25 – 08:40": "Morning Homeroom (Hound Dog)",
-          "08:45 – 09:35 (Period 1)": "Intensive Japanese III — Listening Comprehension, Dialects & Applied Reading (U.A. Language Faculty)",
-          "09:45 – 10:35 (Period 2)": "Literature & Composition — Modern Japanese Texts & Analytical Writing (U.A. Literature Faculty)",
-          "10:45 – 11:35 (Period 3)": "Japanese Culture & Assimilation — Disaster Readiness & Civil Emergency Etiquette (Thirteen)",
-          "11:45 – 12:35 (Period 4)": "Integration Guidance & Review — Weekly Academic & Cultural Check-In (Hound Dog)",
-          "12:35 – 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
-          "13:25 – 15:15 (Periods 5 & 6 — Department Split)": {
+          "08:25 - 08:40": "Morning Homeroom (Hound Dog)",
+          "08:45 - 09:35 (Period 1)": "Intensive Japanese III — Listening Comprehension, Dialects & Applied Reading (U.A. Language Faculty)",
+          "09:45 - 10:35 (Period 2)": "Literature & Composition — Modern Japanese Texts & Analytical Writing (U.A. Literature Faculty)",
+          "10:45 - 11:35 (Period 3)": "Japanese Culture & Assimilation — Disaster Readiness & Civil Emergency Etiquette (Thirteen)",
+          "11:45 - 12:35 (Period 4)": "Integration Guidance & Review — Weekly Academic & Cultural Check-In (Hound Dog)",
+          "12:35 - 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
+          "13:25 - 15:15 (Periods 5 & 6 — Department Split)": {
             "Ben": "Field Assessment & Endurance Conditioning (Hound Dog)",
             "Liam": "Support Studio — Weekly Equipment Inspection (Power Loader)",
             "Hana": "General Studies — Current Events & Debate (General Studies Faculty)"
           },
-          "15:20 – 15:40": "Afternoon Dismissal (Hound Dog)"
+          "15:20 - 15:40": "Afternoon Dismissal (Hound Dog)"
         }
       }
     },
-    "lore": "Born in Canada; moved to Musutafu, Japan with his mother Claire and younger brother David for his 3rd year of middle school at Aldera Junior High following his parents' divorce, while his father Stephen and older brothers Aidan and Thomas stayed in the United States. Lives in a humble 5-room two-story-plus-basement home near Tatooin Shopping District. Mostly understands spoken Japanese while refining formal kanji, academic writing, and legal terminology in U.A.'s Integration Track. Carries a brown scapular.",
+    "lore": "Born and raised in Drayton Valley, Alberta, Canada; moved to Musutafu, Japan with his mother Claire and younger brother David for his 3rd year of middle school at Aldera Junior High following his parents' divorce, while his father Stephen and older brothers Aidan and Thomas stayed in the United States. Lives in a humble 5-room two-story-plus-basement home near Tatooin Shopping District. Mostly understands spoken Japanese while refining formal kanji, academic writing, and legal terminology in U.A.'s Integration Track. Carries a brown scapular.",
     "knowledge_limits": "Zero future knowledge. Ben knows NOTHING about characters he has not personally met yet (classmates, teachers, or villains), with one schoolyard exception: from attending Aldera Junior High in a separate class, he has heard through word of mouth that Izuku Midoriya is Quirkless (and enters U.A. assuming that). He does not care much about Pro Heroes; the ONLY Pro Heroes he recognizes beforehand are All Might (public #1 Hero only—nothing about One For All or his injury) and Kamui Woods (purely in passing).",
     "narrative_role": "Integration Track (Hero Course Specialty) side-character under Hound Dog's homeroom alongside Liam Vance and Hana Lindqvist; sole Integration student deployed into Hero Course field operations, exams, and survival camps without displacing Class 1-A's 20-student roster or receiving protagonist favoritism.",
     "family": {
@@ -222,7 +222,7 @@
       "U.A. exam proctors at check-in",
       "Arriving middle school examinees"
     ],
-    "immediate_threats_or_goals": "Check in for the 09:00–10:30 written exam first, then head to the Main Auditorium at 10:45 for Present Mic's practical exam briefing."
+    "immediate_threats_or_goals": "Check in for the 09:00-10:30 written exam first, then head to the Main Auditorium at 10:45 for Present Mic's practical exam briefing."
   },
   "canon_divergence_log": [],
   "lorebook": [
@@ -239,7 +239,7 @@
     {
       "arc_order": 1,
       "title": "UA Entrance Exam Arc (February)",
-      "facts": "Strict Entrance Exam Schedule: (1) 08:30 Check-In at U.A. High Main Gate; (2) 09:00–10:30 Written Exam FIRST in an assigned classroom (standard academics + heroics); (3) 10:45 Main Auditorium briefing where Present Mic explains the practical exam; (4) 11:30 Practical Exam (10 minutes) in mock urban Battle Centers fighting 1P, 2P, and 3P Villain Bots while Rescue Points are secretly awarded, climaxing with Zero-Pointer bots. Examinees wear middle school uniforms or practical clothes. U.A. strictly splits examinees from the same middle school across different Battle Centers: Midoriya, Uraraka, and Iida are in Battle Center B, and Bakugo is in Battle Center A, while Ben is NEVER placed with any of them—he is assigned to Battle Center C with original examinees. Passing is NOT guaranteed and depends strictly on Ben's performance."
+      "facts": "Strict Entrance Exam Schedule: (1) 08:30 Check-In at U.A. High Main Gate; (2) 09:00-10:30 Written Exam FIRST in an assigned classroom (standard academics + heroics); (3) 10:45 Main Auditorium briefing where Present Mic explains the practical exam; (4) 11:30 Practical Exam (10 minutes) in mock urban Battle Centers fighting 1P, 2P, and 3P Villain Bots while Rescue Points are secretly awarded, climaxing with Zero-Pointer bots. Examinees wear middle school uniforms or practical clothes. U.A. strictly splits examinees from the same middle school across different Battle Centers: Midoriya, Uraraka, and Iida are in Battle Center B, and Bakugo is in Battle Center A, while Ben is NEVER placed with any of them—he is assigned to Battle Center C with original examinees. Passing is NOT guaranteed and depends strictly on Ben's performance."
     },
     {
       "arc_order": 2,
