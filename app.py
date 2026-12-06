@@ -85,95 +85,107 @@ RISK_BONUS = {
 }
 
 ARC_SYSTEM_PROFILES = {
-    1: {
+    "entrance_exam": {
         "key": "entrance_exam",
         "canon_anchors": "Feb 26 written exam (09:00-10:30), Present Mic auditorium briefing (10:45), Battle Center C practical (11:30) with original examinees only, Early March main-teacher hologram disc.",
         "improv_rules": "Reward creative non-lethal bot disables, crowd/rescue prioritization, and original examinee rivalries; track written_score alongside villain_points and hidden rescue_events.",
         "default_data": {"written_score": 0},
     },
-    2: {
+    "quirk_apprehension": {
         "key": "quirk_apprehension",
         "canon_anchors": "Apr 6 First Day baseline assessment (8 physical/quirk tests) with threat of last-place expulsion.",
         "improv_rules": "Allow clever Bio-Web/Threading applications in non-combat tests (dash, ball throw, grip); Aizawa/Hound Dog impression shifts with effort and restraint.",
         "default_data": {"test_scores": [], "quirk_creativity_bonus": 0, "aizawa_impression": 0},
     },
-    3: {
+    "battle_trial": {
         "key": "battle_trial",
         "canon_anchors": "Apr 10 Indoor 2v2 Combat Training around a mock nuclear weapon.",
         "improv_rules": "Branch on stealth/containment vs. direct combat and partner coordination; collateral damage penalizes MVP grade.",
         "default_data": {"objective_secured": False, "teammate_coordination": 0, "combat_efficiency": 0, "tactical_improvisation": 0, "collateral_damage": 0},
     },
-    4: {
+    "usj": {
         "key": "usj",
         "canon_anchors": "Apr 17 USJ rescue training ambushed by Shigaraki, Kurogiri, and the Anti-Symbol Nomu.",
         "improv_rules": "If Ben prevents a canon injury, holds a zone, or assists backup/All Might early, log a canon divergence and adapt villain tactics.",
         "default_data": {"allies_protected": 0, "villains_neutralized": 0, "boss_interference": 0, "comms_or_backup_assist": False, "injury_severity": 0},
     },
-    5: {
+    "sports_festival": {
         "key": "sports_festival",
         "canon_anchors": "May 13 U.A. Sports Festival (Obstacle Race -> Cavalry Battle -> 1v1 Tournament) followed by Hero Name Presentation ('Sanctus').",
         "improv_rules": "Tournament brackets, media spotlight, and pro hero draft offers scale dynamically from Ben's obstacle rank, alliances, and scout interest.",
         "default_data": {"obstacle_race_rank": 42, "cavalry_battle_points": 0, "cavalry_qualified": False, "tournament_round_reached": "None", "pro_hero_scout_interest": 0},
     },
-    6: {
+    "internship_hosu": {
         "key": "internship_hosu",
         "canon_anchors": "May 19-25 1-week pro agency internships; Nomu attack in Hosu and Hero Killer Stain.",
         "improv_rules": "Track agency trust and rule compliance; unauthorized Hosu intervention triggers canon-style police cover-up vs. public credit divergence.",
         "default_data": {"patrol_efficiency": 0, "mentor_trust": 50, "civilian_evacuations": 0, "stain_encounter_contribution": 0, "rule_compliance": 0},
     },
-    7: {
+    "final_exams": {
         "key": "final_exams",
         "canon_anchors": "Jun 29-Jul 1 First-Term Written Finals + 2v1 Practical Exam vs. U.A. Teachers (escape gate or handcuff).",
         "improv_rules": "Reward exploiting teacher weaknesses and partner synergy; failing either half sends Ben to summer remedial track.",
         "default_data": {"written_score": 0, "practical_passed": False, "teacher_counterplay": 0, "partner_synergy": 0},
     },
-    8: {
+    "forest_kamino": {
         "key": "forest_kamino",
         "canon_anchors": "Aug 1-7 Forest Training Camp (Wild, Wild Pussycats) ambushed by Vanguard Action Squad, leading to Aug 8-12 Kamino Hideout Raid.",
         "improv_rules": "Quirk training gains carry directly into combat; preventing a canon capture or shifting Kamino rescue creates a major canon divergence.",
         "default_data": {"quirk_training_gains": 0, "students_rescued": 0, "villains_repelled": 0, "kamino_impact": 0},
     },
-    9: {
+    "provisional_license": {
         "key": "provisional_license",
         "canon_anchors": "Sep 1-14 Heights Alliance move-in & Provisional Hero License Exam (Phase 1: eliminate 2 targets; Phase 2: H.U.C. disaster rescue starting at 100 pts, pass >= 50).",
         "improv_rules": "Apply strict point deductions for unsafe rescues or poor triage, and bonuses for coordination and villain containment.",
         "default_data": {"phase1_targets_eliminated": 0, "phase1_eliminated_early": False, "phase2_deductions": 0, "phase2_bonuses": 0},
     },
-    10: {
+    "shie_hassaikai": {
         "key": "shie_hassaikai",
         "canon_anchors": "Autumn Work-Studies, Nighteye intel gathering, Eri protection, and underground raid against Overhaul.",
         "improv_rules": "Reward recon, quirk-suppression counterplay, and Eri/ally protection; raid outcomes can alter casualties and agency standing.",
         "default_data": {"intel_gathered": 0, "eri_protection_score": 0, "combat_support_impact": 0},
     },
-    11: {
+    "school_festival": {
         "key": "school_festival",
         "canon_anchors": "Nov 1-10 U.A. School Festival, Eri's smile, and Gentle Criminal / La Brava infiltration.",
         "improv_rules": "Balance festival morale/logistics with stealth interception if Ben spots Gentle outside campus.",
         "default_data": {"morale_contribution": 0, "performance_or_logistics_score": 0, "disruption_prevented": False},
     },
-    12: {
+    "joint_training": {
         "key": "joint_training",
         "canon_anchors": "Dec 1-20 Joint Training (5v5 matches at Ground Gamma) & Nabu Island.",
         "improv_rules": "Track captures, teammate losses, and mid-match quirk adaptation or Threading mastery.",
         "default_data": {"match_won": False, "opponents_captured": 0, "teammates_lost": 0, "adaptation_bonus": 0},
     },
-    13: {
+    "endeavor_agency": {
         "key": "endeavor_agency",
         "canon_anchors": "Jan 5-31 Winter Work-Studies focused on response speed, parallel processing, and war prep.",
         "improv_rules": "Improvised street incidents test response tempo and multi-tasking under pressure.",
         "default_data": {"response_speed_score": 0, "parallel_processing_mastery": 0, "civilian_saves": 0},
     },
-    14: {
+    "war_arc": {
         "key": "war_arc",
         "canon_anchors": "Mar 24-31 Paranormal Liberation War (Jaku Hospital & Gunga Mountain Villa raids).",
         "improv_rules": "Every evacuation, ally save, and frontline hold shifts regional casualty rates and post-war hero society trust.",
         "default_data": {"evacuation_count": 0, "frontline_hold_score": 0, "plf_neutralized": 0, "ally_saves": 0, "exhaustion_strain": 0},
     },
-    15: {
+    "final_war": {
         "key": "final_war",
         "canon_anchors": "Dark Hero, U.A. Coffin/Shelter defense, and Final War against All For One & Shigaraki.",
         "improv_rules": "Synthesize all prior alliances, canon divergences, and Threading mastery into final battlefield outcomes and pro debut trajectory.",
         "default_data": {"alliance_coordination": 0, "civilian_shelter_morale": 0, "key_villain_disruption": 0, "quirk_mastery_peak": 0},
+    },
+    "offscreen_or_bystander": {
+        "key": "offscreen_or_bystander",
+        "canon_anchors": "Follow this lorebook entry's Off-Screen Canon and Ben's Integration Track.",
+        "improv_rules": "Ben is absent or non-participating in the main canon conflict by default; keep him in his normal U.A./Musutafu routine or watching news unless he actively chooses to intervene and creates a canon divergence.",
+        "default_data": {"divergence_notes": []},
+    },
+    "narrative_track": {
+        "key": "narrative_track",
+        "canon_anchors": "Follow this lorebook entry's Canon Anchors and Ben's Integration Track.",
+        "improv_rules": "Balance daily U.A. Integration schedule, character relationships, and Quirk conditioning with organic canon divergences.",
+        "default_data": {"milestones": []},
     },
 }
 
@@ -198,13 +210,29 @@ SENSORY_ENVIRONMENT_OPTIONS = [
     "Overwhelming Sensory Chaos"
 ]
 
-FEMALE_CHARACTER_KEYWORDS = [
+FEMALE_CHARACTER_WORDS = [
     "hana", "lindqvist", "midnight", "kayama", "nemuri", "thirteen", "recovery girl",
     "chiyo", "ochaco", "uraraka", "uravity", "mina", "ashido", "pinky", "tsuyu",
     "asui", "froppy", "momo", "yaoyorozu", "creati", "kyoka", "jiro", "toru",
-    "hagakure", "girl", "woman", "women", "lady", "miss ", "ms.", "mrs.", "female",
-    "examinee girl", "her ", "she "
+    "hagakure", "girl", "girls", "woman", "women", "lady", "ladies", "miss",
+    "ms", "mrs", "female", "her", "she"
 ]
+FEMALE_KEYWORD_PATTERN = re.compile(
+    r"\b(?:" + "|".join(re.escape(w) for w in FEMALE_CHARACTER_WORDS) + r")\b",
+    re.IGNORECASE
+)
+
+MALE_CHARACTER_WORDS = [
+    "liam", "vance", "hound dog", "inui", "izuku", "midoriya", "deku",
+    "katsuki", "bakugo", "shoto", "todoroki", "tenya", "iida", "aizawa",
+    "all might", "toshinori", "present mic", "nezu", "power loader",
+    "ectoplasm", "snipe", "cementoss", "kirishima", "kaminari", "tokoyami",
+    "shoji", "ojiro", "aoyama", "david", "stephen", "aidan", "tomas"
+]
+MALE_KEYWORD_PATTERN = re.compile(
+    r"\b(?:" + "|".join(re.escape(w) for w in MALE_CHARACTER_WORDS) + r")\b",
+    re.IGNORECASE
+)
 
 DEFAULT_FIRST_YEAR_UA_SCHEDULE = {
     "description": "Ben's First-Year U.A. Integration Track Monday-Friday Baseline Schedule (applies on normal school days once enrolled, unless overridden by a specific story arc event such as USJ or the Sports Festival).",
@@ -372,6 +400,37 @@ def get_default_api_key() -> str:
     return os.getenv("OPENAI_API_KEY", "").strip()
 
 
+def _normalize_model_id(model_name: str) -> str:
+    """Convert display names like 'GPT-4.1' or 'GPT-6.2 Sol' into valid lowercase API slugs."""
+    return re.sub(r"\s+", "-", str(model_name or "gpt-4.1").strip().lower())
+
+
+def _get_auditor_model(model_name: str) -> str:
+    """Use a fast, low-cost model in the same family for background JSON auditing and memory compression."""
+    clean = _normalize_model_id(model_name)
+    if clean.startswith("gpt-4.1"):
+        return "gpt-4.1-mini"
+    if clean.startswith("gpt-4o"):
+        return "gpt-4o-mini"
+    if clean.startswith("gpt-6"):
+        return "gpt-6-luna"
+    return clean
+
+
+def _chat_create(client, model_name, messages, temperature=None, json_mode=False, stream=False):
+    """Calls Chat Completions safely across standard and reasoning models."""
+    clean_model = _normalize_model_id(model_name)
+    kwargs = {"model": clean_model, "messages": messages}
+    no_temp_prefixes = ("gpt-6", "gpt-5", "o1", "o3", "o4")
+    if temperature is not None and not clean_model.startswith(no_temp_prefixes):
+        kwargs["temperature"] = temperature
+    if json_mode:
+        kwargs["response_format"] = {"type": "json_object"}
+    if stream:
+        kwargs["stream"] = True
+    return client.chat.completions.create(**kwargs)
+
+
 def calculate_rescue_points(events: list[dict], villain_points: int) -> int:
     """
     events: list of dicts from AI judge, e.g.:
@@ -405,29 +464,97 @@ def calculate_rescue_points(events: list[dict], villain_points: int) -> int:
     return min(60, round(total))
 
 
-def get_arc_profile(arc_order: int) -> dict:
-    if arc_order in ARC_SYSTEM_PROFILES:
-        return ARC_SYSTEM_PROFILES[arc_order]
-    return ARC_SYSTEM_PROFILES[15]
+def get_active_arc(world_data: dict, current_arc_order: int) -> dict | None:
+    for arc in world_data.get("lorebook", []):
+        if arc.get("arc_order") == current_arc_order:
+            return arc
+    return None
 
 
-def get_arc_score_bucket(metrics: dict, arc_order: int) -> dict:
+def is_entrance_exam_arc(state: dict) -> bool:
+    gs = state.get("game_state", {})
+    arc_order = int(gs.get("current_arc_order", 1))
+    arc = get_active_arc(state, arc_order) or {}
+    title = str(arc.get("title") or gs.get("current_arc_name", "")).lower()
+    if "entrance exam" in title:
+        return True
+    return not title and arc_order == 1
+
+
+def get_arc_profile(arc: dict | None, arc_order: int = 1) -> dict:
+    """Dynamically map any of the 38 lorebook entries by title & track_mode."""
+    if not isinstance(arc, dict):
+        return ARC_SYSTEM_PROFILES["narrative_track"]
+
+    title = str(arc.get("title", "")).lower()
+    track_mode = str(arc.get("track_mode", "")).upper()
+    ben_int = str(arc.get("ben_integration", "")).lower()
+
+    # Check if Ben is absent or non-participating in this arc (e.g., the 2 pre-Ben arcs or bystander arcs)
+    absent_markers = ("ABSENT", "OFFSCREEN", "CANON_ONLY", "PRE_BEN", "BYSTANDER", "NON_PARTICIPANT", "BACKGROUND")
+    if any(m in track_mode for m in absent_markers):
+        return ARC_SYSTEM_PROFILES["offscreen_or_bystander"]
+    if any(phrase in ben_int for phrase in ("not present", "absent from", "does not participate", "non-participant", "off-screen")):
+        return ARC_SYSTEM_PROFILES["offscreen_or_bystander"]
+
+    if "entrance exam" in title:
+        return ARC_SYSTEM_PROFILES["entrance_exam"]
+    if "quirk apprehension" in title or "baseline" in title:
+        return ARC_SYSTEM_PROFILES["quirk_apprehension"]
+    if "battle trial" in title:
+        return ARC_SYSTEM_PROFILES["battle_trial"]
+    if "usj" in title or "unforeseen simulation" in title:
+        return ARC_SYSTEM_PROFILES["usj"]
+    if "sports festival" in title:
+        return ARC_SYSTEM_PROFILES["sports_festival"]
+    if "internship" in title or "hosu" in title or "hero killer" in title or "stain" in title:
+        return ARC_SYSTEM_PROFILES["internship_hosu"]
+    if "final exam" in title:
+        return ARC_SYSTEM_PROFILES["final_exams"]
+    if "forest" in title or "training camp" in title or "kamino" in title or "hideout raid" in title:
+        return ARC_SYSTEM_PROFILES["forest_kamino"]
+    if "provisional" in title or "license" in title:
+        return ARC_SYSTEM_PROFILES["provisional_license"]
+    if "shie hassaikai" in title or "overhaul" in title or "work-stud" in title:
+        return ARC_SYSTEM_PROFILES["shie_hassaikai"]
+    if "school festival" in title or "cultural festival" in title or "gentle" in title:
+        return ARC_SYSTEM_PROFILES["school_festival"]
+    if "joint training" in title:
+        return ARC_SYSTEM_PROFILES["joint_training"]
+    if "endeavor" in title:
+        return ARC_SYSTEM_PROFILES["endeavor_agency"]
+    if "paranormal liberation" in title or ("war" in title and "final" not in title):
+        return ARC_SYSTEM_PROFILES["war_arc"]
+    if "final war" in title or "dark hero" in title or "coffin" in title:
+        return ARC_SYSTEM_PROFILES["final_war"]
+
+    return ARC_SYSTEM_PROFILES["narrative_track"]
+
+
+def get_arc_score_bucket(metrics: dict, arc_order: int, arc: dict | None = None) -> dict:
     arc_scores = metrics.setdefault("arc_scores", {})
     key = str(arc_order)
+    profile = get_arc_profile(arc, arc_order)
     if key not in arc_scores or not isinstance(arc_scores[key], dict):
-        arc_scores[key] = copy.deepcopy(get_arc_profile(arc_order)["default_data"])
+        arc_scores[key] = copy.deepcopy(profile["default_data"])
     else:
-        for k, v in get_arc_profile(arc_order)["default_data"].items():
+        for k, v in profile["default_data"].items():
             arc_scores[key].setdefault(k, copy.deepcopy(v))
     return arc_scores[key]
 
 
-def calculate_arc_outcome(arc_order: int, metrics: dict) -> dict:
-    """Deterministic Python metric evaluator for every arc."""
-    profile = get_arc_profile(arc_order)
+def calculate_arc_outcome(arc_order: int, metrics: dict, arc: dict | None = None) -> dict:
+    """Deterministic Python metric evaluator aligned with all 38 lorebook entries."""
+    profile = get_arc_profile(arc, arc_order)
     arc_key = profile["key"]
-    bucket = get_arc_score_bucket(metrics, arc_order)
+    bucket = get_arc_score_bucket(metrics, arc_order, arc)
 
+    if arc_key == "offscreen_or_bystander":
+        return {
+            "participation": "Off-Screen / Non-Participant by Default",
+            "divergence_allowed": True,
+            "logged_divergences": len(bucket.get("divergence_notes", [])),
+        }
     if arc_key == "entrance_exam":
         vp = int(metrics.get("villain_points", 0))
         rp = calculate_rescue_points(metrics.get("rescue_events", []), vp) if metrics.get("rescue_events") else int(metrics.get("rescue_points", 0))
@@ -516,7 +643,7 @@ def calculate_arc_outcome(arc_order: int, metrics: dict) -> dict:
     if arc_key == "final_war":
         peak = min(100, int(bucket.get("alliance_coordination", 0)) * 3 + int(bucket.get("civilian_shelter_morale", 0)) * 2 + int(bucket.get("key_villain_disruption", 0)) * 3 + int(bucket.get("quirk_mastery_peak", 0)) * 0.2)
         return {"final_war_impact": round(peak)}
-    return {"raw_metrics": bucket}
+    return {"track_status": "Active Integration / Narrative Progression", "milestones_logged": len(bucket.get("milestones", []))}
 
 
 def roll_ben_aspects(user_action: str, state: dict) -> dict:
@@ -528,14 +655,29 @@ def roll_ben_aspects(user_action: str, state: dict) -> dict:
     ledger = state.get("active_scene_ledger", {})
     rels = state.get("relationships", {})
 
-    action_text = f"{user_action} {json.dumps(ledger.get('npcs_present', []))}".lower()
-    talking_to_woman = any(kw in action_text for kw in FEMALE_CHARACTER_KEYWORDS)
+    action_lower = str(user_action or "").lower()
+    npcs_lower = json.dumps(ledger.get("npcs_present", [])).lower()
 
-    # Estimate highest relevant relationship score in the scene
+    action_has_female = bool(FEMALE_KEYWORD_PATTERN.search(action_lower))
+    action_has_male = bool(MALE_KEYWORD_PATTERN.search(action_lower))
+
+    if action_has_female:
+        talking_to_woman = True
+    elif action_has_male:
+        talking_to_woman = False
+    else:
+        talking_to_woman = bool(FEMALE_KEYWORD_PATTERN.search(npcs_lower))
+
+    # Estimate highest relevant relationship score for characters mentioned in action first
     matched_rel_scores = [
         int(score) for npc, score in rels.items()
-        if isinstance(score, int) and npc.lower() in action_text
+        if isinstance(score, int) and npc.lower() in action_lower
     ]
+    if not matched_rel_scores:
+        matched_rel_scores = [
+            int(score) for npc, score in rels.items()
+            if isinstance(score, int) and npc.lower() in npcs_lower
+        ]
     rel_score = max(matched_rel_scores) if matched_rel_scores else 30
 
     # 1. Social / Charisma D100 (Slow-burn introvert; awkward around women)
@@ -600,7 +742,8 @@ def resolve_recovery_roll(player: dict, elapsed_minutes: float = 0.0, medical_ca
     """
     3-stage D100 recovery system:
     1) Severity roll (bounded by current health_status, injuries, stamina, and strain)
-    2) Required Duration roll (scaled realistically in hours/days; medical care speeds up recovery)
+    2) Required Duration roll (scaled realistically in hours/days; medical care speeds up recovery
+       while preserving any existing proportional healing progress)
     3) Amount Recovered roll (strictly gated by elapsed_minutes / required_hours so a 1-min break
        never magically heals days-long injuries or heavy exhaustion)
     """
@@ -626,9 +769,14 @@ def resolve_recovery_roll(player: dict, elapsed_minutes: float = 0.0, medical_ca
     else:
         severity = "Minor (Fatigue / Strain)" if sev_roll <= 80 else "Moderate (Lingering)"
 
-    # Stage 2: Duration D100 (or reuse active tracker duration if already recovering from same severity)
+    # Stage 2: Duration D100 (preserve existing progress fraction if medical care starts mid-recovery)
     dur_roll = random.randint(1, 100)
     if not tracker.get("active") or tracker.get("severity") != severity or medical_care != tracker.get("medical_care", False):
+        prev_fraction = 0.0
+        if tracker.get("active") and tracker.get("severity") == severity:
+            old_req = max(0.5, float(tracker.get("required_hours", 1.0)))
+            prev_fraction = min(0.95, float(tracker.get("elapsed_hours", 0.0)) / old_req)
+
         if severity == "Critical (Hospital-Grade)":
             base_hours = 168 + (dur_roll / 100.0) * 336  # 7 to 21 days
         elif severity == "Severe (Deep)":
@@ -646,7 +794,7 @@ def resolve_recovery_roll(player: dict, elapsed_minutes: float = 0.0, medical_ca
         tracker["active"] = True
         tracker["severity"] = severity
         tracker["required_hours"] = round(base_hours, 1)
-        tracker["elapsed_hours"] = 0.0
+        tracker["elapsed_hours"] = round(prev_fraction * base_hours, 2)
         tracker["medical_care"] = medical_care
 
     # Stage 3: Amount Recovered (strictly scaled to elapsed time vs. required duration + D100 quality)
@@ -685,13 +833,6 @@ def resolve_recovery_roll(player: dict, elapsed_minutes: float = 0.0, medical_ca
         "medical_care": medical_care,
         "note": note,
     }
-
-
-def get_active_arc(world_data: dict, current_arc_order: int) -> dict | None:
-    for arc in world_data.get("lorebook", []):
-        if arc.get("arc_order") == current_arc_order:
-            return arc
-    return None
 
 
 def resolve_action_roll(
@@ -746,7 +887,15 @@ def _make_snapshot(state):
 def _restore_from_snapshot(snap, current_lorebook):
     restored = copy.deepcopy(snap)
     restored["lorebook"] = copy.deepcopy(current_lorebook)
-    return restored
+    return _ensure_state_defaults(restored)
+
+
+def _rewind_state_to_latest_snapshot(messages, current_lorebook, fallback_state):
+    for msg in reversed(messages):
+        snap = msg.get("state_snapshot")
+        if snap:
+            return _restore_from_snapshot(snap, current_lorebook)
+    return copy.deepcopy(fallback_state)
 
 
 def _ensure_state_defaults(state):
@@ -793,7 +942,8 @@ def _ensure_state_defaults(state):
     am.setdefault("stamina_status", f"{p.get('stamina', 100)}% (Fresh)")
     am.setdefault("notable_plays", [])
     am.setdefault("arc_scores", {})
-    get_arc_score_bucket(am, gs["current_arc_order"])
+    active_arc = get_active_arc(state, gs["current_arc_order"])
+    get_arc_score_bucket(am, gs["current_arc_order"], active_arc)
 
     state.setdefault("relationships", {})
     state.setdefault("memory_log", [])
@@ -813,6 +963,17 @@ def load_template():
     state["story_so_far"] = ""
     state["active_scene_ledger"] = copy.deepcopy(DEFAULT_SCENE_LEDGER)
     state["canon_divergence_log"] = []
+
+    # Default to the Entrance Exam arc entry if present in the 38-arc lorebook
+    exam_arc = next(
+        (e for e in state.get("lorebook", []) if "entrance exam" in str(e.get("title", "")).lower()),
+        None
+    )
+    start_order = exam_arc["arc_order"] if exam_arc else 1
+    start_title = exam_arc["title"] if exam_arc else "UA Entrance Exam Arc (February)"
+    state["game_state"]["current_arc_order"] = start_order
+    state["game_state"]["current_arc_name"] = start_title
+
     p = state["player"]
     p["age"] = 15
     p["hero_alias"] = "Undecided (chosen alongside Class 1-A during the Hero Name Presentation following the U.A. Sports Festival)"
@@ -832,8 +993,8 @@ def load_template():
     p["exam_losses_log"] = []
     p["recovery_tracker"] = copy.deepcopy(DEFAULT_RECOVERY_TRACKER)
     p["current_outfit"] = "middle_school_uniform"
-    p["current_arc_order"] = 1
-    p["current_arc_name"] = "UA Entrance Exam Arc (February)"
+    p["current_arc_order"] = start_order
+    p["current_arc_name"] = start_title
     p["calendar"] = copy.deepcopy(DEFAULT_CALENDAR)
     return _ensure_state_defaults(state)
 
@@ -1019,14 +1180,27 @@ def _advance_calendar(cal, minutes_elapsed):
         cal["day"] = day
 
 
-def get_biofield_progression(player):
+def get_biofield_progression(player, state: dict | None = None):
     awakened = player.get("quirk_awakened", False)
     arc_order = int(player.get("current_arc_order", 1))
+    arc_title = str(player.get("current_arc_name", "")).lower()
+    if state:
+        arc = get_active_arc(state, arc_order)
+        if arc and arc.get("title"):
+            arc_title = str(arc["title"]).lower()
+
+    is_late_war = any(k in arc_title for k in ("paranormal liberation", "war", "final", "dark hero", "coffin"))
+    is_mid_plus = any(k in arc_title for k in (
+        "internship", "hosu", "stain", "final exam", "forest", "kamino",
+        "provisional", "license", "shie hassaikai", "school festival",
+        "joint training", "endeavor"
+    ))
+
     if awakened:
         player["quirk_stage"] = "Awakened (Threading)"
-        if arc_order >= 15:
+        if is_late_war:
             mastery_note = "Seasoned Awakened Mastery — effortless multi-target threading & low-cost Arc-Step bursts"
-        elif arc_order >= 6:
+        elif is_mid_plus:
             mastery_note = "Developing Awakened Mastery — smoother filament routing & cleaner Arc-Step control"
         else:
             mastery_note = "Early Awakened Mastery — insulated filaments eliminate density headaches; refining multi-thread control & Arc-Step efficiency"
@@ -1043,9 +1217,9 @@ def get_biofield_progression(player):
         )
     else:
         player["quirk_stage"] = "Pre-Awakening (Bio-Web)"
-        if arc_order >= 15:
+        if is_late_war:
             target_cap = "Base ~10–12 active targets/bots in 10–20m (not a fixed cap; Awakening still possible anytime)"
-        elif arc_order >= 6:
+        elif is_mid_plus:
             target_cap = "Base ~6–8 active targets/bots in 10–20m (not a fixed cap; Awakening still possible anytime)"
         else:
             target_cap = "Base ~3–4 active targets/bots in 10–20m (not a fixed cap; Awakening still possible anytime)"
@@ -1096,11 +1270,19 @@ def _build_live_constraints(state):
     cal = player.get("calendar", DEFAULT_CALENDAR)
     arc_order = int(gs.get("current_arc_order", 1))
     arc = get_active_arc(state, arc_order) or {}
-    arc_profile = get_arc_profile(arc_order)
-    arc_outcome = calculate_arc_outcome(arc_order, metrics)
+    arc_profile = get_arc_profile(arc, arc_order)
+    arc_outcome = calculate_arc_outcome(arc_order, metrics, arc)
     rec = player.get("recovery_tracker", DEFAULT_RECOVERY_TRACKER)
 
-    quirk_stage, capabilities, drawback_note, target_cap = get_biofield_progression(player)
+    # Mask hidden rescue points from the narrator prompt during the Entrance Exam
+    safe_arc_outcome = copy.deepcopy(arc_outcome)
+    if is_entrance_exam_arc(state):
+        if "rescue_points" in safe_arc_outcome:
+            safe_arc_outcome["rescue_points"] = "HIDDEN_UNTIL_RESULTS"
+        if "practical_total" in safe_arc_outcome:
+            safe_arc_outcome["practical_total"] = "HIDDEN_UNTIL_RESULTS"
+
+    quirk_stage, capabilities, drawback_note, target_cap = get_biofield_progression(player, state)
     strain = player.get("sensory_strain", 0)
     stamina = player.get("stamina", 100)
     awakening_chance = player.get("awakening_chance", 5)
@@ -1128,11 +1310,11 @@ def _build_live_constraints(state):
 
     exam_lock = (
         "\n- Entrance Exam Schedule & Results Lock: Written Exam (09:00–10:30) MUST happen FIRST, followed by Present Mic's Main Auditorium briefing (10:45), and then the Practical Exam (11:30) in Battle Center C with original examinees ONLY (NEVER Battle Center A or B, NEVER with Midoriya, Bakugo, Uraraka, or Iida). KEEP RESCUE POINTS COMPLETELY HIDDEN from Ben during the exam—NEVER mention or reveal Rescue Points in narration until U.A.'s Early March results hologram. When U.A. delivers the exam results in Early March, it MUST be a canon holographic projector disc inside the envelope projecting a main U.A. teacher (e.g., Hound Dog, Present Mic, Aizawa, Midnight, All Might, or Principal Nezu) announcing his scores and acceptance/placement—NEVER a plain paper letter."
-        if arc_order == 1 else ""
+        if is_entrance_exam_arc(state) else ""
     )
     school_schedule_note = (
         "\n- First-Year U.A. Baseline Schedule (Mon–Fri): Follow `first_year_ua_schedule` in `PLAYER PROFILE & STATE` for normal school days (08:25–08:40 Morning Homeroom with Hound Dog, Periods 1–4 shared academics, 12:35–13:25 Lunch Break at Lunch Rush Cafeteria, 13:25–15:15 Periods 5 & 6 Department Split [Ben: Hero Course/Ground Beta; Liam: Support Studio w/ Power Loader; Hana: General Studies], 15:20–15:40 Dismissal with Hound Dog) unless a specific canon arc event overrides that day."
-        if arc_order >= 2 else ""
+        if status in ("INTEGRATION_HERO", "GENERAL_STUDIES_FALLBACK") else ""
     )
 
     return (
@@ -1141,7 +1323,7 @@ def _build_live_constraints(state):
         f"- Active Arc: [{arc.get('arc_order', arc_order)}] {arc.get('title', gs.get('current_arc_name', ''))} | Track Mode: {arc.get('track_mode', 'SEPARATE')}\n"
         f"- Canon Anchors (Default Timeline): {arc_profile['canon_anchors']}\n"
         f"- Arc Improvisation & Branching Rules: {arc_profile['improv_rules']}\n"
-        f"- Python-Calculated Arc Outcome (Authoritative — keep Rescue Points hidden until results hologram): {json.dumps(arc_outcome)}\n"
+        f"- Python-Calculated Arc Outcome (Authoritative — keep Rescue Points hidden until results hologram): {json.dumps(safe_arc_outcome)}\n"
         f"- Off-Screen Canon (WITHOUT Ben): {arc.get('offscreen_canon', 'N/A')}\n"
         f"- Ben's Integration Track (WITH Ben): {arc.get('ben_integration', 'N/A')}\n"
         f"- Canon & Outcome Rules: {arc.get('divergence_boundaries', 'N/A')}\n"
@@ -1158,6 +1340,7 @@ def _build_live_constraints(state):
 
 def _compress_memory_log(api_key, model_name, existing_summary, oldest_entries):
     client = OpenAI(api_key=api_key.strip())
+    auditor_model = _get_auditor_model(model_name)
     prompt = (
         "Merge the existing story summary and the oldest memory log entries into one concise, factual 4–6 sentence summary. "
         "Preserve all NPC names, promises, injuries, exam results, and canon divergences. Output ONLY the summary text.\n\n"
@@ -1165,10 +1348,11 @@ def _compress_memory_log(api_key, model_name, existing_summary, oldest_entries):
         f"OLDEST MEMORIES TO FOLD IN:\n{json.dumps(oldest_entries)}"
     )
     try:
-        resp = client.chat.completions.create(
-            model=model_name,
-            temperature=0.2,
-            messages=[{"role": "user", "content": prompt}]
+        resp = _chat_create(
+            client,
+            auditor_model,
+            [{"role": "user", "content": prompt}],
+            temperature=0.2
         )
         summary = (resp.choices[0].message.content or "").strip()
         if summary:
@@ -1184,15 +1368,18 @@ def _run_state_auditor(client, model_name, state, arc_index, user_action, narrat
     gs = state["game_state"]
     metrics = state["arc_metrics"]
     arc_order = int(gs.get("current_arc_order", 1))
-    current_arc_bucket = get_arc_score_bucket(metrics, arc_order)
-    _, _, _, target_cap = get_biofield_progression(player)
+    active_arc = get_active_arc(state, arc_order)
+    current_arc_bucket = get_arc_score_bucket(metrics, arc_order, active_arc)
+    _, _, _, target_cap = get_biofield_progression(player, state)
+    auditor_model = _get_auditor_model(model_name)
+
     auditor_prompt = f"""
 You are the strict State Accountant for a My Hero Academia RPG.
 Read the PREVIOUS STATE, the PLAYER ACTION, the HIDDEN D100 ROLLS, and the NEW SCENE NARRATIVE that just happened, and output ONLY a valid JSON object representing the exact state updates. Do NOT include narrative prose or markdown outside the JSON.
 
 PREVIOUS GAME STATE: {json.dumps(gs)}
 PREVIOUS ARC METRICS: {json.dumps(metrics)}
-CURRENT ARC ({arc_order} - {get_arc_profile(arc_order)['key']}) BUCKET: {json.dumps(current_arc_bucket)}
+CURRENT ARC ({arc_order} - {get_arc_profile(active_arc, arc_order)['key']}) BUCKET: {json.dumps(current_arc_bucket)}
 PREVIOUS PLAYER STATE: {json.dumps(player)}
 PREVIOUS ACTIVE SCENE LEDGER: {json.dumps(state.get('active_scene_ledger', DEFAULT_SCENE_LEDGER))}
 PREVIOUS RELATIONSHIPS: {json.dumps(state['relationships'])}
@@ -1216,17 +1403,17 @@ RULES:
 - `stamina_status`: Short label summarizing current stamina/condition (e.g., "100% (Fresh)", "75% (Winded)", "40% (Cranial Pressure)").
 - `intense_event`: Boolean (`true` ONLY if this scene involved an intense combat/crisis/life-or-death scenario OR intense physical/Quirk training that pushed Ben's limits; `false` for normal school classes, dialogue, walking, or routine downtime).
 - `villain_points_delta`: Integer villain points earned in this scene during practical exams/evaluations (0 if none).
-- `rescue_events_added`: For Entrance Exam (Arc 1) rescues, list of dicts for each distinct rescue Ben performed in this scene (else null or `[]`). Each dict MUST use:
+- `rescue_events_added`: For Entrance Exam rescues, list of dicts for each distinct rescue Ben performed in this scene (else null or `[]`). Each dict MUST use:
   - `"tier"`: `"MINOR"` (minor assist/warning), `"DEFENSE"` (blocked/deflected an attack on an examinee), `"CRITICAL"` (saved examinee from major/incapacitating hit or rubble), or `"APEX"` (Zero-Pointer / life-saving intervention).
   - `"sacrifice"`: `"IN_STRIDE"` (no lost momentum), `"ABORTED_KILL"` (gave up a clean villain-bot kill to rescue), or `"ZERO_SCORE_FOCUS"` (pure rescue focus with 0 villain points).
   - `"risk"`: `"SAFE"` (no danger), `"HAZARD"` (entered active danger zone), or `"INJURY"` (took damage/strain while rescuing).
-- `rescue_points_delta`: Integer rescue points delta ONLY for non-Entrance-Exam arcs (keep `0` in Arc 1 when using `rescue_events_added`, as Python computes the exact score automatically).
-- `arc_metrics_patch`: Optional dict updating keys in CURRENT ARC BUCKET (e.g., `{{"written_score": 84}}` in Arc 1/7, `{{"obstacle_race_rank": 12, "pro_hero_scout_interest": 35}}` in Arc 5, `{{"phase1_targets_eliminated": 2, "phase2_deductions": 10}}` in Arc 9). Only include keys that changed in this scene; use `null` if unchanged.
+- `rescue_points_delta`: Integer rescue points delta ONLY for non-Entrance-Exam arcs (keep `0` during Entrance Exam when using `rescue_events_added`, as Python computes the exact score automatically).
+- `arc_metrics_patch`: Optional dict updating keys in CURRENT ARC BUCKET (e.g., `{{"written_score": 84}}` in Entrance Exam/Final Exams, `{{"obstacle_race_rank": 12, "pro_hero_scout_interest": 35}}` in Sports Festival, `{{"phase1_targets_eliminated": 2, "phase2_deductions": 10}}` in Provisional License). Only include keys that changed in this scene; use `null` if unchanged.
 - `new_divergence`: Concise 1-sentence string ONLY if Ben's choices or D100 outcomes meaningfully changed a canon event or outcome (else `null`).
 - `notable_play`: Short 1-line summary if Ben pulled off a notable tactical play in this scene (else null).
 - `enrollment_status`: Update ONLY if an official U.A. admission/transfer decision occurred in this scene (`INTEGRATION_HERO`, `GENERAL_STUDIES_FALLBACK`, or `REJECTED_ALT_SCHOOL`), otherwise keep current status.
 - `seconds_elapsed`: Exact seconds passed during this scene (e.g., 10-30 for a quick combat exchange, 300 for 5 minutes, 3600 for 1 hour, 5400 for the 90-minute written exam). Set `time_update` ONLY for multi-day/timeskip jumps.
-- `time_update` & `arc_order` (CRITICAL FOR GAP-FILLING & ARC TRANSITIONS):
+- `time_update` & `arc_order` (CRITICAL FOR GAP-FILLING & ARC TRANSITIONS across all 38 lorebook entries):
   - Whenever the narrative skips to a new day, week, or scheduled event (e.g., Acceptance Hologram day, Apr 6 First Day of School, Apr 10 Battle Trial, Apr 17 USJ, May 13 Sports Festival, May 19–25 Internships, Jun 29–Jul 1 Final Exams, Aug 1–7 Forest Camp, Sep 10–14 Provisional License, etc.), ALWAYS set `time_update` with the exact new `month`, `day`, `time`, and incremented `day_counter`.
   - Advance `arc_order` to the matching `arc_order` in `ARC INDEX` as soon as the current arc finishes and the narrative enters the next arc's event or preparation window. Keep `arc_order` on the current arc during normal in-between school/training days until the next arc begins.
 - `active_scene_ledger`: Always update `location`, `exact_time`, `outfit_worn`, `npcs_present` (list of NPCs currently physically in the scene with stance/condition), and `immediate_threats_or_goals`.
@@ -1279,22 +1466,24 @@ JSON SCHEMA:
     for attempt in range(2):
         msgs = [
             {"role": "system", "content": auditor_prompt},
-            {"role": "user", "content": audit_user_msg if attempt == 0 else audit_user_msg + "\n\nCRITICAL: Output ONLY valid JSON with no extra text."}
+            {"role": "user", "content": audit_user_msg if attempt == 0 else audit_user_msg + "\n\nCRITICAL: Output ONLY valid JSON."}
         ]
-        resp = client.chat.completions.create(
-            model=model_name,
-            temperature=0.0,
-            messages=msgs
-        )
-        raw_audit = resp.choices[0].message.content or ""
-        match = re.search(r"\{.*\}", raw_audit, re.DOTALL)
-        if match:
-            try:
+        try:
+            resp = _chat_create(
+                client,
+                auditor_model,
+                msgs,
+                temperature=0.0,
+                json_mode=True
+            )
+            raw_audit = resp.choices[0].message.content or ""
+            match = re.search(r"\{.*\}", raw_audit, re.DOTALL)
+            if match:
                 parsed = json.loads(match.group(0))
                 if isinstance(parsed, dict):
                     return parsed.get("state_audit", parsed)
-            except json.JSONDecodeError:
-                continue
+        except Exception:
+            continue
     return {}
 
 
@@ -1340,12 +1529,23 @@ RULES:
 - Respect his Bio-Web sensory limits (50–100m Breathing Mode, 10–20m Spotlight Mode bypassing his -1.0 visual blur; zero headache on 1v1s or small groups within his Clean Target Tolerance—cranial pressure only when active bots/targets or chaos exceed that tolerance; or Threading + Bio-Electrical Arc-Step if awakened, where pre-awakening density caps no longer matter). Zero future knowledge. Do NOT write NPC reactions or narrate the outcome—only what Ben says or does right now.
 """
     with st.spinner("Playing as Ben..."):
-        resp = client.chat.completions.create(
-            model=model_name,
-            temperature=0.75,
-            messages=[{"role": "system", "content": ben_prompt}, *convo]
+        resp = _chat_create(
+            client,
+            model_name,
+            [{"role": "system", "content": ben_prompt}, *convo],
+            temperature=0.75
         )
         return (resp.choices[0].message.content or "").strip()
+
+
+def _stream_narrative_chunks(stream_resp):
+    for chunk in stream_resp:
+        choices = getattr(chunk, "choices", None)
+        if choices:
+            delta = getattr(choices[0], "delta", None)
+            content = getattr(delta, "content", None) if delta else None
+            if content:
+                yield content
 
 
 def generate_reply(api_key, model_name, slot_name, state, continue_scene=False):
@@ -1376,9 +1576,9 @@ def generate_reply(api_key, model_name, slot_name, state, continue_scene=False):
     filtered_lore = _filter_lore_for_turn(state)
     filtered_voices = _filter_voices_for_turn(state, convo)
     arc_index = [
-        {"arc_order": e["arc_order"], "title": e["title"]}
+        {"arc_order": e["arc_order"], "title": e["title"], "track_mode": e.get("track_mode", "SEPARATE")}
         for e in state["lorebook"]
-        if e["arc_order"] <= gs["current_arc_order"] + 1
+        if e["arc_order"] <= gs["current_arc_order"] + 2
     ]
 
     static_narrator_prompt = """
@@ -1400,7 +1600,7 @@ GM EXECUTION RULES (CRITICAL):
 6. **Realistic Duration-Based Recovery (NO Instant Healing):**
   - Recovery is governed by injury/strain **severity**, **duration elapsed**, and **medical care**. A 1-minute break NEVER heals a real injury or heavy exhaustion—only multi-hour rest or multi-day recovery (e.g., 1–3 days for moderate, 3–7 days for severe) restores Ben fully.
 7. **Hide Rescue Points Until Results:** NEVER mention, hint at, or reveal Ben's Rescue Points in narration during the Entrance Exam. Keep them completely hidden until U.A.'s Early March hologram results.
-8. **Respect Track Mode & Enrollment Status:** If `Track Mode` is `SEPARATE`, keep Ben on his own track. If `enrollment_status` indicates he did not qualify for the Integration Hero track, enforce the CRITICAL ENROLLMENT OVERRIDE without exceptions.
+8. **Respect Track Mode & Enrollment Status:** If `Track Mode` indicates Ben is absent or non-participating in that canon event, keep him off-screen or in his daily U.A./Musutafu routine unless he actively intervenes. If `enrollment_status` indicates he did not qualify for the Integration Hero track, enforce the CRITICAL ENROLLMENT OVERRIDE without exceptions.
 9. **Preserve Off-Screen Canon:** Events under `Off-Screen Canon` proceed normally in the background unless Ben is explicitly present and intervenes.
 10. **Honor Queued D100 Rolls:** If the player's action includes a `[MECHANICAL CHECK — D100 Roll: ...]` or `[QUIRK AWAKENING CHECK — D100 Roll: ...]` directive, narrate the scene strictly honoring that outcome. Never overturn the roll.
 
@@ -1413,8 +1613,8 @@ STRICT CHARACTER & QUIRK RULES FOR BENJAMIN "BEN" HANSON (SANCTUS):
   - **Passive Hardware (Permanent Neural Adaptation):** Minimal afferent dampening; acutely sensitive to bright glare, loud noise, scents, internal posture/proprioception, and ambient static charges. Noticing static or sensing sudden danger triggers an involuntary micro-pulse that pre-loads his muscles and aligns his posture before conscious thought finishes processing.
   - **Pre-Awakening — Breathing Mode (50–100m Passive Perimeter):** Permanently active in low-resolution background mode through brain habituation with zero mental strain; detects living bio-electrical signatures, active currents/static buildup, and general directional danger.
   - **Pre-Awakening — Spotlight Mode (10–20m Selective Focus):** Narrows single-thread attention onto a target or sensory channel inside 10–20m to resolve crisp 3D spatial contours, sound, scent, and micro-movements—completely bypassing his `-1.0` visual blur for fast, clean reactions. Movement speed is baseline human athleticism guided by superior early-warning spatial awareness.
-  - **Pre-Awakening Density-Based Drawbacks & Base Progression (NOT USAGE-TRIGGERED & NOT A FIXED METRIC):** Simply activating or using `10–20m Spotlight Mode` does **NOT** give Ben a headache! On 1v1s or small groups within his `Clean Target Tolerance` (listed in `[LIVE CONSTRAINTS]`), he operates with **ZERO** cranial pressure or chest tightness. The arc tiers (~3–4 in Arcs 1–5, ~6–8 in Arcs 6–14, ~10–12 in Arcs 15+) are a **base progression, NOT a rigid fixed ceiling**—dedicated training or in-story adaptation can grow his tolerance organically, and **Quirk Awakening (`Threading`) can still happen at any time**. Cranial pressure headaches (tight pressure behind the eyes and temples) and chest/heart tightness trigger ONLY when active bots, combatants, explosions, or noisy/bright chaos crowd his 10–20m range beyond his current tolerance.
-  - **Awakening — THREADING (Unlocked via `quirk_awakened = true` at any arc):** Triggered during a high-stakes, life-or-death encounter under overwhelming sensory chaos (or D100 Awakening roll). Weaves individual, insulated bio-electrical filaments ("threads") out of his Bio-Web to filter out background noise/glare inside 10–20m (eliminating cranial pressure headaches completely), selectively lock onto chosen targets while ignoring decoys (like a spider feeling a single vibrating strand), and fire **Bio-Electrical Arc-Step**—launching his body along a chosen straight-line thread vector for burst movement and reaction speed. **Early Awakening Rule:** If Ben awakens before Arc 6 or Arc 15, the pre-awakening target-density progression no longer matters; he simply gets better over time at controlling his awakened state.
+  - **Pre-Awakening Density-Based Drawbacks & Base Progression (NOT USAGE-TRIGGERED & NOT A FIXED METRIC):** Simply activating or using `10–20m Spotlight Mode` does **NOT** give Ben a headache! On 1v1s or small groups within his `Clean Target Tolerance` (listed in `[LIVE CONSTRAINTS]`), he operates with **ZERO** cranial pressure or chest tightness. The arc tiers (~3–4 in early arcs, ~6–8 in mid arcs, ~10–12 in late war arcs) are a **base progression, NOT a rigid fixed ceiling**—dedicated training or in-story adaptation can grow his tolerance organically, and **Quirk Awakening (`Threading`) can still happen at any time**. Cranial pressure headaches (tight pressure behind the eyes and temples) and chest/heart tightness trigger ONLY when active bots, combatants, explosions, or noisy/bright chaos crowd his 10–20m range beyond his current tolerance.
+  - **Awakening — THREADING (Unlocked via `quirk_awakened = true` at any arc):** Triggered during a high-stakes, life-or-death encounter under overwhelming sensory chaos (or D100 Awakening roll). Weaves individual, insulated bio-electrical filaments ("threads") out of his Bio-Web to filter out background noise/glare inside 10–20m (eliminating cranial pressure headaches completely), selectively lock onto chosen targets while ignoring decoys (like a spider feeling a single vibrating strand), and fire **Bio-Electrical Arc-Step**—launching his body along a chosen straight-line thread vector for burst movement and reaction speed. **Early Awakening Rule:** If Ben awakens early, the pre-awakening target-density progression no longer matters; he simply gets better over time at controlling his awakened state.
 3. **Psyche, Focus & Humor Style:**
   - **Temperament (Melancholic-Phlegmatic):** Reserved, analytical, principled, and steady. Polite and measured around strangers; slow-burn introvert who opens up gradually once trust is earned. Driven by genuine duty to protect others and uphold what is right; turns heavy and surgically serious against real injustice or danger.
   - **Cognitive & Operational Style:** Thinks in words and 3D spatial motor visualization before moving. Uses **Single-Thread Focus**—goes quiet when working or fighting to route 100% of focus onto the objective (casual chatter drops efficiency). Off-duty, slouches or reclines comfortably; restless knee-bouncing and micro-shifting if forced to sit stiffly upright without a task.
@@ -1459,20 +1659,25 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
     client = OpenAI(api_key=api_key.strip())
 
     with st.chat_message("assistant"):
-        with st.spinner("Simulating world..."):
-            narr_resp = client.chat.completions.create(
-                model=model_name,
-                temperature=0.8,
-                messages=[
-                    {"role": "system", "content": static_narrator_prompt},
-                    {"role": "system", "content": dynamic_context_prompt},
-                    *convo
-                ]
-            )
-            narrative = (narr_resp.choices[0].message.content or "").strip()
-            if not narrative:
-                narrative = "*(Empty response from model—try clicking Regenerate or switching models.)*"
+        stream_resp = _chat_create(
+            client,
+            model_name,
+            [
+                {"role": "system", "content": static_narrator_prompt},
+                {"role": "system", "content": dynamic_context_prompt},
+                *convo
+            ],
+            temperature=0.8,
+            stream=True
+        )
+        streamed_text = st.write_stream(_stream_narrative_chunks(stream_resp))
+        narrative = (str(streamed_text or "")).strip()
+        if not narrative:
+            narrative = "*(Empty response from model—try clicking Regenerate or switching models.)*"
+            st.markdown(narrative)
 
+        extra_blocks = ""
+        with st.spinner("Updating world state..."):
             audit = _run_state_auditor(client, model_name, state, arc_index, last_user_action, narrative, hidden_rolls=hidden_rolls)
 
             if audit.get("sensory_mode") in SENSORY_MODE_OPTIONS:
@@ -1537,9 +1742,9 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                 if rec_res.get("fully_recovered"):
                     player["health_status"] = "Healthy"
                     player["injuries"] = []
-                    narrative += f"\n\n> *[Recovery Complete ({rec_res['severity']}) — Full stamina and condition restored over {rec_res['elapsed_hours']:.1f}h.]*"
+                    extra_blocks += f"\n\n> *[Recovery Complete ({rec_res['severity']}) — Full stamina and condition restored over {rec_res['elapsed_hours']:.1f}h.]*"
                 elif rec_res.get("required_hours", 0) > 0:
-                    narrative += (
+                    extra_blocks += (
                         f"\n\n> *[Recovery Progress ({rec_res['severity']}): {rec_res['progress_pct']}% "
                         f"({rec_res['elapsed_hours']:.1f}h / {rec_res['required_hours']:.1f}h) — "
                         f"+{rec_res['stamina_gain']}% Stamina, -{rec_res['strain_relief']}% Strain]*"
@@ -1565,7 +1770,7 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                             "risk": str(ev.get("risk", "SAFE")).upper(),
                         })
 
-            if gs.get("current_arc_order", 1) == 1 and metrics.get("rescue_events"):
+            if is_entrance_exam_arc(state) and metrics.get("rescue_events"):
                 metrics["rescue_points"] = calculate_rescue_points(
                     metrics["rescue_events"], metrics.get("villain_points", 0)
                 )
@@ -1575,7 +1780,8 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                     metrics["rescue_points"] = max(0, metrics.get("rescue_points", 0) + rp_delta)
 
             if isinstance(audit.get("arc_metrics_patch"), dict):
-                cur_bucket = get_arc_score_bucket(metrics, gs.get("current_arc_order", 1))
+                cur_arc_order = int(gs.get("current_arc_order", 1))
+                cur_bucket = get_arc_score_bucket(metrics, cur_arc_order, get_active_arc(state, cur_arc_order))
                 for mk, mv in audit["arc_metrics_patch"].items():
                     if mk in cur_bucket:
                         cur_bucket[mk] = mv
@@ -1605,7 +1811,7 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                     player["quirk_stage"] = "Awakened (Threading)"
                     player["sensory_mode"] = "Threading (Awakened)"
                     player["sensory_strain"] = 0
-                    narrative += (
+                    extra_blocks += (
                         f"\n\n> **[QUIRK AWAKENING: THREADING — D100: {aw_res['roll']} vs {aw_res['target']}%]** "
                         "Under intense pressure, Ben's Bio-Web stops broadcasting an unfiltered wave and weaves "
                         "insulated bio-electrical filaments—filtering background noise/glare inside 10–20m, locking selectively "
@@ -1613,16 +1819,16 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                     )
                 else:
                     boost_note = " (+10% from intense scenario/training)" if is_intense else ""
-                    narrative += f"\n\n> *[Quirk Awakening D100: {aw_res['roll']} vs {aw_res['target']}% — No Awakening{boost_note}]*"
+                    extra_blocks += f"\n\n> *[Quirk Awakening D100: {aw_res['roll']} vs {aw_res['target']}% — No Awakening{boost_note}]*"
 
             if not player.get("quirk_awakened", False) and player["sensory_strain"] >= 75:
-                narrative += (
+                extra_blocks += (
                     f"\n\n> **[HIGH SENSORY STRAIN ({player['sensory_strain']}%)]** "
                     "Heavy cranial pressure builds behind Ben's eyes and temples with sharp chest tightness from unshielded multi-target cross-talk."
                 )
 
             if player["health_status"] == "Deceased":
-                narrative += "\n\n> **[DECEASED — GAME OVER]** Ben Hanson has fallen. Click **Undo** to rewind this turn or **Reset** to start a new playthrough."
+                extra_blocks += "\n\n> **[DECEASED — GAME OVER]** Ben Hanson has fallen. Click **Undo** to rewind this turn or **Reset** to start a new playthrough."
 
             if audit.get("outfit") in player["wardrobe"]:
                 player["current_outfit"] = audit["outfit"]
@@ -1635,7 +1841,7 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                         gs["current_arc_name"] = entry["title"]
                         player["current_arc_order"] = target_order
                         player["current_arc_name"] = entry["title"]
-                        get_arc_score_bucket(metrics, target_order)
+                        get_arc_score_bucket(metrics, target_order, entry)
                         break
 
             if audit.get("hero_alias"):
@@ -1678,31 +1884,33 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                 if asl.get("immediate_threats_or_goals"):
                     ledger["immediate_threats_or_goals"] = str(asl["immediate_threats_or_goals"])
 
-            cal = player["calendar"]
-            pts_str = ""
-            if metrics.get("villain_points", 0) > 0:
-                pts_str = f" · Pts `V:{metrics['villain_points']}`"
+        cal = player["calendar"]
+        pts_str = ""
+        if metrics.get("villain_points", 0) > 0:
+            pts_str = f" · Pts `V:{metrics['villain_points']}`"
 
-            awakening_str = " · `Threading Awakened`" if player.get("quirk_awakened") else f" · Awakening `{player.get('awakening_chance', 5)}%`"
-            assistant_turns = sum(1 for m in st.session_state.messages if m["role"] == "assistant")
-            quicksave_tag = " · `Auto Quick-Saved`" if (assistant_turns > 0 and assistant_turns % 10 == 0) else ""
+        awakening_str = " · `Threading Awakened`" if player.get("quirk_awakened") else f" · Awakening `{player.get('awakening_chance', 5)}%`"
+        assistant_turns = sum(1 for m in st.session_state.messages if m["role"] == "assistant")
+        quicksave_tag = " · `Auto Quick-Saved`" if (assistant_turns > 0 and assistant_turns % 10 == 0) else ""
 
-            receipt = (
-                f"\n\n---\n*`{cal['month']} {cal['day']} · {cal['time']} (Day {cal['day_counter']})` | "
-                f"`{player['scene_location']}` | `{player['health_status']}` | Outfit: `{player['current_outfit']}` | "
-                f"Status: `{gs['enrollment_status']}` | Mode: `{player['sensory_mode']}` · "
-                f"Stamina `{player['stamina']}%` · Sensory Strain `{player['sensory_strain']}%`{awakening_str}{pts_str}{quicksave_tag}*"
-            )
-            full_output = narrative + receipt
-            st.markdown(full_output)
-            st.session_state.messages.append({
-                "role": "assistant",
-                "content": full_output,
-                "state_snapshot": _make_snapshot(state)
-            })
-            save_slot(slot_name, state, st.session_state.messages)
-            if assistant_turns > 0 and assistant_turns % 10 == 0:
-                save_quicksave(slot_name, state, st.session_state.messages)
+        receipt = (
+            f"\n\n---\n*`{cal['month']} {cal['day']} · {cal['time']} (Day {cal['day_counter']})` | "
+            f"`{player['scene_location']}` | `{player['health_status']}` | Outfit: `{player['current_outfit']}` | "
+            f"Status: `{gs['enrollment_status']}` | Mode: `{player['sensory_mode']}` · "
+            f"Stamina `{player['stamina']}%` · Sensory Strain `{player['sensory_strain']}%`{awakening_str}{pts_str}{quicksave_tag}*"
+        )
+        footer_markdown = extra_blocks + receipt
+        st.markdown(footer_markdown)
+
+        full_output = narrative + footer_markdown
+        st.session_state.messages.append({
+            "role": "assistant",
+            "content": full_output,
+            "state_snapshot": _make_snapshot(state)
+        })
+        save_slot(slot_name, state, st.session_state.messages)
+        if assistant_turns > 0 and assistant_turns % 10 == 0:
+            save_quicksave(slot_name, state, st.session_state.messages)
 
 
 if "active_slot" not in st.session_state:
@@ -1764,7 +1972,7 @@ with st.sidebar:
         type="password",
         help="Automatically loaded from Streamlit Secrets (OPENAI_API_KEY) if configured, or paste your sk-proj-... key here."
     ).strip()
-    model_name = st.text_input("Model", value="gpt-4o").strip()
+    model_name = _normalize_model_id(st.text_input("Model", value="gpt-4.1"))
 
     col_reset, col_upd, col_dl = st.columns(3)
     with col_reset:
@@ -1850,7 +2058,7 @@ with st.sidebar:
         "Active Story Arc",
         options=arc_orders,
         format_func=lambda o: arc_titles_map[o],
-        index=arc_orders.index(current_order) if current_order in arc_orders else 2
+        index=arc_orders.index(current_order) if current_order in arc_orders else 0
     )
     if selected_order != current_order:
         chosen_arc = get_active_arc(state, selected_order)
@@ -1858,7 +2066,7 @@ with st.sidebar:
         gs["current_arc_name"] = chosen_arc["title"]
         player["current_arc_order"] = selected_order
         player["current_arc_name"] = chosen_arc["title"]
-        get_arc_score_bucket(metrics, selected_order)
+        get_arc_score_bucket(metrics, selected_order, chosen_arc)
         save_slot(st.session_state.active_slot, state, st.session_state.messages)
         st.rerun()
 
@@ -1874,7 +2082,8 @@ with st.sidebar:
         save_slot(st.session_state.active_slot, state, st.session_state.messages)
 
     with st.expander("Calculated Arc Outcome (Live)", expanded=False):
-        arc_out = calculate_arc_outcome(int(gs.get("current_arc_order", 1)), metrics)
+        cur_ord = int(gs.get("current_arc_order", 1))
+        arc_out = calculate_arc_outcome(cur_ord, metrics, get_active_arc(state, cur_ord))
         for k, v in arc_out.items():
             if k in ("rescue_points", "practical_total"):
                 continue
@@ -1995,7 +2204,7 @@ with st.sidebar:
     st.write(f"**Middle School:** Aldera Junior High (Separate Class)")
     st.write(f"**Quirk:** {player['quirk']}")
 
-    quirk_stage, capabilities, drawback_note, target_cap = get_biofield_progression(player)
+    quirk_stage, capabilities, drawback_note, target_cap = get_biofield_progression(player, state)
     st.write(f"**Stage:** {quirk_stage}")
     st.write(f"**Clean Target Tolerance:** {target_cap}")
     st.caption("**Capabilities:** " + " | ".join(capabilities))
@@ -2102,7 +2311,9 @@ for i, msg in enumerate(st.session_state.messages):
                     push_undo(state, st.session_state.messages)
                     st.session_state.messages[i]["content"] = edited_text
                     st.session_state.messages = st.session_state.messages[: i + 1]
-                    save_slot(st.session_state.active_slot, state, st.session_state.messages)
+                    rewound = _rewind_state_to_latest_snapshot(st.session_state.messages, state["lorebook"], state)
+                    st.session_state.game_state = rewound
+                    save_slot(st.session_state.active_slot, rewound, st.session_state.messages)
                     st.session_state.editing_idx = None
                     st.session_state.pending_generation = True
                     st.rerun()
@@ -2134,7 +2345,9 @@ for i, msg in enumerate(st.session_state.messages):
                         if st.button("Regenerate", key="regen_last", use_container_width=True):
                             push_undo(state, st.session_state.messages)
                             st.session_state.messages.pop()
-                            save_slot(st.session_state.active_slot, state, st.session_state.messages)
+                            rewound = _rewind_state_to_latest_snapshot(st.session_state.messages, state["lorebook"], state)
+                            st.session_state.game_state = rewound
+                            save_slot(st.session_state.active_slot, rewound, st.session_state.messages)
                             st.session_state.pending_generation = True
                             st.rerun()
                 if st.session_state.get("undo_history"):

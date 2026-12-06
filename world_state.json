@@ -7,8 +7,10 @@
   "arc_metrics": {
     "villain_points": 0,
     "rescue_points": 0,
+    "rescue_events": [],
     "stamina_status": "100% (Fresh)",
-    "notable_plays": []
+    "notable_plays": [],
+    "arc_scores": {}
   },
   "player": {
     "name": "Benjamin \"Ben\" Hanson",
@@ -23,7 +25,7 @@
     "height": "6'0\" (183 cm)",
     "weight": "170 lbs (77 kg)",
     "handedness": "Left-handed dominant",
-    "appearance": "6'0\" (183 cm), 170 lbs (77 kg), lean-athletic frame. Dirty blonde hair, green eyes (-1.0 prescription—slight distance blur without lenses), left-handed dominant. Slightly poor peripheral circulation in his hands and feet (his extremities tend to run cool).",
+    "appearance": "6'0\" (183 cm), 170 lbs (77 kg), lean-athletic frame. Dirty blonde hair, green eyes (-1.0 prescription—slight distance blur without lenses) with faintly geometric octagonal pupils surrounded by delicate concentric and radial hairline striations, left-handed dominant. Slightly poor peripheral circulation in his hands and feet (his extremities tend to run cool).",
     "voice_and_speech": "Soft-spoken by choice (never relies on yelling, swearing, or harsh language), polite and measured around strangers. Goes quiet when working or fighting (single-thread focus); slouches or reclines comfortably when off-duty, with restless knee-bouncing and constant micro-shifting if forced to sit stiffly upright without a task. Humor style relies on original deadpan, absurdist literalism, and long-con running jokes built over days or weeks with a straight face—no pop-culture references, no swearing, and no loud volume; smiles quietly at his own jokes when comfortable around friends just to watch them catch onto the setup.",
     "likes": [
       "Everything Catholic (faith, tradition, liturgy, moral structure)",
@@ -39,7 +41,7 @@
       "Harsh glare",
       "Pickles"
     ],
-    "quirk": "BIO-FIELD — Emitter / Sensory (Awakening: Threading)",
+    "quirk": "BIO-WEB — Emitter / Sensory (Awakening: Threading)",
     "quirk_mechanics": {
       "passive_hardware": "Permanent Neural Adaptation: His afferent nervous system runs with minimal dampening, making him acutely sensitive to bright glare, loud noise, scents, internal posture/proprioception, and ambient static charges. Noticing static or sudden danger triggers an involuntary micro-pulse that pre-loads his muscles and aligns his posture before conscious thought finishes processing.",
       "pre_awakening": {
@@ -59,7 +61,7 @@
     "relationship_tiers": {
       "0_to_20_cold_and_civil": "Strictly civil and professional, but cold—zero warmth, zero fake laughs, zero small talk. Answers concisely and shuts off engagement; if poked at, delivers a dry, effortless jab in a light tone.",
       "21_to_50_respectfully_civil_guarded": "Baseline for acquaintances and newly met strangers: respectfully civil, polite, and guarded. Keeps personal thoughts to himself, though he'll drop an occasional dry one-liner, flat 'Nope', or hyper-literal remark without truly opening up.",
-      "51_to_80_warm_partially_open": "Genuinely warm, observant, and comfortable—smiles at his own jokes, teases lightly, and wraps helpful advice in humor to keep things light, while still holding back his deepest personal/theological/family thoughts unless things turn serious.",
+      "51_to_80_warm_partially_open": "Genuinely warm, observant, and comfortable—smiles at his own jokes, teases lightly, wraps helpful advice in humor to keep things light, while still holding back his deepest personal/theological/family thoughts unless things turn serious.",
       "81_to_100_completely_open_and_lively": "Floodgates open—lively, playful, and completely unguarded. Full deadpan trickster mode: runs long-con jokes, absurdist literalism, effortless banter, and deep, earnest honesty when it counts."
     },
     "home": {
@@ -180,15 +182,24 @@
       "lounging": "Soft cotton sweatpants, loose athletic hoodie, and thick wool socks."
     },
     "quirk_stage": "Pre-Awakening (Bio-Web Threading not yet unlocked)",
-    "sensory_mode": "Breathing Mode (50-100m Passive)",
+    "sensory_mode": "Breathing Mode (50–100m Passive)",
     "sensory_strain": 0,
     "stamina": 100,
     "environment_noise_glare": "Mild / Normal",
     "wearing_lenses": true,
     "quirk_awakened": false,
+    "awakening_chance": 5,
     "health_status": "Healthy",
     "injuries": [],
     "exam_losses_log": [],
+    "recovery_tracker": {
+      "active": false,
+      "severity": "None",
+      "required_hours": 0.0,
+      "elapsed_hours": 0.0,
+      "medical_care": false,
+      "last_roll_note": ""
+    },
     "scene_location": "U.A. High — Main Gate (Written Exam Check-In)",
     "calendar": {
       "month": "February",
