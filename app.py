@@ -171,7 +171,7 @@ ARC_SYSTEM_PROFILES = {
     },
     "final_war": {
         "key": "final_war",
-        "canon_anchors": "Dark Hero, U.A. Coffin/Shelter defense, and Final War against All For One & Shigaraki.",
+        "canon_anchors": "U.A. Coffin/Shelter defense and Final War against All For One & Shigaraki.",
         "improv_rules": "Synthesize all prior alliances, canon divergences, and Threading mastery into final battlefield outcomes and pro debut trajectory.",
         "default_data": {"alliance_coordination": 0, "civilian_shelter_morale": 0, "key_villain_disruption": 0, "quirk_mastery_peak": 0},
     },
@@ -401,7 +401,7 @@ def get_default_api_key() -> str:
 
 
 def _normalize_model_id(model_name: str) -> str:
-    """Convert display names like 'GPT-4.1' or 'GPT-6.2 Sol' into valid lowercase API slugs."""
+    """Convert display names like 'GPT-4.1' into valid lowercase API slugs."""
     return re.sub(r"\s+", "-", str(model_name or "gpt-4.1").strip().lower())
 
 
@@ -482,15 +482,15 @@ def is_entrance_exam_arc(state: dict) -> bool:
 
 
 def get_arc_profile(arc: dict | None, arc_order: int = 1) -> dict:
-    """Dynamically map any of the 38 lorebook entries by title & track_mode."""
+    """Dynamically map any of the 37 lorebook entries by title & track_mode."""
     if not isinstance(arc, dict):
         return ARC_SYSTEM_PROFILES["narrative_track"]
 
     title = str(arc.get("title", "")).lower()
+    clean_title = title.replace(".", "")
     track_mode = str(arc.get("track_mode", "")).upper()
     ben_int = str(arc.get("ben_integration", "")).lower()
 
-    # Check if Ben is absent or non-participating in this arc (e.g., the 2 pre-Ben arcs or bystander arcs)
     absent_markers = ("ABSENT", "OFFSCREEN", "CANON_ONLY", "PRE_BEN", "BYSTANDER", "NON_PARTICIPANT", "BACKGROUND")
     if any(m in track_mode for m in absent_markers):
         return ARC_SYSTEM_PROFILES["offscreen_or_bystander"]
@@ -503,7 +503,7 @@ def get_arc_profile(arc: dict | None, arc_order: int = 1) -> dict:
         return ARC_SYSTEM_PROFILES["quirk_apprehension"]
     if "battle trial" in title:
         return ARC_SYSTEM_PROFILES["battle_trial"]
-    if "usj" in title or "unforeseen simulation" in title:
+    if "usj" in clean_title or "unforeseen simulation" in clean_title:
         return ARC_SYSTEM_PROFILES["usj"]
     if "sports festival" in title:
         return ARC_SYSTEM_PROFILES["sports_festival"]
@@ -513,7 +513,7 @@ def get_arc_profile(arc: dict | None, arc_order: int = 1) -> dict:
         return ARC_SYSTEM_PROFILES["final_exams"]
     if "forest" in title or "training camp" in title or "kamino" in title or "hideout raid" in title:
         return ARC_SYSTEM_PROFILES["forest_kamino"]
-    if "provisional" in title or "license" in title:
+    if "provisional" in title or ("license" in title and "remedial" not in title):
         return ARC_SYSTEM_PROFILES["provisional_license"]
     if "shie hassaikai" in title or "overhaul" in title or "work-stud" in title:
         return ARC_SYSTEM_PROFILES["shie_hassaikai"]
@@ -525,7 +525,7 @@ def get_arc_profile(arc: dict | None, arc_order: int = 1) -> dict:
         return ARC_SYSTEM_PROFILES["endeavor_agency"]
     if "paranormal liberation" in title or ("war" in title and "final" not in title):
         return ARC_SYSTEM_PROFILES["war_arc"]
-    if "final war" in title or "dark hero" in title or "coffin" in title:
+    if "final war" in title and "pre-final war" not in title:
         return ARC_SYSTEM_PROFILES["final_war"]
 
     return ARC_SYSTEM_PROFILES["narrative_track"]
@@ -544,7 +544,7 @@ def get_arc_score_bucket(metrics: dict, arc_order: int, arc: dict | None = None)
 
 
 def calculate_arc_outcome(arc_order: int, metrics: dict, arc: dict | None = None) -> dict:
-    """Deterministic Python metric evaluator aligned with all 38 lorebook entries."""
+    """Deterministic Python metric evaluator aligned with all 37 lorebook entries."""
     profile = get_arc_profile(arc, arc_order)
     arc_key = profile["key"]
     bucket = get_arc_score_bucket(metrics, arc_order, arc)
@@ -668,7 +668,6 @@ def roll_ben_aspects(user_action: str, state: dict) -> dict:
     else:
         talking_to_woman = bool(FEMALE_KEYWORD_PATTERN.search(npcs_lower))
 
-    # Estimate highest relevant relationship score for characters mentioned in action first
     matched_rel_scores = [
         int(score) for npc, score in rels.items()
         if isinstance(score, int) and npc.lower() in action_lower
@@ -756,7 +755,16 @@ def resolve_recovery_roll(player: dict, elapsed_minutes: float = 0.0, medical_ca
     needs_recovery = (health != "Healthy") or bool(injuries) or stamina < 85 or strain > 25
     if not needs_recovery:
         tracker.update(copy.deepcopy(DEFAULT_RECOVERY_TRACKER))
-        return {"active": False, "severity": "None", "required_hours": 0.0, "amount_pct": 0, "stamina_gain": 0, "strain_relief": 0, "fully_recovered": True}
+        return {
+            "active": False,
+            "severity": "None",
+            "required_hours": 0.0,
+            "elapsed_hours": 0.0,
+            "amount_pct": 0,
+            "stamina_gain": 0,
+            "strain_relief": 0,
+            "fully_recovered": False,
+        }
 
     # Stage 1: Severity D100
     sev_roll = random.randint(1, 100)
@@ -811,11 +819,14 @@ def resolve_recovery_roll(player: dict, elapsed_minutes: float = 0.0, medical_ca
     stamina_gain = round(stamina_missing * time_fraction) if added_hours > 0 else 0
     strain_relief = round(strain * time_fraction) if added_hours > 0 else 0
     fully_recovered = total_progress_fraction >= 1.0
+    final_elapsed = tracker["elapsed_hours"]
 
     note = (
         f"Severity Roll {sev_roll}: {severity} | Duration Roll {dur_roll}: {req_hours:.1f}h needed "
-        f"({tracker['elapsed_hours']:.1f}h elapsed) | Amount Roll {amt_roll}: +{stamina_gain}% Stamina, -{strain_relief}% Strain"
+        f"({final_elapsed:.1f}h elapsed) | Amount Roll {amt_roll}: +{stamina_gain}% Stamina, -{strain_relief}% Strain"
     )
+    if fully_recovered:
+        tracker.update(copy.deepcopy(DEFAULT_RECOVERY_TRACKER))
     tracker["last_roll_note"] = note
 
     return {
@@ -824,7 +835,7 @@ def resolve_recovery_roll(player: dict, elapsed_minutes: float = 0.0, medical_ca
         "severity_roll": sev_roll,
         "duration_roll": dur_roll,
         "required_hours": req_hours,
-        "elapsed_hours": tracker["elapsed_hours"],
+        "elapsed_hours": final_elapsed,
         "amount_roll": amt_roll,
         "progress_pct": round(total_progress_fraction * 100),
         "stamina_gain": stamina_gain,
@@ -909,6 +920,10 @@ def _ensure_state_defaults(state):
     if "Bio-Field" in str(p.get("quirk_stage", "")):
         p["quirk_stage"] = p["quirk_stage"].replace("Bio-Field", "Bio-Web")
     p.setdefault("quirk_stage", "Pre-Awakening (Bio-Web)")
+    if p.get("sensory_mode") == "Breathing Mode (50-100m Passive)":
+        p["sensory_mode"] = SENSORY_MODE_OPTIONS[0]
+    elif p.get("sensory_mode") == "Spotlight Mode (10-20m Selective Focus)":
+        p["sensory_mode"] = SENSORY_MODE_OPTIONS[1]
     p.setdefault("sensory_mode", SENSORY_MODE_OPTIONS[0])
     p.setdefault("sensory_strain", 0)
     p.setdefault("stamina", 100)
@@ -964,7 +979,6 @@ def load_template():
     state["active_scene_ledger"] = copy.deepcopy(DEFAULT_SCENE_LEDGER)
     state["canon_divergence_log"] = []
 
-    # Default to the Entrance Exam arc entry if present in the 38-arc lorebook
     exam_arc = next(
         (e for e in state.get("lorebook", []) if "entrance exam" in str(e.get("title", "")).lower()),
         None
@@ -1274,7 +1288,6 @@ def _build_live_constraints(state):
     arc_outcome = calculate_arc_outcome(arc_order, metrics, arc)
     rec = player.get("recovery_tracker", DEFAULT_RECOVERY_TRACKER)
 
-    # Mask hidden rescue points from the narrator prompt during the Entrance Exam
     safe_arc_outcome = copy.deepcopy(arc_outcome)
     if is_entrance_exam_arc(state):
         if "rescue_points" in safe_arc_outcome:
@@ -1413,7 +1426,7 @@ RULES:
 - `notable_play`: Short 1-line summary if Ben pulled off a notable tactical play in this scene (else null).
 - `enrollment_status`: Update ONLY if an official U.A. admission/transfer decision occurred in this scene (`INTEGRATION_HERO`, `GENERAL_STUDIES_FALLBACK`, or `REJECTED_ALT_SCHOOL`), otherwise keep current status.
 - `seconds_elapsed`: Exact seconds passed during this scene (e.g., 10-30 for a quick combat exchange, 300 for 5 minutes, 3600 for 1 hour, 5400 for the 90-minute written exam). Set `time_update` ONLY for multi-day/timeskip jumps.
-- `time_update` & `arc_order` (CRITICAL FOR GAP-FILLING & ARC TRANSITIONS across all 38 lorebook entries):
+- `time_update` & `arc_order` (CRITICAL FOR GAP-FILLING & ARC TRANSITIONS across all 37 lorebook entries):
   - Whenever the narrative skips to a new day, week, or scheduled event (e.g., Acceptance Hologram day, Apr 6 First Day of School, Apr 10 Battle Trial, Apr 17 USJ, May 13 Sports Festival, May 19–25 Internships, Jun 29–Jul 1 Final Exams, Aug 1–7 Forest Camp, Sep 10–14 Provisional License, etc.), ALWAYS set `time_update` with the exact new `month`, `day`, `time`, and incremented `day_counter`.
   - Advance `arc_order` to the matching `arc_order` in `ARC INDEX` as soon as the current arc finishes and the narrative enters the next arc's event or preparation window. Keep `arc_order` on the current arc during normal in-between school/training days until the next arc begins.
 - `active_scene_ledger`: Always update `location`, `exact_time`, `outfit_worn`, `npcs_present` (list of NPCs currently physically in the scene with stance/condition), and `immediate_threats_or_goals`.
@@ -1578,7 +1591,7 @@ def generate_reply(api_key, model_name, slot_name, state, continue_scene=False):
     arc_index = [
         {"arc_order": e["arc_order"], "title": e["title"], "track_mode": e.get("track_mode", "SEPARATE")}
         for e in state["lorebook"]
-        if e["arc_order"] <= gs["current_arc_order"] + 2
+        if e["arc_order"] <= gs["current_arc_order"] + 4
     ]
 
     static_narrator_prompt = """
@@ -1600,7 +1613,7 @@ GM EXECUTION RULES (CRITICAL):
 6. **Realistic Duration-Based Recovery (NO Instant Healing):**
   - Recovery is governed by injury/strain **severity**, **duration elapsed**, and **medical care**. A 1-minute break NEVER heals a real injury or heavy exhaustion—only multi-hour rest or multi-day recovery (e.g., 1–3 days for moderate, 3–7 days for severe) restores Ben fully.
 7. **Hide Rescue Points Until Results:** NEVER mention, hint at, or reveal Ben's Rescue Points in narration during the Entrance Exam. Keep them completely hidden until U.A.'s Early March hologram results.
-8. **Respect Track Mode & Enrollment Status:** If `Track Mode` indicates Ben is absent or non-participating in that canon event, keep him off-screen or in his daily U.A./Musutafu routine unless he actively intervenes. If `enrollment_status` indicates he did not qualify for the Integration Hero track, enforce the CRITICAL ENROLLMENT OVERRIDE without exceptions.
+8. **Respect Track Mode & Enrollment Status:** If `Track Mode` indicates Ben is absent or non-participating in that canon event (`BACKGROUND`), keep him off-screen or in his daily U.A./Musutafu routine unless he actively intervenes. If `Track Mode` is `CONDITIONAL`, enforce the prerequisite condition in `Ben's Integration Track`. If `enrollment_status` indicates he did not qualify for the Integration Hero track, enforce the CRITICAL ENROLLMENT OVERRIDE without exceptions.
 9. **Preserve Off-Screen Canon:** Events under `Off-Screen Canon` proceed normally in the background unless Ben is explicitly present and intervenes.
 10. **Honor Queued D100 Rolls:** If the player's action includes a `[MECHANICAL CHECK — D100 Roll: ...]` or `[QUIRK AWAKENING CHECK — D100 Roll: ...]` directive, narrate the scene strictly honoring that outcome. Never overturn the roll.
 
@@ -1628,7 +1641,7 @@ STRICT CHARACTER & QUIRK RULES FOR BENJAMIN "BEN" HANSON (SANCTUS):
   - **Relocation & Family Lineage:** Moved from North America to Musutafu, Japan at age 14 following his parents' divorce with his mother **Karen Hanson** (healthcare; carries acute sensory/diagnostic nerve genetics) and youngest brother **David Hanson** (air-headed, easygoing, gentle; Quirk: *Static Drift*). Father **Stephen Hanson** (structural/neuromuscular genetics) and older brothers **Aidan** (*Somatic Mend / Neural Lock*) and **Tomas** (*Arc Discharge*) remained in North America. Lives in a humble 5-room two-story-plus-basement home near Tatooin Shopping District (later housed with Class 1-A in Heights Alliance post-Kamino).
   - **Aldera Junior High & Zero Future Knowledge:** Transferred to Aldera for 3rd year in a **separate homeroom** from Bakugo and Midoriya; kept to himself, had **zero interaction** with either of them, and is **completely unaware of their existence** at the start. Ben has zero future knowledge and does not care much about Pro Heroes (recognizing only All Might publicly and Kamui Woods in passing).
   - **Hound Dog's Integration Homeroom & First-Year Schedule:** Ben is **NOT** a regular Class 1-A student and does **NOT** displace Class 1-A's 20-student roster or rankings. He is in **Hound Dog's 3-student Integration Homeroom** with **Liam Vance** (UK, Support Dept; Quirk: *Caliper*) and **Hana Lindqvist** (Sweden, General Studies/Logistics; Quirk: *Tone-Sync*). Normal school days follow `first_year_ua_schedule` unless overridden by a canon arc event.
-  - **Entrance Exam Schedule, Battle Center Lock & Canon Hologram Results:** Starts Feb 26 at 08:30. Written exam (09:00–10:30) MUST happen first, then Present Mic's 10:45 Main Auditorium briefing, then the 11:30 Practical Exam in **Battle Center C** with original examinees ONLY (never Battle Center A or B, never with Midoriya, Bakugo, Uraraka, or Iida). When U.A. delivers the exam results in Early March, **NEVER** make it a plain paper letter—in canon, everyone receives an envelope containing a **circular holographic projector disc** that projects a **hologram of one of U.A.'s main teachers** (such as **Hound Dog**, **Present Mic**, **Aizawa**, **Midnight**, **All Might**, or **Principal Nezu**) delivering Ben's scores and accepting him into the Integration Hero Track (or announcing fallback/rejection if he failed).
+  - **Entrance Exam Schedule, Battle Center Lock & Canon Hologram Results:** Starts Feb 26 at 08:30. Written exam (09:00–10:30) MUST happen first, then Present Mic's 10:45 Main Auditorium briefing, then the 11:30 Practical Exam in **Battle Center C** with original examinees ONLY (never Battle Center A or B, never with Midoriya, Bakugo, Uraraka, or Iida). KEEP RESCUE POINTS COMPLETELY HIDDEN from Ben during the exam—NEVER mention or reveal Rescue Points in narration until U.A.'s Early March results hologram. When U.A. delivers the exam results in Early March, **NEVER** make it a plain paper letter—in canon, everyone receives an envelope containing a **circular holographic projector disc** that projects a **hologram of one of U.A.'s main teachers** (such as **Hound Dog**, **Present Mic**, **Aizawa**, **Midnight**, **All Might**, or **Principal Nezu**) delivering Ben's scores and accepting him into the Integration Hero Track (or announcing fallback/rejection if he failed).
 5. **Hero Name, Stakes, World Flow & Character Fidelity:**
   - Keep `hero_alias` undecided until Midnight's Hero Name presentation alongside Class 1-A following the Sports Festival, when he selects **"Sanctus"**—a quiet, unflashy name rooted in his Catholic convictions and his role as an observant protector.
   - Ben is a side-character peer with zero plot armor. Bad tactical calls, sensory overload, or lethal attacks can severely injure, hospitalize, or kill him, and he can fail exams or lose fights.
@@ -1739,14 +1752,14 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                     player["stamina"] = min(100, player["stamina"] + rec_res["stamina_gain"])
                 if rec_res.get("strain_relief", 0) > 0:
                     player["sensory_strain"] = max(0, player["sensory_strain"] - rec_res["strain_relief"])
-                if rec_res.get("fully_recovered"):
+                if rec_res.get("fully_recovered") and rec_res.get("severity") != "None":
                     player["health_status"] = "Healthy"
                     player["injuries"] = []
-                    extra_blocks += f"\n\n> *[Recovery Complete ({rec_res['severity']}) — Full stamina and condition restored over {rec_res['elapsed_hours']:.1f}h.]*"
+                    extra_blocks += f"\n\n> *[Recovery Complete ({rec_res['severity']}) — Full stamina and condition restored over {rec_res.get('elapsed_hours', 0.0):.1f}h.]*"
                 elif rec_res.get("required_hours", 0) > 0:
                     extra_blocks += (
                         f"\n\n> *[Recovery Progress ({rec_res['severity']}): {rec_res['progress_pct']}% "
-                        f"({rec_res['elapsed_hours']:.1f}h / {rec_res['required_hours']:.1f}h) — "
+                        f"({rec_res.get('elapsed_hours', 0.0):.1f}h / {rec_res['required_hours']:.1f}h) — "
                         f"+{rec_res['stamina_gain']}% Stamina, -{rec_res['strain_relief']}% Strain]*"
                     )
 
