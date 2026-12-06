@@ -362,6 +362,16 @@ CHARACTER_ALIASES = {
 }
 
 
+def get_default_api_key() -> str:
+    """Safely load OPENAI_API_KEY from Streamlit Secrets or environment variables."""
+    try:
+        if "OPENAI_API_KEY" in st.secrets:
+            return str(st.secrets["OPENAI_API_KEY"]).strip()
+    except Exception:
+        pass
+    return os.getenv("OPENAI_API_KEY", "").strip()
+
+
 def calculate_rescue_points(events: list[dict], villain_points: int) -> int:
     """
     events: list of dicts from AI judge, e.g.:
@@ -1147,7 +1157,7 @@ def _build_live_constraints(state):
 
 
 def _compress_memory_log(api_key, model_name, existing_summary, oldest_entries):
-    client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=api_key)
+    client = OpenAI(api_key=api_key.strip())
     prompt = (
         "Merge the existing story summary and the oldest memory log entries into one concise, factual 4–6 sentence summary. "
         "Preserve all NPC names, promises, injuries, exam results, and canon divergences. Output ONLY the summary text.\n\n"
@@ -1307,7 +1317,7 @@ def transcribe_audio(audio_file):
 
 def generate_ben_action(api_key, model_name, state):
     player = state["player"]
-    client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=api_key)
+    client = OpenAI(api_key=api_key.strip())
     convo = [clean_message_for_llm(m) for m in st.session_state.messages[-10:]]
     live_constraints = _build_live_constraints(state)
 
@@ -1446,7 +1456,7 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
 {_build_live_constraints(state)}
 """
 
-    client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=api_key)
+    client = OpenAI(api_key=api_key.strip())
 
     with st.chat_message("assistant"):
         with st.spinner("Simulating world..."):
@@ -1747,8 +1757,14 @@ with st.sidebar:
             st.session_state.pending_slot = None
             st.rerun()
 
-    api_key = st.text_input("OpenRouter API Key", type="password")
-    model_name = st.text_input("Model", value="anthropic/claude-sonnet-5.5")
+    default_api_key = get_default_api_key()
+    api_key = st.text_input(
+        "OpenAI API Key",
+        value=default_api_key,
+        type="password",
+        help="Automatically loaded from Streamlit Secrets (OPENAI_API_KEY) if configured, or paste your sk-proj-... key here."
+    ).strip()
+    model_name = st.text_input("Model", value="gpt-4o").strip()
 
     col_reset, col_upd, col_dl = st.columns(3)
     with col_reset:
@@ -2155,7 +2171,7 @@ for i, msg in enumerate(st.session_state.messages):
 if st.session_state.pending_generation:
     st.session_state.pending_generation = False
     if not api_key:
-        st.warning("Please enter your OpenRouter API key in the sidebar first.")
+        st.warning("Please enter your OpenAI API key in the sidebar (or set OPENAI_API_KEY in Streamlit Secrets) first.")
     else:
         generate_reply(api_key, model_name, st.session_state.active_slot, state)
         st.rerun()
@@ -2163,7 +2179,7 @@ if st.session_state.pending_generation:
 if st.session_state.get("pending_continue"):
     st.session_state.pending_continue = False
     if not api_key:
-        st.warning("Please enter your OpenRouter API key in the sidebar first.")
+        st.warning("Please enter your OpenAI API key in the sidebar (or set OPENAI_API_KEY in Streamlit Secrets) first.")
     else:
         generate_reply(api_key, model_name, st.session_state.active_slot, state, continue_scene=True)
         st.rerun()
@@ -2171,7 +2187,7 @@ if st.session_state.get("pending_continue"):
 if st.session_state.get("pending_play_for_me"):
     st.session_state.pending_play_for_me = False
     if not api_key:
-        st.warning("Please enter your OpenRouter API key in the sidebar first.")
+        st.warning("Please enter your OpenAI API key in the sidebar (or set OPENAI_API_KEY in Streamlit Secrets) first.")
     else:
         ben_action = generate_ben_action(api_key, model_name, state)
         if ben_action:
@@ -2188,7 +2204,7 @@ if player.get("health_status") == "Deceased":
 
 if submission := st.chat_input("Type or tap the mic to speak Ben's action...", accept_audio=True):
     if not api_key:
-        st.warning("Please enter your OpenRouter API key in the sidebar first.")
+        st.warning("Please enter your OpenAI API key in the sidebar (or set OPENAI_API_KEY in Streamlit Secrets) first.")
         st.stop()
 
     prompt = (submission.text or "").strip()
