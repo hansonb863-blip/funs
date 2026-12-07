@@ -21,7 +21,7 @@
     "planned_hero_alias": "Sanctus",
     "middle_school": "Aldera Junior High (transferred for his 3rd year of middle school; placed in a separate homeroom class from Katsuki Bakugo and Izuku Midoriya—kept to himself as a reserved transfer student, had no interaction with either of them, and remains completely unaware of their existence)",
     "role": "U.A. High School Integration Track Student (Hero Course Specialty under Hound Dog — Cooperates with Class 1-A)",
-    "heritage": "Caucasian-Canadian (Originally from Drayton Valley, Alberta, Canada; following his parents' divorce, moved from North America to Musutafu, Japan at age 14 alongside his mother Karen and youngest brother David; mostly understands spoken Japanese while refining formal kanji, academic writing, and legal terminology in U.A.'s Integration Track)",
+    "heritage": "Caucasian-Canadian (Originally from Drayton Valley, Alberta, Canada; following his parents' divorce, moved from North America to Musutafu, Japan at age 14 alongside his mother Karen and youngest brother David; decent at reading and writing Japanese, but poor at speaking Japanese and understanding spoken Japanese—working on spoken fluency and listening comprehension in U.A.'s brand-new Integration Program)",
     "height": "6'0\" (183 cm)",
     "weight": "170 lbs (77 kg)",
     "handedness": "Left-handed dominant",
@@ -68,19 +68,20 @@
       "location": "Tucked into a residential side street just off the sloped suburban roads bordering Musutafu's older residential neighborhoods in Shizuoka, with the bustling, train-lined Tatooin Shopping District visible just down the block.",
       "structure": "A humble, slightly weathered two-story Japanese home with an added basement level set into the concrete hillside, featuring a small ground-floor entry (genkan) and an overgrown yard.",
       "sign": "A small, faded 'Hanson' (ハンソン) nameplate by the gate.",
-      "interior": "5 distinct rooms split across the levels (basement, 1st floor, and 2nd floor), matching Ben's preference for staying out of high-traffic areas; later housed with Class 1-A in U.A.'s Heights Alliance dorms post-Kamino to save campus housing costs."
+      "interior": "5 distinct rooms split across the levels (basement, 1st floor, and 2nd floor), matching Ben's preference for staying out of high-traffic areas."
     },
     "integration_homeroom": {
+      "program_history": "Brand-new, first-ever pilot program created specifically for this school year—it has NEVER been done at U.A. before. There are no upperclassmen, alumni, or prior cohorts; Principal Nezu and Hound Dog are launching it for the very first time.",
       "homeroom_teacher": "Ryo Inui (Hound Dog)",
-      "curriculum": "Transitional 3-student homeroom covering formal Japanese reading/kanji & academic writing (building on Ben's conversational Japanese), light English, Japanese Culture & History, Hero Ethics, Laws & Regulations, Mathematics, Science, Literature, and general core studies while routing each transfer into their department specialty.",
+      "curriculum": "Transitional 3-student homeroom covering spoken Japanese & listening comprehension (addressing Ben's weak spoken/listening skills while building on his decent reading and writing), formal Japanese & legal terminology, light English, Japanese Culture & History, Hero Ethics, Laws & Regulations, Mathematics, Science, Literature, and general core studies while routing each transfer into their department specialty.",
       "roster_note": "Ben is the sole Integration student deployed into Hero Course field operations, exams, and survival camps; he does NOT displace Class 1-A's 20-student roster or rankings.",
       "classmates": {
         "liam_vance": "15-16, transfer student from the United Kingdom (routed to U.A. Support Department). 5'8\", messy brown hair, round glasses, standard U.A. uniform or grease-smudged Support Studio coveralls. Practical, mildly sarcastic, perpetually tired from tinkering; gets along easily with Ben via dry, low-energy banter and focuses on gear repairs rather than hero drama. Quirk — Caliper (Emitter): eyeballs exact measurements, tolerances, weight loads, and structural stress angles on sight without tools (non-combative).",
-        "hana_lindqvist": "15-16, transfer student from Sweden (routed to U.A. General Studies / Logistics). 5'6\", neat ash-blonde ponytail, calm gray eyes, standard U.A. uniform with a small notebook clipped to her bag. Polite, organized, observant note-taker who helps Ben keep track of Japanese kanji handouts and hero law schedules without hovering. Quirk — Tone-Sync (Emitter): picks up and reproduces vocal pitch, cadence, and accent patterns cleanly after hearing them once (natural language learner and clear communicator, non-combative)."
+        "hana_lindqvist": "15-16, transfer student from Sweden (routed to U.A. General Studies / Logistics). 5'6\", neat ash-blonde ponytail, calm gray eyes, standard U.A. uniform with a small notebook clipped to her bag. Polite, organized, observant note-taker who helps Ben follow rapid spoken Japanese lectures and hero law briefings by jotting clear written notes without hovering. Quirk — Tone-Sync (Emitter): picks up and reproduces vocal pitch, cadence, and accent patterns cleanly after hearing them once (natural language learner and clear communicator, non-combative)."
       }
     },
     "first_year_ua_schedule": {
-      "description": "Ben's First-Year U.A. Integration Track Monday-Friday Baseline Schedule (applies on normal school days once enrolled, unless overridden by a specific story arc event such as USJ or the Sports Festival).",
+      "description": "Ben's First-Year U.A. Integration Program Monday-Friday Baseline Schedule. The Integration Program is a brand-new, first-ever pilot program created specifically for this school year (never done before at U.A.; no prior cohorts or upperclassmen). Applies on normal school days once enrolled, unless overridden by a specific canon arc event such as USJ or the Sports Festival.",
       "daily_homeroom": {
         "morning": "08:25 - 08:40: Morning Homeroom (Hound Dog)",
         "lunch": "12:35 - 13:25: Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
@@ -89,7 +90,7 @@
       "days": {
         "Monday": {
           "08:25 - 08:40": "Morning Homeroom (Hound Dog)",
-          "08:45 - 09:35 (Period 1)": "Intensive Japanese I — Kanji Literacy & Formal Vocabulary (Hound Dog & U.A. Language Faculty)",
+          "08:45 - 09:35 (Period 1)": "Intensive Japanese I — Spoken Fluency & Listening Comprehension (Hound Dog & U.A. Language Faculty)",
           "09:45 - 10:35 (Period 2)": "Mathematics — Algebra & Applied Geometry (Ectoplasm)",
           "10:45 - 11:35 (Period 3)": "Japanese Culture & Assimilation — Public Conduct, Transit & Community Protocols (Hound Dog)",
           "11:45 - 12:35 (Period 4)": "Literature & Composition — Foundational Reading & Kanji Practice (U.A. Literature Faculty)",
@@ -117,7 +118,7 @@
         },
         "Wednesday": {
           "08:25 - 08:40": "Morning Homeroom (Hound Dog)",
-          "08:45 - 09:35 (Period 1)": "Intensive Japanese II — Hero Incident Report Writing & Formal Speech (Hound Dog)",
+          "08:45 - 09:35 (Period 1)": "Intensive Japanese II — Oral Communication, Formal Speech & Incident Briefings (Hound Dog)",
           "09:45 - 10:35 (Period 2)": "Science — Physics & Thermodynamics (U.A. Science Faculty)",
           "10:45 - 11:35 (Period 3)": "English — Advanced Reading & Comparative Translation (Present Mic)",
           "11:45 - 12:35 (Period 4)": "Mathematics — Problem Solving & Applied Mechanics (Ectoplasm)",
@@ -145,7 +146,7 @@
         },
         "Friday": {
           "08:25 - 08:40": "Morning Homeroom (Hound Dog)",
-          "08:45 - 09:35 (Period 1)": "Intensive Japanese III — Listening Comprehension, Dialects & Applied Reading (U.A. Language Faculty)",
+          "08:45 - 09:35 (Period 1)": "Intensive Japanese III — Rapid Listening Comprehension, Dialects & Spoken Drills (U.A. Language Faculty)",
           "09:45 - 10:35 (Period 2)": "Literature & Composition — Modern Japanese Texts & Analytical Writing (U.A. Literature Faculty)",
           "10:45 - 11:35 (Period 3)": "Japanese Culture & Assimilation — Disaster Readiness & Civil Emergency Etiquette (Thirteen)",
           "11:45 - 12:35 (Period 4)": "Integration Guidance & Review — Weekly Academic & Cultural Check-In (Hound Dog)",
@@ -159,7 +160,7 @@
         }
       }
     },
-    "lore": "Originally from Drayton Valley, Alberta, Canada. Following his parents' divorce, Ben moved from North America to Musutafu, Japan at age 14 alongside his mother Karen and youngest brother David, while his father Stephen and two older brothers Aidan and Tomas remained behind in North America. Placed into Aldera Junior High for his 3rd year of middle school in a separate homeroom from Katsuki Bakugo and Izuku Midoriya, keeping to himself with zero interaction with either of them. Lives in a humble 5-room two-story-plus-basement home near Tatooin Shopping District. Mostly understands spoken Japanese while refining formal kanji, academic writing, and legal terminology in U.A.'s Integration Track.",
+    "lore": "Originally from Drayton Valley, Alberta, Canada. Following his parents' divorce, Ben moved from North America to Musutafu, Japan at age 14 alongside his mother Karen and youngest brother David, while his father Stephen and two older brothers Aidan and Tomas remained behind in North America. Placed into Aldera Junior High for his 3rd year of middle school in a separate homeroom from Katsuki Bakugo and Izuku Midoriya, keeping to himself with zero interaction with either of them. Lives in a humble 5-room two-story-plus-basement home near Tatooin Shopping District. Decent at reading and writing Japanese, but poor at speaking Japanese and understanding rapid spoken Japanese—making spoken fluency and listening comprehension a core focus in U.A.'s brand-new Integration Program.",
     "knowledge_limits": "Zero future knowledge. Ben knows NOTHING about characters he has not personally met yet (classmates, teachers, or villains). Because he kept to himself in a separate homeroom at Aldera Junior High, he had zero interaction with Katsuki Bakugo or Izuku Midoriya and remains completely unaware of their existence. He does not care much about Pro Heroes; the ONLY Pro Heroes he recognizes beforehand are All Might (public #1 Hero only—nothing about One For All or his injury) and Kamui Woods (purely in passing).",
     "narrative_role": "Integration Track (Hero Course Specialty) side-character under Hound Dog's homeroom alongside Liam Vance and Hana Lindqvist; sole Integration student deployed into Hero Course field operations, exams, and survival camps without displacing Class 1-A's 20-student roster or receiving protagonist favoritism.",
     "family": {
@@ -188,7 +189,7 @@
     "environment_noise_glare": "Mild / Normal",
     "wearing_lenses": true,
     "quirk_awakened": false,
-    "awakening_chance": 5,
+    "awakening_chance": 1,
     "exam_results_revealed": false,
     "health_status": "Healthy",
     "injuries": [],
@@ -196,8 +197,8 @@
     "recovery_tracker": {
       "active": false,
       "severity": "None",
-      "required_hours": 0.0,
-      "elapsed_hours": 0.0,
+      "required_hours": 0,
+      "elapsed_hours": 0,
       "medical_care": false,
       "last_roll_note": ""
     },
@@ -251,7 +252,7 @@
       "offscreen_canon": "Other examinees take their practical exam in Battle Centers A and B.",
       "ben_integration": "Strict Schedule: (1) 08:30 Check-In at Main Gate; (2) 09:00-10:30 Written Exam (standard academics + situational heroics ethics/law); (3) 10:45 Main Auditorium briefing by Present Mic—play out his radio-DJ 'Everybody say HEY!' intro into dead silence, his breakdown of the 1-point, 2-point, and 3-point faux villains and rule against attacking examinees, an unrecognized stiff bespectacled examinee standing up to question the 4th villain on the printout while scolding a muttering green-haired examinee, Present Mic explaining the 0-point arena obstacle meant to be avoided, and his 'PLUS ULTRA!' send-off; (4) 11:30 10-minute Practical Exam in Battle Center C alongside original examinees only (never placed with 1-A cast). Present Ben with clear tactical openings during the test—clustered 1P/2P bots, contested 3P bots, overwhelmed examinees in danger, and the final Zero-Pointer—leaving it entirely up to him how he allocates his time, stamina, and Quirk.",
       "hidden_twists": "Rescue Points are scored secretly by U.A. judges watching monitors and are NEVER mentioned during orientation or the exam; the Zero-Pointer is secretly a test of self-sacrifice; results arrive in Early March via a circular holographic projector disc featuring a main U.A. teacher.",
-      "divergence_boundaries": "NEUTRAL OUTCOME: Neither success nor failure is scripted. Ben's written accuracy, Villain Points, hidden Rescue Points, and physical condition at the buzzer determine whether U.A. offers him an Integration Hero slot, places him in General Studies, or rejects his application."
+      "divergence_boundaries": "NEUTRAL OUTCOME: Neither success nor failure is scripted. Ben's written accuracy, Villain Points, hidden Rescue Points (NEVER revealed before the Early March hologram disc, and ONLY mentioned on the hologram if he actually earned Rescue Points > 0), and physical condition at the buzzer determine whether U.A. offers him a spot in its brand-new, first-ever Integration Program (Hero Track), places him in General Studies, or rejects his application."
     },
     {
       "arc_order": 2,
@@ -277,6 +278,7 @@
       "track_mode": "JOINT",
       "offscreen_canon": "Shigaraki, Kurogiri, and the League ambush 1-A at the USJ. Aizawa holds off villains in the central plaza until the Nomu crushes him; Midoriya, Asui, and Mineta escape the Shipwreck Zone; All Might arrives to defeat the Nomu.",
       "ben_integration": "Ben rides solo among the Integration transfers on 1-A's bus for rescue certification (while his two classmates stay in Support/General Studies). Kurogiri warps Ben to the Squall / Downpour Zone alongside Fumikage Tokoyami and Koji Koda.",
+      "small_canon_beats": "Before U.S.J., reporters swarm U.A.'s front gate after news leaks that All Might is teaching there. During lunch, the Level 3 Security Breach alarm triggers a hallway/cafeteria stampede (after the front gate barrier is mysteriously disintegrated to cover a covert theft of the U.A. schedule); Class 1-A's representative election and Iida calming the cafeteria crowd happen on schedule.",
       "hidden_twists": "The destination (Unforeseen Simulation Joint), Thirteen co-teaching, Shigaraki and Kurogiri's ambush, Kurogiri's physical neck-brace weak spot, and the Nomu's Shock Absorption + Super Regeneration Quirks are completely unannounced.",
       "divergence_boundaries": "Surviving and clearing the Squall Zone depends strictly on Ben, Tokoyami, and Koda's choices. Central plaza events and All Might vs. Nomu remain intact unless Ben directly intervenes."
     },
@@ -358,6 +360,7 @@
       "track_mode": "JOINT",
       "offscreen_canon": "Classes 1-A and 1-B train Quirk limits under the Pussycats in the Beast's Forest. During the Test of Courage, the Vanguard Action Squad ambushes the camp; Midoriya defeats Muscular to save Kota, and Mr. Compress kidnaps Bakugo.",
       "ben_integration": "Ben deploys solo among the Integration transfers (his two classmates stay on campus). During the Test of Courage, Ben is paired with Mashirao Ojiro and Hanta Sero outside Midoriya's group.",
+      "small_canon_beats": "Before summer camp, Class 1-A visits Kiyashi Ward Shopping Mall for camp gear (where Shigaraki briefly corners Midoriya off-screen, prompting the mall evacuation and U.A.'s decision to keep the camp location secret).",
       "hidden_twists": "The camp's secret mountain location, Pixie-Bob launching everyone off the cliff into The Beast's Forest with a fake 3-hour deadline through earth-golem monsters, Day 2's grueling Quirk-limit training, and Day 3's surprise night ambush by Dabi's Vanguard Action Squad to kidnap Bakugo and Ragdoll.",
       "divergence_boundaries": "Ben's survival, gas/villain encounters, and teammate rescues are open-ended, provided Midoriya's fight with Muscular and Bakugo's kidnapping stay intact."
     },
@@ -376,6 +379,7 @@
       "track_mode": "JOINT",
       "offscreen_canon": "U.A. opens Heights Alliance dorms. Students develop Ultimate Moves and compete against Shiketsu and Ketsubutsu at Takoba National Stadium (includes OVA: Make It! Do-or-Die Survival Training). Bakugo and Todoroki fail.",
       "ben_integration": "Ben and his two Integration classmates move into Class 1-A's Heights Alliance dorms to save housing costs. At Takoba Stadium, Ben teams up with Mezo Shoji and Mashirao Ojiro in the Round 1 free-for-all.",
+      "small_canon_beats": "After moving into Heights Alliance dorms, Class 1-A holds their spontaneous dorm room-tour / 'Room King' contest (each student showing off their room, with Ben optionally joining or reacting to the dorm chaos).",
       "hidden_twists": "The secret venue (Takoba National Stadium), Yokumiru Mera's announcement that only the first 100 of 1,540 examinees advance, Phase 1's 3-sensor rule (only the 3rd/final hit gets credit, sparking 'The Crushing of U.A.'), Phase 2's secret H.U.C. disaster rescue grading starting at 100 pts (pass >= 50) with deductions for rough handling/triage, Gang Orca's unannounced villain invasion, and Himiko Toga disguised as Camie Utsushimi.",
       "divergence_boundaries": "Passing is NOT guaranteed: failing routes Ben into Arc 19 (Remedial Course), while passing keeps him eligible for Work-Studies."
     },
@@ -457,6 +461,7 @@
       "track_mode": "JOINT",
       "offscreen_canon": "1-A vs. 1-B team battles at Ground Gamma with Shinso joining. Round 1: Team Asui vs. Team Shiozaki; Round 3: Team Todoroki vs. Team Tetsutetsu; Round 4: Team Bakugo vs. Team Tokage; Round 5: Team Midoriya vs. Team Monoma & Shinso (Blackwhip manifests).",
       "ben_integration": "Ben joins Round 2 on Team Yaoyorozu (Yaoyorozu, Tokoyami, Aoyama, Hagakure, & Ben) vs. Team Kendo (Kendo, Kuroiro, Komori, Fukidashi) for a balanced 5v5 match.",
+      "small_canon_beats": "Following Joint Training, Heights Alliance hosts a festive Christmas Eve dorm party (with Eri visiting in a Santa outfit and gift exchanges) before students head into Winter Work-Studies.",
       "hidden_twists": "Hitoshi Shinso's surprise participation as a transfer candidate, capture-cage rules, Class 1-B's upgraded Quirks, and Midoriya's sudden manifestation of Blackwhip in Round 5.",
       "divergence_boundaries": "Victory in Round 2 is NOT guaranteed and depends strictly on Ben's tactical impact. Rounds 1, 3, 4, and 5 (including Blackwhip) remain untouched."
     },

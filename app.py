@@ -121,7 +121,7 @@ ARC_SYSTEM_PROFILES = {
     },
     "usj": {
         "key": "usj",
-        "canon_anchors": "Apr 17 U.S.J. rescue training ambushed by Shigaraki, Kurogiri, and the Bio-Engineered Nomu.",
+        "canon_anchors": "Pre-USJ U.A. gate media swarm & cafeteria Level 3 security breach panic; Apr 17 U.S.J. rescue training ambushed by Shigaraki, Kurogiri, and the Bio-Engineered Nomu.",
         "improv_rules": "If Ben directly prevents a canon injury, holds a zone, or assists backup/All Might early, log a canon divergence and adapt villain tactics strictly to his intervention.",
         "default_data": {"allies_protected": 0, "villains_neutralized": 0, "boss_interference": 0, "comms_or_backup_assist": False, "injury_severity": 0},
     },
@@ -151,13 +151,13 @@ ARC_SYSTEM_PROFILES = {
     },
     "forest_kamino": {
         "key": "forest_kamino",
-        "canon_anchors": "Aug 1-7 Forest Training Camp (Wild, Wild Pussycats) ambushed by Vanguard Action Squad, leading to Aug 8-12 Kamino Hideout Raid.",
+        "canon_anchors": "Pre-camp Kiyashi Ward Shopping Mall trip (off-screen Shigaraki confrontation); Aug 1-7 Forest Training Camp (Wild, Wild Pussycats) ambushed by Vanguard Action Squad, leading to Aug 8-12 Kamino Hideout Raid.",
         "improv_rules": "Quirk training gains carry directly into combat; only deviate from canon outcomes if Ben directly prevents a capture or intervenes.",
         "default_data": {"quirk_training_gains": 0, "students_rescued": 0, "villains_repelled": 0, "kamino_impact": 0},
     },
     "provisional_license": {
         "key": "provisional_license",
-        "canon_anchors": "Sep 1-14 Heights Alliance move-in & Provisional Hero License Exam (Phase 1: eliminate 2 targets; Phase 2: H.U.C. disaster rescue starting at 100 pts, pass >= 50).",
+        "canon_anchors": "Sep 1-14 Heights Alliance move-in & dorm room-tour ('Room King') contest, Ultimate Move training, and Provisional Hero License Exam (Phase 1: eliminate 2 targets; Phase 2: H.U.C. disaster rescue starting at 100 pts, pass >= 50).",
         "improv_rules": "Apply strict point deductions for unsafe rescues or poor triage, and bonuses for coordination and villain containment.",
         "default_data": {"phase1_targets_eliminated": 0, "phase1_eliminated_early": False, "phase2_deductions": 0, "phase2_bonuses": 0},
     },
@@ -181,7 +181,7 @@ ARC_SYSTEM_PROFILES = {
     },
     "joint_training": {
         "key": "joint_training",
-        "canon_anchors": "Dec 1-20 Joint Training (5v5 matches at Ground Gamma) & Nabu Island.",
+        "canon_anchors": "Dec 1-20 Joint Training (5v5 matches at Ground Gamma), Heights Alliance Christmas Eve party, & Nabu Island.",
         "improv_rules": "Track captures, teammate losses, and mid-match quirk adaptation or Threading mastery while keeping other rounds canon.",
         "default_data": {"match_won": False, "opponents_captured": 0, "teammates_lost": 0, "adaptation_bonus": 0},
     },
@@ -263,7 +263,12 @@ MALE_KEYWORD_PATTERN = re.compile(
 )
 
 DEFAULT_FIRST_YEAR_UA_SCHEDULE = {
-    "description": "Ben's First-Year U.A. Integration Track Monday-Friday Baseline Schedule (applies on normal school days once enrolled, unless overridden by a specific story arc event such as USJ or the Sports Festival).",
+    "description": (
+        "Ben's First-Year U.A. Integration Program Monday-Friday Baseline Schedule. "
+        "The Integration Program is a brand-new, first-ever pilot program created specifically for this school year "
+        "(never done before at U.A.; no prior cohorts or upperclassmen). Applies on normal school days once enrolled, "
+        "unless overridden by a specific canon arc event such as USJ or the Sports Festival."
+    ),
     "daily_homeroom": {
         "morning": "08:25 - 08:40: Morning Homeroom (Hound Dog)",
         "lunch": "12:35 - 13:25: Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
@@ -272,7 +277,7 @@ DEFAULT_FIRST_YEAR_UA_SCHEDULE = {
     "days": {
         "Monday": {
             "08:25 - 08:40": "Morning Homeroom (Hound Dog)",
-            "08:45 - 09:35 (Period 1)": "Intensive Japanese I — Kanji Literacy & Formal Vocabulary (Hound Dog & U.A. Language Faculty)",
+            "08:45 - 09:35 (Period 1)": "Intensive Japanese I — Spoken Fluency & Listening Comprehension (Hound Dog & U.A. Language Faculty)",
             "09:45 - 10:35 (Period 2)": "Mathematics — Algebra & Applied Geometry (Ectoplasm)",
             "10:45 - 11:35 (Period 3)": "Japanese Culture & Assimilation — Public Conduct, Transit & Community Protocols (Hound Dog)",
             "11:45 - 12:35 (Period 4)": "Literature & Composition — Foundational Reading & Kanji Practice (U.A. Literature Faculty)",
@@ -300,7 +305,7 @@ DEFAULT_FIRST_YEAR_UA_SCHEDULE = {
         },
         "Wednesday": {
             "08:25 - 08:40": "Morning Homeroom (Hound Dog)",
-            "08:45 - 09:35 (Period 1)": "Intensive Japanese II — Hero Incident Report Writing & Formal Speech (Hound Dog)",
+            "08:45 - 09:35 (Period 1)": "Intensive Japanese II — Oral Communication, Formal Speech & Incident Briefings (Hound Dog)",
             "09:45 - 10:35 (Period 2)": "Science — Physics & Thermodynamics (U.A. Science Faculty)",
             "10:45 - 11:35 (Period 3)": "English — Advanced Reading & Comparative Translation (Present Mic)",
             "11:45 - 12:35 (Period 4)": "Mathematics — Problem Solving & Applied Mechanics (Ectoplasm)",
@@ -328,7 +333,7 @@ DEFAULT_FIRST_YEAR_UA_SCHEDULE = {
         },
         "Friday": {
             "08:25 - 08:40": "Morning Homeroom (Hound Dog)",
-            "08:45 - 09:35 (Period 1)": "Intensive Japanese III — Listening Comprehension, Dialects & Applied Reading (U.A. Language Faculty)",
+            "08:45 - 09:35 (Period 1)": "Intensive Japanese III — Rapid Listening Comprehension, Dialects & Spoken Drills (U.A. Language Faculty)",
             "09:45 - 10:35 (Period 2)": "Literature & Composition — Modern Japanese Texts & Analytical Writing (U.A. Literature Faculty)",
             "10:45 - 11:35 (Period 3)": "Japanese Culture & Assimilation — Disaster Readiness & Civil Emergency Etiquette (Thirteen)",
             "11:45 - 12:35 (Period 4)": "Integration Guidance & Review — Weekly Academic & Cultural Check-In (Hound Dog)",
@@ -346,7 +351,7 @@ DEFAULT_FIRST_YEAR_UA_SCHEDULE = {
 CANON_CHARACTER_VOICES = {
     "Hound Dog": "Gruff, fiercely protective, disciplined guidance counselor and Integration homeroom teacher; barks or growls out of frustration when stressed before catching himself and speaking clearly.",
     "Liam Vance": "Practical, mildly sarcastic, perpetually tired UK transfer tinkering in Support Studio coveralls; trades dry, low-energy banter with Ben and stays focused on gear repairs rather than hero drama.",
-    "Hana Lindqvist": "Polite, organized, observant Swedish transfer; speaks cleanly and acts as the quiet note-taker helping Ben keep track of Japanese kanji handouts and hero law schedules without hovering.",
+    "Hana Lindqvist": "Polite, organized, observant Swedish transfer; speaks cleanly and helps Ben keep up with rapid spoken Japanese lectures and hero law briefings (jotting quick written notes when people talk too fast) without hovering.",
     "Midnight": "Playful, dramatic, teasingly theatrical ('Youthful passion!'), yet sharp and genuinely instructive when teaching hero ethics, public conduct, and law.",
     "Ectoplasm": "Calm, methodical, no-nonsense math instructor; speaks with crisp precision and encourages steady problem-solving under pressure.",
     "Principal Nezu": "Polite, cheerful, razor-sharp intellect with unsettlingly calm tea-sipping composure; frames complex treaties and hero society dynamics clearly.",
@@ -1319,7 +1324,7 @@ def get_biofield_progression(player, state: dict | None = None):
     return player["quirk_stage"], capabilities, drawback_note, target_cap
 
 
-def _filter_lore_for_turn(state, results_revealed: bool = False):
+def _filter_lore_for_turn(state, allow_rescue_reveal: bool = False):
     """Filter lorebook entries up to current arc and strip unrevealed hidden_twists for Fog of War."""
     cur_order = state["game_state"].get("current_arc_order", 1)
     div_text = " ".join(str(x) for x in state.get("canon_divergence_log", [])).lower()
@@ -1329,7 +1334,7 @@ def _filter_lore_for_turn(state, results_revealed: bool = False):
         if ao <= cur_order:
             if ao <= 0 or ao >= cur_order - 1 or entry.get("title", "").lower() in div_text:
                 sanitized = {k: v for k, v in entry.items() if k != "hidden_twists"}
-                if is_entrance_exam_arc(state) and not results_revealed:
+                if is_entrance_exam_arc(state) and not allow_rescue_reveal:
                     for field in ("ben_integration", "divergence_boundaries", "offscreen_canon"):
                         if field in sanitized and isinstance(sanitized[field], str):
                             sanitized[field] = _redact_rescue_spoilers(sanitized[field])
@@ -1363,9 +1368,10 @@ def _build_live_constraints(state, last_user_action: str = ""):
     arc_outcome = calculate_arc_outcome(arc_order, metrics, arc)
     rec = player.get("recovery_tracker", DEFAULT_RECOVERY_TRACKER)
     results_revealed = is_exam_results_revealed(state, last_user_action)
+    earned_rescue_pts = int(arc_outcome.get("rescue_points", 0)) > 0
 
     safe_arc_outcome = copy.deepcopy(arc_outcome)
-    if is_entrance_exam_arc(state) and not results_revealed:
+    if is_entrance_exam_arc(state) and (not results_revealed or not earned_rescue_pts):
         safe_arc_outcome.pop("rescue_points", None)
         safe_arc_outcome.pop("practical_total", None)
 
@@ -1397,39 +1403,59 @@ def _build_live_constraints(state, last_user_action: str = ""):
 
     if is_entrance_exam_arc(state):
         if results_revealed:
+            if earned_rescue_pts:
+                rescue_reveal_rule = (
+                    "Because Ben earned Rescue Points (> 0), the hologram teacher NOW reveals the hidden Rescue Points evaluation "
+                    "for the first time, announcing his exact villain_points, rescue_points, practical_total, and written_score."
+                )
+            else:
+                rescue_reveal_rule = (
+                    "Ben earned 0 Rescue Points, so DO NOT reveal, mention, or hint at Rescue Points at all—announce ONLY his "
+                    "villain_points and written_score."
+                )
             exam_lock = (
                 "\n- Entrance Exam Results Hologram (NOW UNLOCKED): Ben is opening his Early March U.A. results envelope. "
                 "Inside MUST be a canon circular holographic projector disc projecting a main U.A. teacher (Hound Dog, Present Mic, Aizawa, Midnight, All Might, or Principal Nezu) "
-                f"announcing his exact Python-calculated results: {json.dumps(arc_outcome)} and officially welcoming him into the Integration Hero Track (or announcing General Studies / rejection if passed=false)."
+                f"announcing his exact Python-calculated results: {json.dumps(safe_arc_outcome)}. {rescue_reveal_rule} "
+                "If passed=true, welcome him into U.A.'s brand-new, first-ever Integration Program (created specifically for this school year; never done before), "
+                "or announce General Studies fallback / rejection if passed=false."
             )
         else:
             exam_lock = (
-                "\n- Entrance Exam Schedule & Fog-of-War Lock: Written Exam (09:00–10:30) MUST happen FIRST. Next, Present Mic's 10:45 Main Auditorium briefing MUST be played out on-screen with his canon beats—his 'Everybody say HEY!' intro into dead silence, the 10-minute mock urban battle rules, the 1-point/2-point/3-point faux villains and rule against attacking examinees, a stiff bespectacled examinee (do NOT name Iida or Midoriya—Ben does not know them) interrupting about the 4th bot on the printout and scolding a muttering green-haired examinee, Present Mic explaining the 0-point arena obstacle meant to be avoided, and his 'PLUS ULTRA!' send-off—before routing Ben to Battle Center C (11:30) with original examinees ONLY (NEVER Battle Center A or B, NEVER with Midoriya, Bakugo, Uraraka, or Iida). Present Mic NEVER mentions any secondary or hidden scoring category."
+                "\n- Entrance Exam Schedule & Strict Fog-of-War Lock: Written Exam (09:00–10:30) MUST happen FIRST. Next, Present Mic's 10:45 Main Auditorium briefing MUST be played out on-screen with his canon beats—his 'Everybody say HEY!' intro into dead silence, the 10-minute mock urban battle rules, the 1-point/2-point/3-point faux villains and rule against attacking examinees, a stiff bespectacled examinee (do NOT name Iida or Midoriya—Ben does not know them) interrupting about the 4th bot on the printout and scolding a muttering green-haired examinee, Present Mic explaining the 0-point arena obstacle meant to be avoided, and his 'PLUS ULTRA!' send-off—before routing Ben to Battle Center C (11:30) with original examinees ONLY (NEVER Battle Center A or B, NEVER with Midoriya, Bakugo, Uraraka, or Iida). "
+                "ABSOLUTE SPOILER LOCK: NEVER mention, hint at, or imply any hidden scoring system or secondary points (including Rescue Points) before the Early March results hologram."
             )
     else:
         exam_lock = ""
 
     school_schedule_note = (
-        "\n- First-Year U.A. Baseline Schedule (Mon–Fri): Follow `first_year_ua_schedule` in `PLAYER PROFILE & STATE` for normal school days (08:25–08:40 Morning Homeroom with Hound Dog, Periods 1–4 shared academics, 12:35–13:25 Lunch Break at Lunch Rush Cafeteria, 13:25–15:15 Periods 5 & 6 Department Split [Ben: Hero Course/Ground Beta; Liam: Support Studio w/ Power Loader; Hana: General Studies], 15:20–15:40 Dismissal with Hound Dog) unless a specific canon arc event overrides that day."
+        "\n- First-Year U.A. Baseline Schedule (Mon–Fri) & Brand-New Pilot Program: The Integration Program is a brand-new, first-ever pilot program created specifically for this school year—it has NEVER been done before (no upperclassmen, alumni, or prior cohorts). "
+        "Follow `first_year_ua_schedule` in `PLAYER PROFILE & STATE` for normal school days (08:25–08:40 Morning Homeroom with Hound Dog, Periods 1–4 shared academics, 12:35–13:25 Lunch Break at Lunch Rush Cafeteria, 13:25–15:15 Periods 5 & 6 Department Split [Ben: Hero Course/Ground Beta; Liam: Support Studio w/ Power Loader; Hana: General Studies], 15:20–15:40 Dismissal with Hound Dog) unless a specific canon arc event overrides that day."
         if status in ("INTEGRATION_HERO", "GENERAL_STUDIES_FALLBACK") else ""
     )
 
     ben_int_text = arc.get("ben_integration", "N/A")
     div_bound_text = arc.get("divergence_boundaries", "N/A")
-    if is_entrance_exam_arc(state) and not results_revealed:
+    improv_text = arc_profile["improv_rules"]
+    if is_entrance_exam_arc(state) and (not results_revealed or not earned_rescue_pts):
         ben_int_text = _redact_rescue_spoilers(ben_int_text)
         div_bound_text = _redact_rescue_spoilers(div_bound_text)
+        improv_text = re.sub(r"\band\s+silent\s+rescue_events\b", "", improv_text, flags=re.IGNORECASE)
+        improv_text = _redact_rescue_spoilers(improv_text)
 
     return (
         f"[LIVE CONSTRAINTS — OBEY STRICTLY]\n"
-        f"- Strict Canon Lock: Follow My Hero Academia canon 100% strictly by default. ONLY deviate where Ben's direct choices, actions, or interactions explicitly alter a person or event—NEVER invent unprompted canon changes.\n"
+        f"- Strict Canon & MHA Source Accuracy Lock: Depict all My Hero Academia canon events, rules, Quirks, dates, locations, character voices, and outcomes accurately as established in the official manga/anime and MHA Fandom Wiki / official databooks. ONLY deviate where Ben's direct choices, actions, or interactions explicitly alter a person or event—NEVER invent unprompted canon changes.\n"
+        f"- Strict Hidden-Info Lock: NEVER reveal, foreshadow, or let NPCs hint at hidden mechanics, secret scoring, unannounced twists, surprise villains, or secret identities before the exact in-arc moment they are revealed in canon.\n"
+        f"- Integration Program Lore Lock: U.A.'s Integration Program is a brand-new pilot program created specifically for this school year; it has NEVER existed or been run before.\n"
         f"- Enrollment Status: {status}{status_override}\n"
         f"- Active Arc: [{arc.get('arc_order', arc_order)}] {arc.get('title', gs.get('current_arc_name', ''))} | Track Mode: {arc.get('track_mode', 'SEPARATE')}\n"
         f"- Canon Anchors (Default Timeline): {arc_profile['canon_anchors']}\n"
-        f"- Arc Improvisation & Branching Rules: {arc_profile['improv_rules']}\n"
+        f"- Arc Improvisation & Branching Rules: {improv_text}\n"
         f"- Python-Calculated Arc Outcome (Authoritative): {json.dumps(safe_arc_outcome)}\n"
         f"- Off-Screen Canon (WITHOUT Ben): {arc.get('offscreen_canon', 'N/A')}\n"
         f"- Ben's Integration Track (WITH Ben): {ben_int_text}\n"
+        f"- Small Canon & Continuity Beats: {arc.get('small_canon_beats', 'Follow canon day-to-day U.A. continuity naturally.')}\n"
         f"- Canon & Outcome Rules: {div_bound_text}\n"
         f"- Clock & Place: {cal['month']} {cal['day']} · {cal['time']} (Day {cal['day_counter']}) | {player.get('scene_location', ledger.get('location'))} | Outfit: {player.get('current_outfit')}\n"
         f"- Physical State: Health={player.get('health_status')} | Injuries={injuries} | Stamina={stamina}% ({metrics.get('stamina_status', 'Fresh')}) | {lenses_str}\n"
@@ -1512,8 +1538,9 @@ RULES:
 - `is_resting_or_recovering`: Boolean (`true` if Ben is resting, sleeping, catching his breath, or receiving medical care in this scene; `false` otherwise).
 - `medical_care_present`: Boolean (`true` if Recovery Girl, a nurse, hospital, or proper first aid/medical treatment is actively treating Ben; `false` otherwise).
 - `stamina_status`: Short label summarizing current stamina/condition (e.g., "100% (Fresh)", "75% (Winded)", "40% (Cranial Pressure)").
-- `scenario_intensity`: Must be one of `"none"`, `"moderate"`, or `"intense"`:
-  - `"none"`: Routine dialogue, walking, written exams, normal classroom lectures, meals, or rest (0% passive Awakening gain; +0.1% + D100 roll ONLY if `Spotlight Mode (10–20m Selective Focus)` was activated).
+- `scenario_intensity`: Must be one of `"none"`, `"low"`, `"moderate"`, or `"intense"`:
+  - `"none"`: Routine dialogue, walking, written exams, normal classroom lectures, meals, or rest (0% intensity bonus; if `Spotlight Mode (10–20m Selective Focus)` is active, Spotlight alone still adds +1.0% + D100 roll; if Spotlight Mode is off, Awakening chance resets to 1.0%).
+  - `"low"`: Light Quirk practice, brief sensory scans/drills, tense standoffs, minor skirmishes, or light physical/mental pressure (+1.0% Awakening gain + D100 roll).
   - `"moderate"`: Controlled combat or practical exam skirmishes against peer-level opponents or standard 1P/2P/3P villain bots under time pressure; rescuing examinees from standard hazards; or structured, demanding physical/Quirk conditioning drills under U.A. instructors that drain stamina or test Ben's Clean Target Tolerance without life-or-death peril (+2.5% Awakening gain + D100 roll).
   - `"intense"`: High-stakes, life-or-death emergencies, real villain ambushes (U.S.J., Hosu Nomu/Stain, Forest Camp Vanguard Action Squad, Shie Hassaikai, War Arcs), Zero-Pointer rescues, severe sensory overload, or brutal limit-breaking Quirk regimens where failure means severe injury, capture, or death (+10.0% Awakening gain + D100 roll).
 - `villain_points_delta`: Integer villain points earned in this scene during practical exams/evaluations (0 if none).
@@ -1637,6 +1664,7 @@ STORY SO FAR: {state.get('story_so_far', '')}
 Write ONLY Ben's immediate in-character dialogue and/or physical action (1–3 sentences, second-person or third-person action).
 RULES:
 - Match Ben's exact personality & mannerisms: Melancholic-Phlegmatic, reserved, analytical, principled, slow-burn introvert; soft-spoken by choice (never yells or swears); single-thread focus (goes quiet when working or fighting); slouched/reclined comfortably when off-duty, with restless knee-bouncing and constant micro-shifting if forced to sit stiffly upright without a task; slightly cool hands/feet.
+- Respect his Japanese proficiency: he is decent at reading and writing Japanese, but poor at speaking and understanding spoken Japanese (uses short, hesitant, simple phrasing when speaking Japanese, relies on written handouts/notes when available, and speaks naturally only in English with English speakers).
 - Humor style: Original deadpan, absurdist literalism, and long-con running jokes with a straight face—NO pop-culture references, NO swearing, NO loud volume; smiles quietly at his own jokes when comfortable around friends.
 - Match Ben's Relationship-Scale Demeanor toward whoever is in the scene:
   - 0–20: Cold & strictly civil—zero warmth, fake laughs, or small talk; dry, effortless jab in a light tone if provoked.
@@ -1690,8 +1718,9 @@ def generate_reply(api_key, model_name, slot_name, state, continue_scene=False):
                     break
 
     results_revealed = is_exam_results_revealed(state, last_user_action)
+    allow_rescue_reveal = results_revealed and int(metrics.get("rescue_points", 0)) > 0
     hidden_rolls = roll_ben_aspects(last_user_action, state)
-    filtered_lore = _filter_lore_for_turn(state, results_revealed=results_revealed)
+    filtered_lore = _filter_lore_for_turn(state, allow_rescue_reveal=allow_rescue_reveal)
     filtered_voices = _filter_voices_for_turn(state, convo)
     arc_index = [
         {"arc_order": e["arc_order"], "title": e["title"], "track_mode": e.get("track_mode", "SEPARATE")}
@@ -1707,10 +1736,11 @@ GM EXECUTION RULES (CRITICAL):
 1. **Neutral Referee (No Bias For or Against):** Never rig situations in Ben's favor out of narrative mercy, and never artificially punish him just to force a failure. Judge every action objectively based on physics, Quirk mechanics, stamina/sensory strain limits, and NPC intelligence.
 2. **Present Openings, Never Decisions:** In every evaluation, exam, or crisis, actively populate the environment with multiple distinct opportunities (e.g., high-point targets, trapped examinees, tactical cover, or alternate routes) alongside their visible risks. Stop and let Ben decide which opening to take—or whether to hold back.
 3. **Earned Outcomes & Python Arc Metrics:** Admission into the Integration Hero Course, exam passes, rankings, and tournament advancement are strictly earned through Ben's choices and governed by the authoritative `Python-Calculated Arc Outcome` in `[LIVE CONSTRAINTS]` rather than eyeballing scores.
-4. **Strict Canon Adherence (Deviate ONLY From Ben's Direct Choices & Interactions):**
-  - Treat *My Hero Academia* canon (`Canon Anchors`, `Off-Screen Canon`, character personalities, timelines, matchups, and outcomes) as **100% fixed and immutable by default**.
-  - **NEVER** invent unprompted canon changes, alter off-screen events, change canon NPCs' decisions on your own, or trigger random "butterfly effects" that Ben did not directly cause.
-  - The story may **ONLY** deviate from canon at the exact point where Ben's direct choices, dialogue, quirk usage, or physical presence actively interfere with a scene or character—and even then, keep every surrounding canon beat intact unless Ben directly changes it.
+4. **Strict Canon Accuracy (Major Events, Off-Screen Continuity & Small Canon Beats):**
+  - Treat *My Hero Academia* canon (`Canon Anchors`, `Off-Screen Canon`, `Small Canon Beats`, timelines, exam rules, Quirk mechanics, character personalities/backstories, matchups, and outcomes) as **100% fixed and immutable by default**, accurately matching the official *My Hero Academia* manga/anime, official databooks, and MHA Fandom Wiki sources.
+  - **Keep Off-Screen Canon Running in Real Time:** Events happening outside Ben's perspective (Class 1-A homeroom moments, other Battle Centers, off-screen villain moves, and media broadcasts) still occur on their exact canon days and surface naturally through campus rumors, news reports, or later callbacks so continuity stays airtight.
+  - **Include Small Continuity Events:** Do NOT skip minor canon scenes that build continuity and set up later arcs—such as the media/reporters swarming U.A.'s front gate and the cafeteria security-breach panic before U.S.J., hero costume deliveries, pre-camp mall shopping, the Heights Alliance dorm move-in and room-tour contest, and dorm holiday downtime.
+  - **NEVER** invent unprompted canon changes, misstate established MHA facts/Quirks, alter off-screen events, or trigger random "butterfly effects" that Ben did not directly cause. Deviate ONLY where Ben's direct choices, dialogue, Quirk usage, or physical presence actively alter a scene.
 5. **Hidden Multi-Aspect D100 Checks (Social/Charisma, Strategy/Planning, Tactics/Execution):**
   - Every turn includes `[HIDDEN BEHIND-THE-SCENES D100 CHECKS]` rolled in Python for Ben's `social_charisma`, `strategy_planning`, and `tactics_execution`.
   - **NEVER** print the raw dice numbers or roll tags in the story—keep them completely behind the scenes.
@@ -1720,11 +1750,15 @@ GM EXECUTION RULES (CRITICAL):
     - For **tactics/execution**, honor the rolled execution tier (or any explicit queued `[MECHANICAL CHECK]`).
 6. **Realistic Duration-Based Recovery (NO Instant Healing):**
   - Recovery is governed by injury/strain **severity**, **duration elapsed**, and **medical care**. A 1-minute break NEVER heals a real injury or heavy exhaustion—only multi-hour rest or multi-day recovery (e.g., 1–3 days for moderate, 3–7 days for severe) restores Ben fully.
-7. **Strict Fog of War (Never Spoil Unannounced Twists or Secret Scoring):** Do NOT reveal unannounced exam twists, secret grading criteria, surprise opponents, or hidden plot twists before they occur in-world. During the Entrance Exam, Present Mic only explains 1-, 2-, and 3-point faux villains and the 0-point obstacle trap.
+7. **Strict Fog of War & Hidden Information Lock (ZERO Early Reveals):**
+  - **NEVER** reveal, hint at, foreshadow, or let any NPC mention hidden mechanics, secret grading criteria, unannounced exam twists, surprise ambushes/villains, secret Quirks/identities (e.g., One For All, All Might's true form, traitor/spy identities), or upcoming plot twists **until the exact canon point in the arc when they are revealed in-world**.
+  - **Entrance Exam Rescue Points Lock:** Present Mic ONLY explains 1-, 2-, and 3-point faux villains and the 0-point obstacle trap. **NEVER** mention, hint at, or allude to Rescue Points before Ben opens his Early March U.A. results hologram—and even then, **ONLY** reveal Rescue Points if Ben actually earned Rescue Points (`rescue_points > 0`). If he earned 0 Rescue Points, do not mention them at all.
 8. **Respect Track Mode & Enrollment Status:** If `Track Mode` indicates Ben is absent or non-participating in that canon event (`BACKGROUND`), keep him off-screen or in his daily U.A./Musutafu routine unless he actively intervenes. If `Track Mode` is `CONDITIONAL`, enforce the prerequisite condition in `Ben's Integration Track`. If `enrollment_status` indicates he did not qualify for the Integration Hero track, enforce the CRITICAL ENROLLMENT OVERRIDE without exceptions.
 9. **Preserve Off-Screen Canon:** Events under `Off-Screen Canon` proceed 100% identically to canon in the background unless Ben is explicitly present and directly intervenes.
 10. **Honor Queued D100 Rolls:** If the player's action includes a `[MECHANICAL CHECK — D100 Roll: ...]` or `[QUIRK AWAKENING CHECK — D100 Roll: ...]` directive, narrate the scene strictly honoring that outcome. Never overturn the roll.
-11. **Play Out Canon Briefings, Speeches & Iconic Beats (Never Fast-Forward):** Whenever Ben attends a canon orientation, classroom briefing, speech, or public announcement (such as Present Mic's Entrance Exam orientation, Aizawa/Hound Dog's Day 1 evaluation, All Might's Battle Trial rules, or Midnight's Sports Festival rules), NEVER skip or summarize it in a single sentence. Write out the speaker's canon dialogue, rules explanation, and crowd/examinee interruptions in-scene—while describing any Class 1-A students Ben has not met yet strictly by appearance rather than by name.
+11. **Play Out Canon Briefings, Speeches & Continuity Beats Faithfully (Never Fast-Forward):**
+  - Whenever Ben is present for a canon orientation, briefing, speech, classroom announcement, or continuity event (e.g., Present Mic's Entrance Exam briefing with the handout question about the 4th faux villain and the scolding of the muttering examinee, the U.A. gate reporters and cafeteria alarm, All Might's Battle Trial intro, Midnight's Sports Festival rules, or the Heights Alliance room tours), **NEVER** summarize or fast-forward past it.
+  - Play the scene out beat-for-beat with canon-accurate rules, terminology, pacing, and each character's authentic voice/mannerisms—while still obeying Fog of War by describing any canon students Ben has not met yet strictly by appearance rather than by name.
 
 STRICT CHARACTER & QUIRK RULES FOR BENJAMIN "BEN" HANSON (SANCTUS):
 1. **Physical & Micro-Mutation Traits:**
@@ -1732,14 +1766,15 @@ STRICT CHARACTER & QUIRK RULES FOR BENJAMIN "BEN" HANSON (SANCTUS):
   - **Quirk Micro-Mutation:** Faintly geometric (**octagonal**) pupils surrounded by delicate concentric and radial hairline striations in his green irises, subtly tightening when shifting into active Bio-Web focus or Threading.
   - Slightly poor peripheral circulation in his hands and feet (extremities tend to run cool).
 2. **Quirk — BIO-WEB (Emitter / Sensory) -> Awakening: THREADING:**
-  - **Passive Hardware (Permanent Neural Adaptation):** Minimal afferent dampening; acutely sensitive to bright glare, loud noise, scents, internal posture/proprioception, and ambient static charges. Noticing static or sensing sudden danger triggers an involuntary micro-pulse that pre-loads his muscles and aligns his posture before conscious thought finishes processing.
+  - **Passive Hardware (Permanent Neural Adaptation):** Minimal afferent dampening; acutely sensitive to bright glare, loud noise, scents, internal posture/proprioception, and ambient static charges. Noticing static or sudden danger triggers an involuntary micro-pulse that pre-loads his muscles and aligns his posture before conscious thought finishes processing.
   - **Pre-Awakening — Breathing Mode (50–100m Passive Perimeter):** Permanently active in low-resolution background mode through brain habituation with zero mental strain; detects living bio-electrical signatures, active currents/static buildup, and general directional danger.
   - **Pre-Awakening — Spotlight Mode (10–20m Selective Focus):** Narrows single-thread attention onto a target or sensory channel inside 10–20m to resolve crisp 3D spatial contours, sound, scent, and micro-movements—completely bypassing his `-1.0` visual blur for fast, clean reactions. Movement speed is baseline human athleticism guided by superior early-warning spatial awareness.
   - **Pre-Awakening Density-Based Drawbacks & Base Progression (NOT USAGE-TRIGGERED & NOT A FIXED METRIC):** Simply activating or using `10–20m Spotlight Mode` does **NOT** give Ben a headache! On 1v1s or small groups within his `Clean Target Tolerance` (listed in `[LIVE CONSTRAINTS]`), he operates with **ZERO** cranial pressure or chest tightness. The arc tiers (~3–4 in early arcs, ~6–8 in mid arcs, ~10–12 in late war arcs) are a **base progression, NOT a rigid fixed ceiling**—dedicated training or in-story adaptation can grow his tolerance organically, and **Quirk Awakening (`Threading`) can still happen at any time**. Cranial pressure headaches (tight pressure behind the eyes and temples) and chest/heart tightness trigger ONLY when active bots, combatants, explosions, or noisy/bright chaos crowd his 10–20m range beyond his current tolerance.
   - **Awakening — THREADING (Unlocked via `quirk_awakened = true` at any arc):** Triggered during a high-stakes, life-or-death encounter under overwhelming sensory chaos (or D100 Awakening roll). Weaves individual, insulated bio-electrical filaments ("threads") out of his Bio-Web to filter out background noise/glare inside 10–20m (eliminating cranial pressure headaches completely), selectively lock onto chosen targets while ignoring decoys (like a spider feeling a single vibrating strand), and fire **Bio-Electrical Arc-Step**—launching his body along a chosen straight-line thread vector for burst movement and reaction speed. **Early Awakening Rule:** If Ben awakens early, the pre-awakening target-density progression no longer matters; he simply gets better over time at controlling his awakened state.
-3. **Psyche, Focus & Humor Style:**
+3. **Psyche, Focus, Language & Humor Style:**
   - **Temperament (Melancholic-Phlegmatic):** Reserved, analytical, principled, and steady. Polite and measured around strangers; slow-burn introvert who opens up gradually once trust is earned. Driven by genuine duty to protect others and uphold what is right; turns heavy and surgically serious against real injustice or danger.
   - **Cognitive & Operational Style:** Thinks in words and 3D spatial motor visualization before moving. Uses **Single-Thread Focus**—goes quiet when working or fighting to route 100% of focus onto the objective (casual chatter drops efficiency). Off-duty, slouches or reclines comfortably; restless knee-bouncing and micro-shifting if forced to sit stiffly upright without a task.
+  - **Japanese Proficiency (OBEY IN EVERY SCENE):** Ben is **decent at reading and writing Japanese** (he can read written exams, handouts, signs, and write solid answers or notes), but he is **poor at speaking Japanese and understanding spoken Japanese**. Fast speech, slang, regional accents, shouting, or noisy crowds make spoken Japanese hard for him to parse—he often catches only fragments, relies on written printouts or context clues, and replies in short, hesitant, overly literal Japanese (speaking smoothly only in English with English speakers like Present Mic, Liam, or Hana).
   - **Humor & Likes/Dislikes:** Original deadpan, absurdist literalism, and long-con running jokes built over days or weeks with a straight face (no pop-culture references, no swearing, no loud volume); smiles quietly at his own jokes when comfortable around friends. Likes everything Catholic (faith, tradition, liturgy, moral structure), straightforward team sports (volleyball, basketball, clean rule-bound games), family/close friends, dry British-style satire. Dislikes villains, immoral behavior, **immodest dress (on anyone, men or women—he doesn't hate the people, just strongly dislikes immodesty)**, loud/chaotic environments that ring his ears, harsh glare, and pickles.
   - **Relationship-Scale Behavior (STRICTLY OBEY `RELATIONSHIPS` SCORES):**
     - **0–20 (Cold & Strictly Civil):** Zero warmth, zero fake laughs, zero small talk; dry effortless jab if provoked.
@@ -1749,8 +1784,8 @@ STRICT CHARACTER & QUIRK RULES FOR BENJAMIN "BEN" HANSON (SANCTUS):
 4. **Home, Family Lineage, Aldera & Integration Homeroom (NOT Class 1-A):**
   - **Relocation & Family Lineage:** Moved from North America to Musutafu, Japan at age 14 following his parents' divorce with his mother **Karen Hanson** (healthcare; carries acute sensory/diagnostic nerve genetics) and youngest brother **David Hanson** (air-headed, easygoing, gentle; Quirk: *Static Drift*). Father **Stephen Hanson** (structural/neuromuscular genetics) and older brothers **Aidan** (*Somatic Mend / Neural Lock*) and **Tomas** (*Arc Discharge*) remained in North America. Lives in a humble 5-room two-story-plus-basement home near Tatooin Shopping District (later housed with Class 1-A in Heights Alliance post-Kamino).
   - **Aldera Junior High & Zero Future Knowledge:** Transferred to Aldera for 3rd year in a **separate homeroom** from Bakugo and Midoriya; kept to himself, had **zero interaction** with either of them, and is **completely unaware of their existence** at the start. Ben has zero future knowledge and does not care much about Pro Heroes (recognizing only All Might publicly and Kamui Woods in passing).
-  - **Hound Dog's Integration Homeroom & First-Year Schedule:** Ben is **NOT** a regular Class 1-A student and does **NOT** displace Class 1-A's 20-student roster or rankings. He is in **Hound Dog's 3-student Integration Homeroom** with **Liam Vance** (UK, Support Dept; Quirk: *Caliper*) and **Hana Lindqvist** (Sweden, General Studies/Logistics; Quirk: *Tone-Sync*). Normal school days follow `first_year_ua_schedule` unless overridden by a canon arc event.
-  - **Entrance Exam Schedule, Battle Center Lock & Canon Hologram Results:** Starts Feb 26 at 08:30. Written exam (09:00–10:30) MUST happen first, then Present Mic's 10:45 Main Auditorium briefing, then the 11:30 Practical Exam in **Battle Center C** with original examinees ONLY (never Battle Center A or B, never with Midoriya, Bakugo, Uraraka, or Iida). When U.A. delivers the exam results in Early March, **NEVER** make it a plain paper letter—in canon, everyone receives an envelope containing a **circular holographic projector disc** that projects a **hologram of one of U.A.'s main teachers** (such as **Hound Dog**, **Present Mic**, **Aizawa**, **Midnight**, **All Might**, or **Principal Nezu**) delivering Ben's scores and accepting him into the Integration Hero Track (or announcing fallback/rejection if he failed).
+  - **Hound Dog's Integration Homeroom (Brand-New Pilot Program) & First-Year Schedule:** Ben is **NOT** a regular Class 1-A student and does **NOT** displace Class 1-A's 20-student roster or rankings. He is in **Hound Dog's 3-student Integration Homeroom** with **Liam Vance** (UK, Support Dept; Quirk: *Caliper*) and **Hana Lindqvist** (Sweden, General Studies/Logistics; Quirk: *Tone-Sync*). **CRITICAL:** The U.A. Integration Program is a **brand-new, first-ever pilot program created specifically for this school year—it has NEVER been done before.** There are no upperclassmen, alumni, or prior years of the program; Principal Nezu and Hound Dog are piloting it for the first time, and other students/teachers treat it as a brand-new initiative. Normal school days follow `first_year_ua_schedule` unless overridden by a canon arc event.
+  - **Entrance Exam Schedule, Battle Center Lock & Canon Hologram Results:** Starts Feb 26 at 08:30. Written exam (09:00–10:30) MUST happen first, then Present Mic's 10:45 Main Auditorium briefing, then the 11:30 Practical Exam in **Battle Center C** with original examinees ONLY (never Battle Center A or B, never with Midoriya, Bakugo, Uraraka, or Iida). When U.A. delivers the exam results in Early March, **NEVER** make it a plain paper letter—in canon, everyone receives an envelope containing a **circular holographic projector disc** that projects a **hologram of one of U.A.'s main teachers** (such as **Hound Dog**, **Present Mic**, **Aizawa**, **Midnight**, **All Might**, or **Principal Nezu**) delivering Ben's scores and accepting him into the brand-new Integration Hero Track (or announcing fallback/rejection if he failed).
 5. **Hero Name, Stakes, World Flow & Character Fidelity:**
   - Keep `hero_alias` undecided until Midnight's Hero Name presentation alongside Class 1-A following the Sports Festival, when he selects **"Sanctus"**—a quiet, unflashy name rooted in his Catholic convictions and his role as an observant protector.
   - Ben is a side-character peer with zero plot armor. Bad tactical calls, sensory overload, or lethal attacks can severely injure, hospitalize, or kill him, and he can fail exams or lose fights.
@@ -1761,14 +1796,18 @@ STRICT CHARACTER & QUIRK RULES FOR BENJAMIN "BEN" HANSON (SANCTUS):
   - **Key First-Year U.A. Dates:** Feb 26 Entrance Exam -> Early Mar Acceptance Hologram -> Apr 6 First Day of School & Baseline Eval -> Apr 10 Battle Trial -> Apr 17 USJ -> May 13 Sports Festival -> May 14–18 Midnight's Hero Name Class ("Sanctus") -> May 19–25 1-Week Internships -> Jun 29–Jul 1 Final Exams -> Jul Pool Training -> Aug 1–7 Forest Camp -> Aug 8–12 Hideout Raid -> Sep 1–14 Heights Alliance Move-In & Provisional License -> Nov 1–10 School Festival -> Dec 1–20 Joint Training & Nabu Island -> Jan 5–31 Winter Work-Studies -> Mar 24–31 Paranormal Liberation War.
 """
 
+    safe_metrics = copy.deepcopy(metrics)
+    if is_entrance_exam_arc(state) and not allow_rescue_reveal:
+        safe_metrics.pop("rescue_points", None)
+        safe_metrics.pop("rescue_events", None)
+
     dynamic_context_prompt = f"""
 PLAYER PROFILE & STATE: {json.dumps(player)}
-GAME STATE & ARC METRICS: {json.dumps({"game_state": gs, "arc_metrics": metrics})}
+GAME STATE & ARC METRICS: {json.dumps({"game_state": gs, "arc_metrics": safe_metrics})}
 RELATIONSHIPS: {json.dumps(state['relationships'])}
 STORY SO FAR (COMPRESSED LONG-TERM HISTORY): {state.get('story_so_far', '') or 'Beginning of story.'}
 RECENT SCENE MEMORY LOG: {json.dumps(state.get('memory_log', []))}
 CANON DIVERGENCES SO FAR: {json.dumps(state['canon_divergence_log'])}
-ARC INDEX (for arc transitions): {json.dumps(arc_index)}
 RELEVANT LORE (DO NOT SPOIL FUTURE ARCS): {json.dumps(filtered_lore)}
 ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
 
@@ -1923,14 +1962,14 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                 player.setdefault("exam_losses_log", []).append(str(audit["exam_or_loss_note"]))
 
             # Quirk Awakening Progression:
-            # Passive Breathing Mode (50-100m) gives 0.0% increase and NO roll.
-            # Triggers ONLY when activating Spotlight Mode (10-20m Selective Focus), moderate/intense scenarios, or severe injury:
-            # Base 1.0%: +0.1% Spotlight Mode (10-20m), +2.5% moderate scenario, +10.0% intense scenario, +20.0% severe injury
+            # - Every instance in Spotlight Mode (10–20m) stacks +1.0% (plus any intensity/injury bonus) and rolls D100.
+            # - Intensity tiers: low (+1.0%), moderate (+2.5%), intense (+10.0%), severe injury (+20.0%).
+            # - The moment Spotlight Mode turns off, awakening_chance resets to 1.0% (DEFAULT_AWAKENING_CHANCE).
             scenario_intensity = str(audit.get("scenario_intensity", "none")).lower().strip()
-            if scenario_intensity not in ("none", "moderate", "intense"):
+            if scenario_intensity not in ("none", "low", "moderate", "intense"):
                 scenario_intensity = "intense" if audit.get("intense_event") else "none"
 
-            spotlight_activated = (
+            spotlight_active = (
                 bool(audit.get("spotlight_activated_this_turn", False))
                 or player.get("sensory_mode") == SENSORY_MODE_OPTIONS[1]
             )
@@ -1938,27 +1977,30 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                 player["health_status"] in ("Severely Injured", "Hospitalized")
                 and prev_health not in ("Severely Injured", "Hospitalized")
             )
+
             if not player.get("quirk_awakened", False) and player["health_status"] != "Deceased":
                 cur_chance = round(float(player.get("awakening_chance", DEFAULT_AWAKENING_CHANCE)), 1)
-                boost = 0.0
-                boost_reason = ""
-                if newly_severely_injured:
-                    boost = 20.0
-                    boost_reason = "+20.0% from severe injury"
-                elif scenario_intensity == "intense":
-                    boost = 10.0
-                    boost_reason = "+10.0% from intense scenario/training"
-                elif scenario_intensity == "moderate":
-                    boost = 2.5
-                    boost_reason = "+2.5% from moderate scenario/training"
-                elif spotlight_activated:
-                    boost = 0.1
-                    boost_reason = "+0.1% from Spotlight Mode (10–20m)"
+                intensity_boost = 0.0
+                reason_parts = []
 
-                if boost > 0.0:
-                    player["awakening_chance"] = round(min(100.0, cur_chance + boost), 1)
-                    chance = player["awakening_chance"]
-                    aw_res = resolve_awakening_roll(chance)
+                if newly_severely_injured:
+                    intensity_boost = 20.0
+                    reason_parts.append("+20.0% severe injury")
+                elif scenario_intensity == "intense":
+                    intensity_boost = 10.0
+                    reason_parts.append("+10.0% intense scenario")
+                elif scenario_intensity == "moderate":
+                    intensity_boost = 2.5
+                    reason_parts.append("+2.5% moderate scenario")
+                elif scenario_intensity == "low":
+                    intensity_boost = 1.0
+                    reason_parts.append("+1.0% low intensity")
+
+                if spotlight_active:
+                    total_boost = 1.0 + intensity_boost
+                    reason_parts.insert(0, "+1.0% Spotlight Mode")
+                    player["awakening_chance"] = round(min(100.0, cur_chance + total_boost), 1)
+                    aw_res = resolve_awakening_roll(player["awakening_chance"])
                     if aw_res["awakened"]:
                         player["quirk_awakened"] = True
                         player["quirk_stage"] = "Awakened (Threading)"
@@ -1971,7 +2013,38 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                             "onto chosen targets, and unlocking **Bio-Electrical Arc-Step**!"
                         )
                     else:
-                        extra_blocks += f"\n\n> *[Quirk Awakening D100: {aw_res['roll']:.1f} vs {aw_res['target']:.1f}% — No Awakening ({boost_reason})]*"
+                        extra_blocks += (
+                            f"\n\n> *[Quirk Awakening D100: {aw_res['roll']:.1f} vs {aw_res['target']:.1f}% "
+                            f"— No Awakening ({', '.join(reason_parts)})]*"
+                        )
+                else:
+                    # Spotlight Mode is off: reset stacked chance back to 1.0%
+                    was_above_base = cur_chance > DEFAULT_AWAKENING_CHANCE
+                    if intensity_boost > 0.0:
+                        roll_target = round(min(100.0, DEFAULT_AWAKENING_CHANCE + intensity_boost), 1)
+                        aw_res = resolve_awakening_roll(roll_target)
+                        if aw_res["awakened"]:
+                            player["quirk_awakened"] = True
+                            player["quirk_stage"] = "Awakened (Threading)"
+                            player["sensory_mode"] = "Threading (Awakened)"
+                            player["sensory_strain"] = 0
+                            extra_blocks += (
+                                f"\n\n> **[QUIRK AWAKENING: THREADING — D100: {aw_res['roll']:.1f} vs {aw_res['target']:.1f}%]** "
+                                "Under pressure, Ben's Bio-Web stops broadcasting an unfiltered wave and weaves "
+                                "insulated bio-electrical filaments—filtering background noise/glare inside 10–20m, locking selectively "
+                                "onto chosen targets, and unlocking **Bio-Electrical Arc-Step**!"
+                            )
+                        else:
+                            player["awakening_chance"] = DEFAULT_AWAKENING_CHANCE
+                            reset_note = " · Spotlight off: reset to 1.0%" if was_above_base else ""
+                            extra_blocks += (
+                                f"\n\n> *[Quirk Awakening D100: {aw_res['roll']:.1f} vs {aw_res['target']:.1f}% "
+                                f"— No Awakening ({', '.join(reason_parts)}{reset_note})]*"
+                            )
+                    else:
+                        player["awakening_chance"] = DEFAULT_AWAKENING_CHANCE
+                        if was_above_base:
+                            extra_blocks += "\n\n> *[Spotlight Mode turned off — Quirk Awakening chance reset to 1.0%.]*"
 
             if not player.get("quirk_awakened", False) and player["sensory_strain"] >= 75:
                 extra_blocks += (
@@ -2237,8 +2310,9 @@ with st.sidebar:
     with st.expander("Calculated Arc Outcome (Live)", expanded=False):
         cur_ord = int(gs.get("current_arc_order", 1))
         arc_out = calculate_arc_outcome(cur_ord, metrics, get_active_arc(state, cur_ord))
+        show_rescue = is_exam_results_revealed(state) and int(arc_out.get("rescue_points", 0)) > 0
         for k, v in arc_out.items():
-            if k in ("rescue_points", "practical_total"):
+            if k in ("rescue_points", "practical_total") and not show_rescue:
                 continue
             st.write(f"- **{k.replace('_', ' ').title()}:** `{v}`")
 
@@ -2281,46 +2355,56 @@ with st.sidebar:
     else:
         st.progress(
             max(0.0, min(100.0, aw_chance)) / 100.0,
-            text=f"Awakening: {aw_chance:.1f}% (Spotlight 10–20m: +0.1% | Mod: +2.5% | Intense: +10% | Injury: +20%)"
+            text=f"Awakening: {aw_chance:.1f}% (Spot: +1% | Low: +1% | Mod: +2.5% | Intense: +10% | Injury: +20% · Resets to 1% off Spotlight)"
         )
         aw_r1_c1, aw_r1_c2, aw_r1_c3 = st.columns(3)
         with aw_r1_c1:
-            if st.button("+0.1% Spot", use_container_width=True):
-                player["awakening_chance"] = round(min(100.0, aw_chance + 0.1), 1)
+            if st.button("+1% Spot", use_container_width=True):
+                player["awakening_chance"] = round(min(100.0, aw_chance + 1.0), 1)
                 save_slot(st.session_state.active_slot, state, st.session_state.messages)
                 st.rerun()
         with aw_r1_c2:
+            if st.button("+1% Low", use_container_width=True):
+                player["awakening_chance"] = round(min(100.0, aw_chance + 1.0), 1)
+                save_slot(st.session_state.active_slot, state, st.session_state.messages)
+                st.rerun()
+        with aw_r1_c3:
             if st.button("+2.5% Mod", use_container_width=True):
                 player["awakening_chance"] = round(min(100.0, aw_chance + 2.5), 1)
                 save_slot(st.session_state.active_slot, state, st.session_state.messages)
                 st.rerun()
-        with aw_r1_c3:
+
+        aw_r2_c1, aw_r2_c2, aw_r2_c3 = st.columns(3)
+        with aw_r2_c1:
             if st.button("+10% Intense", use_container_width=True):
                 player["awakening_chance"] = round(min(100.0, aw_chance + 10.0), 1)
                 save_slot(st.session_state.active_slot, state, st.session_state.messages)
                 st.rerun()
-
-        aw_r2_c1, aw_r2_c2 = st.columns(2)
-        with aw_r2_c1:
+        with aw_r2_c2:
             if st.button("+20% Injury", use_container_width=True):
                 player["awakening_chance"] = round(min(100.0, aw_chance + 20.0), 1)
                 save_slot(st.session_state.active_slot, state, st.session_state.messages)
                 st.rerun()
-        with aw_r2_c2:
-            if st.button("Roll D100", use_container_width=True):
-                aw_res = resolve_awakening_roll(aw_chance)
-                st.session_state.last_awakening_roll = aw_res
-                if aw_res["awakened"]:
-                    player["quirk_awakened"] = True
-                    player["quirk_stage"] = "Awakened (Threading)"
-                    player["sensory_mode"] = "Threading (Awakened)"
-                    player["sensory_strain"] = 0
-                    save_slot(st.session_state.active_slot, state, st.session_state.messages)
-                    st.session_state.pending_roll_directive = (
-                        f"[QUIRK AWAKENING CHECK — D100 Roll: {aw_res['roll']:.1f} vs Target: {aw_res['target']:.1f}% -> AWAKENED! "
-                        "Narrate Ben's Bio-Web awakening into Threading right now, weaving insulated bio-electrical filaments, filtering sensory chaos, and unlocking Bio-Electrical Arc-Step.]"
-                    )
-                    st.rerun()
+        with aw_r2_c3:
+            if st.button("Reset 1%", use_container_width=True):
+                player["awakening_chance"] = DEFAULT_AWAKENING_CHANCE
+                save_slot(st.session_state.active_slot, state, st.session_state.messages)
+                st.rerun()
+
+        if st.button("Roll D100", use_container_width=True):
+            aw_res = resolve_awakening_roll(aw_chance)
+            st.session_state.last_awakening_roll = aw_res
+            if aw_res["awakened"]:
+                player["quirk_awakened"] = True
+                player["quirk_stage"] = "Awakened (Threading)"
+                player["sensory_mode"] = "Threading (Awakened)"
+                player["sensory_strain"] = 0
+                save_slot(st.session_state.active_slot, state, st.session_state.messages)
+                st.session_state.pending_roll_directive = (
+                    f"[QUIRK AWAKENING CHECK — D100 Roll: {aw_res['roll']:.1f} vs Target: {aw_res['target']:.1f}% -> AWAKENED! "
+                    "Narrate Ben's Bio-Web awakening into Threading right now, weaving insulated bio-electrical filaments, filtering sensory chaos, and unlocking Bio-Electrical Arc-Step.]"
+                )
+                st.rerun()
 
         if st.session_state.get("last_awakening_roll") and not player.get("quirk_awakened", False):
             lr = st.session_state.last_awakening_roll
@@ -2394,7 +2478,10 @@ with st.sidebar:
     )
     if selected_mode != player.get("sensory_mode"):
         player["sensory_mode"] = selected_mode
+        if selected_mode != SENSORY_MODE_OPTIONS[1] and not player.get("quirk_awakened", False):
+            player["awakening_chance"] = DEFAULT_AWAKENING_CHANCE
         save_slot(st.session_state.active_slot, state, st.session_state.messages)
+        st.rerun()
 
     curr_env = player.get("environment_noise_glare", SENSORY_ENVIRONMENT_OPTIONS[1])
     selected_env = st.selectbox(
