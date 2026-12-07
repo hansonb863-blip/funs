@@ -519,13 +519,11 @@ def _chat_complete_text(client, provider: str, model_name: str, messages, temper
         system_blocks, chat_msgs = _prepare_anthropic_payload(messages)
         kwargs = {
             "model": clean_model,
-            "max_tokens": 2048,
+            "max_tokens": 4096,
             "messages": chat_msgs,
         }
         if system_blocks:
             kwargs["system"] = system_blocks
-        if temperature is not None:
-            kwargs["temperature"] = temperature
         resp = client.messages.create(**kwargs)
         parts = [getattr(b, "text", "") for b in getattr(resp, "content", []) if getattr(b, "type", "") == "text"]
         return "".join(parts).strip()
@@ -547,13 +545,11 @@ def _stream_llm_text(client, provider: str, model_name: str, messages, temperatu
         system_blocks, chat_msgs = _prepare_anthropic_payload(messages)
         kwargs = {
             "model": clean_model,
-            "max_tokens": 2048,
+            "max_tokens": 4096,
             "messages": chat_msgs,
         }
         if system_blocks:
             kwargs["system"] = system_blocks
-        if temperature is not None:
-            kwargs["temperature"] = temperature
         with client.messages.stream(**kwargs) as stream:
             for text in stream.text_stream:
                 if text:
