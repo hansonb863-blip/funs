@@ -14,7 +14,14 @@ except ImportError:
 
 st.set_page_config(page_title="MHA AI RPG — Ben Hanson (Sanctus)", layout="wide")
 
-TEMPLATE_FILE = "world_state.json"
+
+def _get_template_path() -> str:
+    for candidate in ("world.json", "world_state.json", "world_states.json"):
+        if os.path.exists(candidate):
+            return candidate
+    return "world.json"
+
+
 SLOT_FILES = {
     "Slot 1": "save_slot_1.json",
     "Slot 2": "save_slot_2.json",
@@ -87,25 +94,33 @@ RISK_BONUS = {
 ARC_SYSTEM_PROFILES = {
     "entrance_exam": {
         "key": "entrance_exam",
-        "canon_anchors": "Feb 26 written exam (09:00-10:30), Present Mic auditorium briefing (10:45), Battle Center C practical (11:30) with original examinees only, Early March main-teacher hologram disc.",
-        "improv_rules": "Reward creative non-lethal bot disables, crowd/rescue prioritization, and original examinee rivalries; track written_score alongside villain_points and hidden rescue_events.",
+        "canon_anchors": (
+            "Feb 26 written exam (09:00-10:30); 10:45 Main Auditorium orientation with Present Mic "
+            "(radio-DJ 'Everybody say HEY!' met by dead silence; 10-minute mock urban battle rules; "
+            "1-point, 2-point, and 3-point faux villains; rule against attacking other examinees; "
+            "an unrecognized stiff bespectacled examinee standing up to question the 4th villain on the printout "
+            "and scolding a muttering green-haired examinee; Present Mic explaining the 0-point arena obstacle "
+            "meant to be avoided and closing with 'PLUS ULTRA!'); 11:30 Battle Center C practical with original "
+            "examinees only; Early March main-teacher hologram disc."
+        ),
+        "improv_rules": "Reward creative non-lethal bot disables, crowd protection, and original examinee rivalries; track written_score alongside villain_points and silent rescue_events.",
         "default_data": {"written_score": 0},
     },
     "quirk_apprehension": {
         "key": "quirk_apprehension",
-        "canon_anchors": "Apr 6 First Day baseline assessment (8 physical/quirk tests) with threat of last-place expulsion.",
-        "improv_rules": "Allow clever Bio-Web/Threading applications in non-combat tests (dash, ball throw, grip); Aizawa/Hound Dog impression shifts with effort and restraint.",
-        "default_data": {"test_scores": [], "quirk_creativity_bonus": 0, "aizawa_impression": 0},
+        "canon_anchors": "Apr 6 First Day baseline physical & Quirk assessment under Hound Dog (and Class 1-A under Aizawa).",
+        "improv_rules": "Allow clever Bio-Web/Threading applications in non-combat tests (dash, ball throw, grip); instructor impression shifts with effort and restraint.",
+        "default_data": {"test_scores": [], "quirk_creativity_bonus": 0, "instructor_impression": 0},
     },
     "battle_trial": {
         "key": "battle_trial",
-        "canon_anchors": "Apr 10 Indoor 2v2 Combat Training around a mock nuclear weapon.",
+        "canon_anchors": "Apr 10 Indoor 2v2/3v2 Combat Training around a mock nuclear weapon at Ground Beta.",
         "improv_rules": "Branch on stealth/containment vs. direct combat and partner coordination; collateral damage penalizes MVP grade.",
         "default_data": {"objective_secured": False, "teammate_coordination": 0, "combat_efficiency": 0, "tactical_improvisation": 0, "collateral_damage": 0},
     },
     "usj": {
         "key": "usj",
-        "canon_anchors": "Apr 17 USJ rescue training ambushed by Shigaraki, Kurogiri, and the Anti-Symbol Nomu.",
+        "canon_anchors": "Apr 17 U.S.J. rescue training ambushed by Shigaraki, Kurogiri, and the Bio-Engineered Nomu.",
         "improv_rules": "If Ben prevents a canon injury, holds a zone, or assists backup/All Might early, log a canon divergence and adapt villain tactics.",
         "default_data": {"allies_protected": 0, "villains_neutralized": 0, "boss_interference": 0, "comms_or_backup_assist": False, "injury_severity": 0},
     },
@@ -117,14 +132,20 @@ ARC_SYSTEM_PROFILES = {
     },
     "internship_hosu": {
         "key": "internship_hosu",
-        "canon_anchors": "May 19-25 1-week pro agency internships; Nomu attack in Hosu and Hero Killer Stain.",
+        "canon_anchors": "May 19-25 1-week pro agency internships in Hosu; Nomu attack in Hosu and Hero Killer Stain.",
         "improv_rules": "Track agency trust and rule compliance; unauthorized Hosu intervention triggers canon-style police cover-up vs. public credit divergence.",
         "default_data": {"patrol_efficiency": 0, "mentor_trust": 50, "civilian_evacuations": 0, "stain_encounter_contribution": 0, "rule_compliance": 0},
     },
+    "general_internship": {
+        "key": "general_internship",
+        "canon_anchors": "May 19-25 1-week pro agency internships outside Hosu.",
+        "improv_rules": "Track street patrol efficiency, mentor trust, and civilian evacuations while Hosu breaks on the news.",
+        "default_data": {"patrol_efficiency": 0, "mentor_trust": 50, "civilian_evacuations": 0},
+    },
     "final_exams": {
         "key": "final_exams",
-        "canon_anchors": "Jun 29-Jul 1 First-Term Written Finals + 2v1 Practical Exam vs. U.A. Teachers (escape gate or handcuff).",
-        "improv_rules": "Reward exploiting teacher weaknesses and partner synergy; failing either half sends Ben to summer remedial track.",
+        "canon_anchors": "Jun 29-Jul 1 First-Term Written Finals + Practical Exam vs. U.A. Teachers wearing weighted cuffs (escape gate or handcuff).",
+        "improv_rules": "Reward exploiting teacher weaknesses and partner synergy; failing either half sends Ben to summer remedial track at camp.",
         "default_data": {"written_score": 0, "practical_passed": False, "teacher_counterplay": 0, "partner_synergy": 0},
     },
     "forest_kamino": {
@@ -139,9 +160,15 @@ ARC_SYSTEM_PROFILES = {
         "improv_rules": "Apply strict point deductions for unsafe rescues or poor triage, and bonuses for coordination and villain containment.",
         "default_data": {"phase1_targets_eliminated": 0, "phase1_eliminated_early": False, "phase2_deductions": 0, "phase2_bonuses": 0},
     },
+    "remedial_course": {
+        "key": "remedial_course",
+        "canon_anchors": "October Provisional License Remedial Course under Gang Orca and Present Mic.",
+        "improv_rules": "Track patience, cooperation with Bakugo/Todoroki/Shiketsu, and winning over unruly elementary school children.",
+        "default_data": {"remedial_sessions_passed": 0, "cooperation_score": 0, "license_retest_passed": False},
+    },
     "shie_hassaikai": {
         "key": "shie_hassaikai",
-        "canon_anchors": "Autumn Work-Studies, Nighteye intel gathering, Eri protection, and underground raid against Overhaul.",
+        "canon_anchors": "Autumn Work-Studies, Nighteye intel gathering, Eri protection, and raid against Overhaul.",
         "improv_rules": "Reward recon, quirk-suppression counterplay, and Eri/ally protection; raid outcomes can alter casualties and agency standing.",
         "default_data": {"intel_gathered": 0, "eri_protection_score": 0, "combat_support_impact": 0},
     },
@@ -481,8 +508,29 @@ def is_entrance_exam_arc(state: dict) -> bool:
     return not title and arc_order == 1
 
 
+def is_exam_results_revealed(state: dict, last_user_action: str = "") -> bool:
+    """True once U.A.'s Early March hologram results disc plays."""
+    player = state.get("player", {})
+    gs = state.get("game_state", {})
+    if player.get("exam_results_revealed") or gs.get("enrollment_status", "APPLICANT") != "APPLICANT":
+        return True
+    cal = player.get("calendar", {})
+    if cal.get("month") not in ("January", "February"):
+        text = f"{last_user_action} {player.get('scene_location', '')}".lower()
+        if any(k in text for k in ("envelope", "hologram", "disc", "results", "letter", "mail", "acceptance")):
+            return True
+    return False
+
+
+def _redact_rescue_spoilers(text: str) -> str:
+    """Strip explicit 'Rescue Points' mentions from narrator prompts before Early March results."""
+    if not text:
+        return text
+    return re.sub(r"\brescue\s+points?\b", "unannounced evaluation criteria", text, flags=re.IGNORECASE)
+
+
 def get_arc_profile(arc: dict | None, arc_order: int = 1) -> dict:
-    """Dynamically map any of the 37 lorebook entries by title & track_mode."""
+    """Dynamically map any of the 38 lorebook entries by title & track_mode."""
     if not isinstance(arc, dict):
         return ARC_SYSTEM_PROFILES["narrative_track"]
 
@@ -507,12 +555,16 @@ def get_arc_profile(arc: dict | None, arc_order: int = 1) -> dict:
         return ARC_SYSTEM_PROFILES["usj"]
     if "sports festival" in title:
         return ARC_SYSTEM_PROFILES["sports_festival"]
+    if "everyone's internships" in title:
+        return ARC_SYSTEM_PROFILES["general_internship"]
     if "internship" in title or "hosu" in title or "hero killer" in title or "stain" in title:
         return ARC_SYSTEM_PROFILES["internship_hosu"]
     if "final exam" in title:
         return ARC_SYSTEM_PROFILES["final_exams"]
     if "forest" in title or "training camp" in title or "kamino" in title or "hideout raid" in title:
         return ARC_SYSTEM_PROFILES["forest_kamino"]
+    if "remedial" in title:
+        return ARC_SYSTEM_PROFILES["remedial_course"]
     if "provisional" in title or ("license" in title and "remedial" not in title):
         return ARC_SYSTEM_PROFILES["provisional_license"]
     if "shie hassaikai" in title or "overhaul" in title or "work-stud" in title:
@@ -544,7 +596,7 @@ def get_arc_score_bucket(metrics: dict, arc_order: int, arc: dict | None = None)
 
 
 def calculate_arc_outcome(arc_order: int, metrics: dict, arc: dict | None = None) -> dict:
-    """Deterministic Python metric evaluator aligned with all 37 lorebook entries."""
+    """Deterministic Python metric evaluator aligned with all 38 lorebook entries."""
     profile = get_arc_profile(arc, arc_order)
     arc_key = profile["key"]
     bucket = get_arc_score_bucket(metrics, arc_order, arc)
@@ -573,9 +625,10 @@ def calculate_arc_outcome(arc_order: int, metrics: dict, arc: dict | None = None
     if arc_key == "quirk_apprehension":
         scores = bucket.get("test_scores", [])
         avg = round(sum(scores) / len(scores), 1) if scores else 0.0
-        effective = avg + int(bucket.get("quirk_creativity_bonus", 0)) + (int(bucket.get("aizawa_impression", 0)) * 1.5)
+        imp = int(bucket.get("instructor_impression", bucket.get("aizawa_impression", 0)))
+        effective = avg + int(bucket.get("quirk_creativity_bonus", 0)) + (imp * 1.5)
         rank = max(1, min(21, round(21 - (effective / 100.0) * 20)))
-        return {"average_test_score": avg, "estimated_rank": rank, "expulsion_risk": rank == 21 and int(bucket.get("aizawa_impression", 0)) < 0}
+        return {"average_test_score": avg, "estimated_rank": rank}
     if arc_key == "battle_trial":
         score = (
             (35 if bucket.get("objective_secured") else 0)
@@ -612,6 +665,13 @@ def calculate_arc_outcome(arc_order: int, metrics: dict, arc: dict | None = None
             + int(bucket.get("stain_encounter_contribution", 0)) * 3
         )
         return {"evaluation_score": min(100, round(eval_score)), "official_credit": int(bucket.get("rule_compliance", 0)) >= 0}
+    if arc_key == "general_internship":
+        eval_score = (
+            int(bucket.get("patrol_efficiency", 0)) * 3
+            + int(bucket.get("mentor_trust", 0)) * 0.5
+            + int(bucket.get("civilian_evacuations", 0)) * 6
+        )
+        return {"evaluation_score": min(100, round(eval_score))}
     if arc_key == "final_exams":
         written = int(bucket.get("written_score", 0))
         prac = min(100, (40 if bucket.get("practical_passed") else 0) + int(bucket.get("teacher_counterplay", 0)) * 3 + int(bucket.get("partner_synergy", 0)) * 3)
@@ -623,6 +683,12 @@ def calculate_arc_outcome(arc_order: int, metrics: dict, arc: dict | None = None
         p1_passed = int(bucket.get("phase1_targets_eliminated", 0)) >= 2 and not bucket.get("phase1_eliminated_early")
         p2_score = max(0, min(100, 100 - int(bucket.get("phase2_deductions", 0)) + int(bucket.get("phase2_bonuses", 0))))
         return {"phase1_passed": p1_passed, "phase2_score": p2_score, "license_earned": p1_passed and p2_score >= 50}
+    if arc_key == "remedial_course":
+        return {
+            "remedial_sessions_passed": int(bucket.get("remedial_sessions_passed", 0)),
+            "cooperation_score": int(bucket.get("cooperation_score", 0)),
+            "license_retest_passed": bool(bucket.get("license_retest_passed", False)),
+        }
     if arc_key == "shie_hassaikai":
         raid = min(100, int(bucket.get("intel_gathered", 0)) * 3 + int(bucket.get("eri_protection_score", 0)) * 4 + int(bucket.get("combat_support_impact", 0)) * 3)
         return {"raid_contribution": raid}
@@ -931,6 +997,7 @@ def _ensure_state_defaults(state):
     p.setdefault("wearing_lenses", True)
     p.setdefault("quirk_awakened", False)
     p.setdefault("awakening_chance", 5)
+    p.setdefault("exam_results_revealed", False)
     p.setdefault("scene_location", "U.A. High — Main Gate (Written Exam Check-In)")
     p.setdefault("health_status", "Healthy")
     p.setdefault("injuries", [])
@@ -969,7 +1036,7 @@ def _ensure_state_defaults(state):
 
 
 def load_template():
-    with open(TEMPLATE_FILE, "r", encoding="utf-8") as f:
+    with open(_get_template_path(), "r", encoding="utf-8") as f:
         state = json.load(f)
     state["game_state"] = copy.deepcopy(DEFAULT_GAME_STATE)
     state["arc_metrics"] = copy.deepcopy(DEFAULT_ARC_METRICS)
@@ -1001,6 +1068,7 @@ def load_template():
     p["wearing_lenses"] = True
     p["quirk_awakened"] = False
     p["awakening_chance"] = 5
+    p["exam_results_revealed"] = False
     p["scene_location"] = "U.A. High — Main Gate (Written Exam Check-In)"
     p["health_status"] = "Healthy"
     p["injuries"] = []
@@ -1110,9 +1178,9 @@ def sync_slot_with_template(slot_name, current_state, messages):
     progress_keys = [
         "age", "hero_alias", "quirk_stage", "sensory_mode", "sensory_strain",
         "stamina", "environment_noise_glare", "wearing_lenses", "quirk_awakened",
-        "awakening_chance", "scene_location", "health_status", "injuries",
-        "exam_losses_log", "recovery_tracker", "current_outfit", "current_arc_order",
-        "current_arc_name", "calendar"
+        "awakening_chance", "exam_results_revealed", "scene_location", "health_status",
+        "injuries", "exam_losses_log", "recovery_tracker", "current_outfit",
+        "current_arc_order", "current_arc_name", "calendar"
     ]
     for key in progress_keys:
         if key in p_cur:
@@ -1250,7 +1318,8 @@ def get_biofield_progression(player, state: dict | None = None):
     return player["quirk_stage"], capabilities, drawback_note, target_cap
 
 
-def _filter_lore_for_turn(state):
+def _filter_lore_for_turn(state, results_revealed: bool = False):
+    """Filter lorebook entries up to current arc and strip unrevealed hidden_twists for Fog of War."""
     cur_order = state["game_state"].get("current_arc_order", 1)
     div_text = " ".join(str(x) for x in state.get("canon_divergence_log", [])).lower()
     filtered = []
@@ -1258,7 +1327,12 @@ def _filter_lore_for_turn(state):
         ao = entry.get("arc_order", 0)
         if ao <= cur_order:
             if ao <= 0 or ao >= cur_order - 1 or entry.get("title", "").lower() in div_text:
-                filtered.append(entry)
+                sanitized = {k: v for k, v in entry.items() if k != "hidden_twists"}
+                if is_entrance_exam_arc(state) and not results_revealed:
+                    for field in ("ben_integration", "divergence_boundaries", "offscreen_canon"):
+                        if field in sanitized and isinstance(sanitized[field], str):
+                            sanitized[field] = _redact_rescue_spoilers(sanitized[field])
+                filtered.append(sanitized)
     return filtered
 
 
@@ -1276,7 +1350,7 @@ def _filter_voices_for_turn(state, convo):
     return active_voices
 
 
-def _build_live_constraints(state):
+def _build_live_constraints(state, last_user_action: str = ""):
     player = state["player"]
     gs = state["game_state"]
     metrics = state["arc_metrics"]
@@ -1287,13 +1361,12 @@ def _build_live_constraints(state):
     arc_profile = get_arc_profile(arc, arc_order)
     arc_outcome = calculate_arc_outcome(arc_order, metrics, arc)
     rec = player.get("recovery_tracker", DEFAULT_RECOVERY_TRACKER)
+    results_revealed = is_exam_results_revealed(state, last_user_action)
 
     safe_arc_outcome = copy.deepcopy(arc_outcome)
-    if is_entrance_exam_arc(state):
-        if "rescue_points" in safe_arc_outcome:
-            safe_arc_outcome["rescue_points"] = "HIDDEN_UNTIL_RESULTS"
-        if "practical_total" in safe_arc_outcome:
-            safe_arc_outcome["practical_total"] = "HIDDEN_UNTIL_RESULTS"
+    if is_entrance_exam_arc(state) and not results_revealed:
+        safe_arc_outcome.pop("rescue_points", None)
+        safe_arc_outcome.pop("practical_total", None)
 
     quirk_stage, capabilities, drawback_note, target_cap = get_biofield_progression(player, state)
     strain = player.get("sensory_strain", 0)
@@ -1321,14 +1394,30 @@ def _build_live_constraints(state):
             "All U.A. arcs happen on the news or via public events unless Ben's path crosses them organically."
         )
 
-    exam_lock = (
-        "\n- Entrance Exam Schedule & Results Lock: Written Exam (09:00–10:30) MUST happen FIRST, followed by Present Mic's Main Auditorium briefing (10:45), and then the Practical Exam (11:30) in Battle Center C with original examinees ONLY (NEVER Battle Center A or B, NEVER with Midoriya, Bakugo, Uraraka, or Iida). KEEP RESCUE POINTS COMPLETELY HIDDEN from Ben during the exam—NEVER mention or reveal Rescue Points in narration until U.A.'s Early March results hologram. When U.A. delivers the exam results in Early March, it MUST be a canon holographic projector disc inside the envelope projecting a main U.A. teacher (e.g., Hound Dog, Present Mic, Aizawa, Midnight, All Might, or Principal Nezu) announcing his scores and acceptance/placement—NEVER a plain paper letter."
-        if is_entrance_exam_arc(state) else ""
-    )
+    if is_entrance_exam_arc(state):
+        if results_revealed:
+            exam_lock = (
+                "\n- Entrance Exam Results Hologram (NOW UNLOCKED): Ben is opening his Early March U.A. results envelope. "
+                "Inside MUST be a canon circular holographic projector disc projecting a main U.A. teacher (Hound Dog, Present Mic, Aizawa, Midnight, All Might, or Principal Nezu) "
+                f"announcing his exact Python-calculated results: {json.dumps(arc_outcome)} and officially welcoming him into the Integration Hero Track (or announcing General Studies / rejection if passed=false)."
+            )
+        else:
+            exam_lock = (
+                "\n- Entrance Exam Schedule & Fog-of-War Lock: Written Exam (09:00–10:30) MUST happen FIRST. Next, Present Mic's 10:45 Main Auditorium briefing MUST be played out on-screen with his canon beats—his 'Everybody say HEY!' intro into dead silence, the 10-minute mock urban battle rules, the 1-point/2-point/3-point faux villains and rule against attacking examinees, a stiff bespectacled examinee (do NOT name Iida or Midoriya—Ben does not know them) interrupting about the 4th bot on the printout and scolding a muttering green-haired examinee, Present Mic explaining the 0-point arena obstacle meant to be avoided, and his 'PLUS ULTRA!' send-off—before routing Ben to Battle Center C (11:30) with original examinees ONLY (NEVER Battle Center A or B, NEVER with Midoriya, Bakugo, Uraraka, or Iida). Present Mic NEVER mentions any secondary or hidden scoring category."
+            )
+    else:
+        exam_lock = ""
+
     school_schedule_note = (
         "\n- First-Year U.A. Baseline Schedule (Mon–Fri): Follow `first_year_ua_schedule` in `PLAYER PROFILE & STATE` for normal school days (08:25–08:40 Morning Homeroom with Hound Dog, Periods 1–4 shared academics, 12:35–13:25 Lunch Break at Lunch Rush Cafeteria, 13:25–15:15 Periods 5 & 6 Department Split [Ben: Hero Course/Ground Beta; Liam: Support Studio w/ Power Loader; Hana: General Studies], 15:20–15:40 Dismissal with Hound Dog) unless a specific canon arc event overrides that day."
         if status in ("INTEGRATION_HERO", "GENERAL_STUDIES_FALLBACK") else ""
     )
+
+    ben_int_text = arc.get("ben_integration", "N/A")
+    div_bound_text = arc.get("divergence_boundaries", "N/A")
+    if is_entrance_exam_arc(state) and not results_revealed:
+        ben_int_text = _redact_rescue_spoilers(ben_int_text)
+        div_bound_text = _redact_rescue_spoilers(div_bound_text)
 
     return (
         f"[LIVE CONSTRAINTS — OBEY STRICTLY]\n"
@@ -1336,17 +1425,17 @@ def _build_live_constraints(state):
         f"- Active Arc: [{arc.get('arc_order', arc_order)}] {arc.get('title', gs.get('current_arc_name', ''))} | Track Mode: {arc.get('track_mode', 'SEPARATE')}\n"
         f"- Canon Anchors (Default Timeline): {arc_profile['canon_anchors']}\n"
         f"- Arc Improvisation & Branching Rules: {arc_profile['improv_rules']}\n"
-        f"- Python-Calculated Arc Outcome (Authoritative — keep Rescue Points hidden until results hologram): {json.dumps(safe_arc_outcome)}\n"
+        f"- Python-Calculated Arc Outcome (Authoritative): {json.dumps(safe_arc_outcome)}\n"
         f"- Off-Screen Canon (WITHOUT Ben): {arc.get('offscreen_canon', 'N/A')}\n"
-        f"- Ben's Integration Track (WITH Ben): {arc.get('ben_integration', 'N/A')}\n"
-        f"- Canon & Outcome Rules: {arc.get('divergence_boundaries', 'N/A')}\n"
+        f"- Ben's Integration Track (WITH Ben): {ben_int_text}\n"
+        f"- Canon & Outcome Rules: {div_bound_text}\n"
         f"- Clock & Place: {cal['month']} {cal['day']} · {cal['time']} (Day {cal['day_counter']}) | {player.get('scene_location', ledger.get('location'))} | Outfit: {player.get('current_outfit')}\n"
         f"- Physical State: Health={player.get('health_status')} | Injuries={injuries} | Stamina={stamina}% ({metrics.get('stamina_status', 'Fresh')}) | {lenses_str}\n"
         f"- Recovery Status: {rec_str}\n"
         f"- Quirk State: {quirk_stage} | Mode={player.get('sensory_mode')} | Environment={player.get('environment_noise_glare')} | Sensory Strain={strain}% | Awakening Chance={awakening_chance}%\n"
         f"- Clean Target Tolerance: {target_cap} ({drawback_note})\n"
         f"- Active Bio-Web Capabilities: {', '.join(capabilities)}\n"
-        f"- Arc Metrics: Villain Points={metrics.get('villain_points', 0)} (Rescue Points are HIDDEN from Ben until results)\n"
+        f"- Arc Metrics: Villain Points={metrics.get('villain_points', 0)}\n"
         f"- Active Scene Ledger: NPCs Present=[{npcs}] | Threats/Goals={ledger.get('immediate_threats_or_goals', 'None')}{exam_lock}{school_schedule_note}"
     )
 
@@ -1383,6 +1472,7 @@ def _run_state_auditor(client, model_name, state, arc_index, user_action, narrat
     arc_order = int(gs.get("current_arc_order", 1))
     active_arc = get_active_arc(state, arc_order)
     current_arc_bucket = get_arc_score_bucket(metrics, arc_order, active_arc)
+    arc_outcome_full = calculate_arc_outcome(arc_order, metrics, active_arc)
     _, _, _, target_cap = get_biofield_progression(player, state)
     auditor_model = _get_auditor_model(model_name)
 
@@ -1393,6 +1483,8 @@ Read the PREVIOUS STATE, the PLAYER ACTION, the HIDDEN D100 ROLLS, and the NEW S
 PREVIOUS GAME STATE: {json.dumps(gs)}
 PREVIOUS ARC METRICS: {json.dumps(metrics)}
 CURRENT ARC ({arc_order} - {get_arc_profile(active_arc, arc_order)['key']}) BUCKET: {json.dumps(current_arc_bucket)}
+FULL PYTHON ARC OUTCOME (INCLUDING HIDDEN METRICS): {json.dumps(arc_outcome_full)}
+ACTIVE ARC HIDDEN TWISTS (FOR SILENT SCORING ONLY): {active_arc.get('hidden_twists', 'None') if isinstance(active_arc, dict) else 'None'}
 PREVIOUS PLAYER STATE: {json.dumps(player)}
 PREVIOUS ACTIVE SCENE LEDGER: {json.dumps(state.get('active_scene_ledger', DEFAULT_SCENE_LEDGER))}
 PREVIOUS RELATIONSHIPS: {json.dumps(state['relationships'])}
@@ -1424,11 +1516,12 @@ RULES:
 - `arc_metrics_patch`: Optional dict updating keys in CURRENT ARC BUCKET (e.g., `{{"written_score": 84}}` in Entrance Exam/Final Exams, `{{"obstacle_race_rank": 12, "pro_hero_scout_interest": 35}}` in Sports Festival, `{{"phase1_targets_eliminated": 2, "phase2_deductions": 10}}` in Provisional License). Only include keys that changed in this scene; use `null` if unchanged.
 - `new_divergence`: Concise 1-sentence string ONLY if Ben's choices or D100 outcomes meaningfully changed a canon event or outcome (else `null`).
 - `notable_play`: Short 1-line summary if Ben pulled off a notable tactical play in this scene (else null).
+- `exam_results_revealed`: Boolean (`true` once U.A.'s Early March holographic results disc has played and announced Ben's Entrance Exam scores; keep `false` prior to that scene).
 - `enrollment_status`: Update ONLY if an official U.A. admission/transfer decision occurred in this scene (`INTEGRATION_HERO`, `GENERAL_STUDIES_FALLBACK`, or `REJECTED_ALT_SCHOOL`), otherwise keep current status.
-- `seconds_elapsed`: Exact seconds passed during this scene (e.g., 10-30 for a quick combat exchange, 300 for 5 minutes, 3600 for 1 hour, 5400 for the 90-minute written exam). Set `time_update` ONLY for multi-day/timeskip jumps.
-- `time_update` & `arc_order` (CRITICAL FOR GAP-FILLING & ARC TRANSITIONS across all 37 lorebook entries):
+- `seconds_elapsed`: Exact seconds passed during this scene (e.g., 10-30 for a quick combat exchange, 300 for 5 minutes, 600 for the 10-minute practical exam, 3600 for 1 hour, 5400 for the 90-minute written exam). Set `time_update` ONLY for multi-day/timeskip jumps.
+- `time_update` & `arc_order` (CRITICAL FOR GAP-FILLING & ARC TRANSITIONS across all 38 lorebook entries):
   - Whenever the narrative skips to a new day, week, or scheduled event (e.g., Acceptance Hologram day, Apr 6 First Day of School, Apr 10 Battle Trial, Apr 17 USJ, May 13 Sports Festival, May 19–25 Internships, Jun 29–Jul 1 Final Exams, Aug 1–7 Forest Camp, Sep 10–14 Provisional License, etc.), ALWAYS set `time_update` with the exact new `month`, `day`, `time`, and incremented `day_counter`.
-  - Advance `arc_order` to the matching `arc_order` in `ARC INDEX` as soon as the current arc finishes and the narrative enters the next arc's event or preparation window. Keep `arc_order` on the current arc during normal in-between school/training days until the next arc begins.
+  - Advance `arc_order` to the matching `arc_order` in `ARC INDEX` as soon as the current arc finishes and the narrative enters the next arc's event or preparation window (respecting `CONDITIONAL` prerequisites). Keep `arc_order` on the current arc during normal in-between school/training days until the next arc begins.
 - `active_scene_ledger`: Always update `location`, `exact_time`, `outfit_worn`, `npcs_present` (list of NPCs currently physically in the scene with stance/condition), and `immediate_threats_or_goals`.
 - `health_status`: Must be one of "Healthy", "Minor Injuries", "Severely Injured", "Hospitalized", "Deceased".
 - `relationship_updates`: Dict of `"Character Name": integer_0_to_100` for any NPCs whose relationship shifted or who were newly met (start neutral/polite acquaintances around 25–35, disliked/hostile NPCs at 0–20, warm friends at 51–80, inner circle at 81–100; reflect `social_charisma` roll outcomes—low awkward rolls should dip or stall trust, smooth rolls boost it; else null).
@@ -1447,6 +1540,7 @@ JSON SCHEMA:
     "immediate_threats_or_goals": "Current objective or threat"
   }},
   "arc_order": {gs['current_arc_order']},
+  "exam_results_revealed": {str(player.get('exam_results_revealed', False)).lower()},
   "enrollment_status": "{gs['enrollment_status']}",
   "outfit": "{player['current_outfit']}",
   "sensory_mode": "{player.get('sensory_mode', SENSORY_MODE_OPTIONS[0])}",
@@ -1585,8 +1679,9 @@ def generate_reply(api_key, model_name, slot_name, state, continue_scene=False):
                     last_user_action = convo[idx]["content"]
                     break
 
+    results_revealed = is_exam_results_revealed(state, last_user_action)
     hidden_rolls = roll_ben_aspects(last_user_action, state)
-    filtered_lore = _filter_lore_for_turn(state)
+    filtered_lore = _filter_lore_for_turn(state, results_revealed=results_revealed)
     filtered_voices = _filter_voices_for_turn(state, convo)
     arc_index = [
         {"arc_order": e["arc_order"], "title": e["title"], "track_mode": e.get("track_mode", "SEPARATE")}
@@ -1612,10 +1707,11 @@ GM EXECUTION RULES (CRITICAL):
     - For **tactics/execution**, honor the rolled execution tier (or any explicit queued `[MECHANICAL CHECK]`).
 6. **Realistic Duration-Based Recovery (NO Instant Healing):**
   - Recovery is governed by injury/strain **severity**, **duration elapsed**, and **medical care**. A 1-minute break NEVER heals a real injury or heavy exhaustion—only multi-hour rest or multi-day recovery (e.g., 1–3 days for moderate, 3–7 days for severe) restores Ben fully.
-7. **Hide Rescue Points Until Results:** NEVER mention, hint at, or reveal Ben's Rescue Points in narration during the Entrance Exam. Keep them completely hidden until U.A.'s Early March hologram results.
+7. **Strict Fog of War (Never Spoil Unannounced Twists or Secret Scoring):** Do NOT reveal unannounced exam twists, secret grading criteria, surprise opponents, or hidden plot twists before they occur in-world. During the Entrance Exam, Present Mic only explains 1-, 2-, and 3-point faux villains and the 0-point obstacle trap.
 8. **Respect Track Mode & Enrollment Status:** If `Track Mode` indicates Ben is absent or non-participating in that canon event (`BACKGROUND`), keep him off-screen or in his daily U.A./Musutafu routine unless he actively intervenes. If `Track Mode` is `CONDITIONAL`, enforce the prerequisite condition in `Ben's Integration Track`. If `enrollment_status` indicates he did not qualify for the Integration Hero track, enforce the CRITICAL ENROLLMENT OVERRIDE without exceptions.
 9. **Preserve Off-Screen Canon:** Events under `Off-Screen Canon` proceed normally in the background unless Ben is explicitly present and intervenes.
 10. **Honor Queued D100 Rolls:** If the player's action includes a `[MECHANICAL CHECK — D100 Roll: ...]` or `[QUIRK AWAKENING CHECK — D100 Roll: ...]` directive, narrate the scene strictly honoring that outcome. Never overturn the roll.
+11. **Play Out Canon Briefings, Speeches & Iconic Beats (Never Fast-Forward):** Whenever Ben attends a canon orientation, classroom briefing, speech, or public announcement (such as Present Mic's Entrance Exam orientation, Aizawa/Hound Dog's Day 1 evaluation, All Might's Battle Trial rules, or Midnight's Sports Festival rules), NEVER skip or summarize it in a single sentence. Write out the speaker's canon dialogue, rules explanation, and crowd/examinee interruptions in-scene—while describing any Class 1-A students Ben has not met yet strictly by appearance rather than by name.
 
 STRICT CHARACTER & QUIRK RULES FOR BENJAMIN "BEN" HANSON (SANCTUS):
 1. **Physical & Micro-Mutation Traits:**
@@ -1641,7 +1737,7 @@ STRICT CHARACTER & QUIRK RULES FOR BENJAMIN "BEN" HANSON (SANCTUS):
   - **Relocation & Family Lineage:** Moved from North America to Musutafu, Japan at age 14 following his parents' divorce with his mother **Karen Hanson** (healthcare; carries acute sensory/diagnostic nerve genetics) and youngest brother **David Hanson** (air-headed, easygoing, gentle; Quirk: *Static Drift*). Father **Stephen Hanson** (structural/neuromuscular genetics) and older brothers **Aidan** (*Somatic Mend / Neural Lock*) and **Tomas** (*Arc Discharge*) remained in North America. Lives in a humble 5-room two-story-plus-basement home near Tatooin Shopping District (later housed with Class 1-A in Heights Alliance post-Kamino).
   - **Aldera Junior High & Zero Future Knowledge:** Transferred to Aldera for 3rd year in a **separate homeroom** from Bakugo and Midoriya; kept to himself, had **zero interaction** with either of them, and is **completely unaware of their existence** at the start. Ben has zero future knowledge and does not care much about Pro Heroes (recognizing only All Might publicly and Kamui Woods in passing).
   - **Hound Dog's Integration Homeroom & First-Year Schedule:** Ben is **NOT** a regular Class 1-A student and does **NOT** displace Class 1-A's 20-student roster or rankings. He is in **Hound Dog's 3-student Integration Homeroom** with **Liam Vance** (UK, Support Dept; Quirk: *Caliper*) and **Hana Lindqvist** (Sweden, General Studies/Logistics; Quirk: *Tone-Sync*). Normal school days follow `first_year_ua_schedule` unless overridden by a canon arc event.
-  - **Entrance Exam Schedule, Battle Center Lock & Canon Hologram Results:** Starts Feb 26 at 08:30. Written exam (09:00–10:30) MUST happen first, then Present Mic's 10:45 Main Auditorium briefing, then the 11:30 Practical Exam in **Battle Center C** with original examinees ONLY (never Battle Center A or B, never with Midoriya, Bakugo, Uraraka, or Iida). KEEP RESCUE POINTS COMPLETELY HIDDEN from Ben during the exam—NEVER mention or reveal Rescue Points in narration until U.A.'s Early March results hologram. When U.A. delivers the exam results in Early March, **NEVER** make it a plain paper letter—in canon, everyone receives an envelope containing a **circular holographic projector disc** that projects a **hologram of one of U.A.'s main teachers** (such as **Hound Dog**, **Present Mic**, **Aizawa**, **Midnight**, **All Might**, or **Principal Nezu**) delivering Ben's scores and accepting him into the Integration Hero Track (or announcing fallback/rejection if he failed).
+  - **Entrance Exam Schedule, Battle Center Lock & Canon Hologram Results:** Starts Feb 26 at 08:30. Written exam (09:00–10:30) MUST happen first, then Present Mic's 10:45 Main Auditorium briefing, then the 11:30 Practical Exam in **Battle Center C** with original examinees ONLY (never Battle Center A or B, never with Midoriya, Bakugo, Uraraka, or Iida). When U.A. delivers the exam results in Early March, **NEVER** make it a plain paper letter—in canon, everyone receives an envelope containing a **circular holographic projector disc** that projects a **hologram of one of U.A.'s main teachers** (such as **Hound Dog**, **Present Mic**, **Aizawa**, **Midnight**, **All Might**, or **Principal Nezu**) delivering Ben's scores and accepting him into the Integration Hero Track (or announcing fallback/rejection if he failed).
 5. **Hero Name, Stakes, World Flow & Character Fidelity:**
   - Keep `hero_alias` undecided until Midnight's Hero Name presentation alongside Class 1-A following the Sports Festival, when he selects **"Sanctus"**—a quiet, unflashy name rooted in his Catholic convictions and his role as an observant protector.
   - Ben is a side-character peer with zero plot armor. Bad tactical calls, sensory overload, or lethal attacks can severely injure, hospitalize, or kill him, and he can fail exams or lose fights.
@@ -1666,7 +1762,7 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
 [HIDDEN BEHIND-THE-SCENES D100 CHECKS — DO NOT PRINT RAW NUMBERS]
 {json.dumps(hidden_rolls)}
 
-{_build_live_constraints(state)}
+{_build_live_constraints(state, last_user_action=last_user_action)}
 """
 
     client = OpenAI(api_key=api_key.strip())
@@ -1704,6 +1800,9 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
 
             if isinstance(audit.get("wearing_lenses"), bool):
                 player["wearing_lenses"] = audit["wearing_lenses"]
+
+            if isinstance(audit.get("exam_results_revealed"), bool):
+                player["exam_results_revealed"] = audit["exam_results_revealed"]
 
             if audit.get("scene_location"):
                 player["scene_location"] = str(audit["scene_location"])
@@ -1804,6 +1903,8 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
 
             if audit.get("enrollment_status") in ENROLLMENT_STATUSES:
                 gs["enrollment_status"] = audit["enrollment_status"]
+                if audit["enrollment_status"] != "APPLICANT":
+                    player["exam_results_revealed"] = True
 
             if audit.get("exam_or_loss_note"):
                 player.setdefault("exam_losses_log", []).append(str(audit["exam_or_loss_note"]))
@@ -2018,7 +2119,7 @@ with st.sidebar:
                 st.rerun()
 
     if st.session_state.get("pending_update"):
-        st.warning(f"Save current progress in **{st.session_state.active_slot}** and merge the latest `world_state.json` updates?")
+        st.warning(f"Save current progress in **{st.session_state.active_slot}** and merge the latest `{_get_template_path()}` updates?")
         u1, u2 = st.columns(2)
         with u1:
             if st.button("Save & Update", use_container_width=True):
