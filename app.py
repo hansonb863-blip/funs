@@ -5,7 +5,15 @@ import os
 import random
 import re
 import streamlit as st
-from openai import OpenAI
+try:
+    from anthropic import Anthropic
+except ImportError:
+    Anthropic = None
+
+try:
+    from openai import OpenAI
+except ImportError:
+    OpenAI = None
 
 try:
     import speech_recognition as sr
@@ -423,24 +431,38 @@ CHARACTER_ALIASES = {
 }
 
 
-def get_default_api_key() -> str:
-    """Safely load OPENAI_API_KEY from Streamlit Secrets or environment variables."""
+PROVIDERS = ["Anthropic (Claude)", "OpenAI"]
+DEFAULT_MODELS = {
+    "Anthropic (Claude)": "claude-sonnet-5-5",
+    "OpenAI": "gpt-6.1-terra",
+}
+
+
+def get_default_api_key(provider: str = "Anthropic (Claude)") -> str:
+    """Safely load ANTHROPIC_API_KEY or OPENAI_API_KEY from Streamlit Secrets or environment variables."""
+    env_var = "ANTHROPIC_API_KEY" if provider == "Anthropic (Claude)" else "OPENAI_API_KEY"
     try:
-        if "OPENAI_API_KEY" in st.secrets:
-            return str(st.secrets["OPENAI_API_KEY"]).strip()
+        if env_var in st.secrets:
+            return str(st.secrets[env_var]).strip()
     except Exception:
         pass
-    return os.getenv("OPENAI_API_KEY", "").strip()
+    return os.getenv(env_var, "").strip()
 
 
-def _normalize_model_id(model_name: str) -> str:
-    """Convert display names like 'GPT-4.1' into valid lowercase API slugs."""
-    return re.sub(r"\s+", "-", str(model_name or "gpt-4.1").strip().lower())
+def _normalize_model_id(model_name: str, provider: str = "Anthropic (Claude)") -> str:
+    """Convert display names like 'Claude Sonnet 5.5' or 'GPT-4.1' into valid lowercase API slugs."""
+    default_slug = DEFAULT_MODELS.get(provider, "claude-sonnet-5-5")
+    slug = re.sub(r"\s+", "-", str(model_name or default_slug).strip().lower())
+    if provider == "Anthropic (Claude)":
+        slug = slug.replace(".", "-")
+    return slug
 
 
-def _get_auditor_model(model_name: str) -> str:
+def _get_auditor_model(model_name: str, provider: str = "Anthropic (Claude)") -> str:
     """Use a fast, low-cost model in the same family for background JSON auditing and memory compression."""
-    clean = _normalize_model_id(model_name)
+    clean = _normalize_model_id(model_name, provider)
+    if provider == "Anthropic (Claude)":
+        return "claude-haiku-5-5"
     if clean.startswith("gpt-4.1"):
         return "gpt-4.1-mini"
     if clean.startswith("gpt-4o"):
@@ -450,18 +472,106 @@ def _get_auditor_model(model_name: str) -> str:
     return clean
 
 
-def _chat_create(client, model_name, messages, temperature=None, json_mode=False, stream=False):
-    """Calls Chat Completions safely across standard and reasoning models."""
-    clean_model = _normalize_model_id(model_name)
+def _make_client(provider: str, api_key: str):
+    key = api_key.strip()
+    if provider == "Anthropic (Claude)":
+        if Anthropic is None:
+            raise RuntimeError("Anthropic SDK not installed. Run `pip install anthropic` (or add `anthropic` to requirements.txt).")
+        return Anthropic(api_key=key)
+    if OpenAI is None:
+        raise RuntimeError("OpenAI SDK not installed. Run `pip install openai` (or add `openai` to requirements.txt).")
+    return OpenAI(api_key=key)
+
+
+def _prepare_anthropic_payload(messages):
+    """Split system prompts (with ephemeral prompt caching on the static prefix) and normalize user/assistant turns."""
+    system_blocks = []
+    chat_msgs = []
+    for msg in messages:
+        role = msg.get("role", "user")
+        text = str(msg.get("content", "") or "")
+        if not text:
+            continue
+        if role == "system":
+            block = {"type": "text", "text": text}
+            if len(system_blocks) == 0:
+                block["cache_control"] = {"type": "ephemeral"}
+            system_blocks.append(block)
+        else:
+            norm_role = "assistant" if role == "assistant" else "user"
+            if chat_msgs and chat_msgs[-1]["role"] == norm_role:
+                chat_msgs[-1]["content"] += "\n\n" + text
+            else:
+                chat_msgs.append({"role": norm_role, "content": text})
+
+    if not chat_msgs:
+        chat_msgs = [{"role": "user", "content": "Begin."}]
+    elif chat_msgs[0]["role"] != "user":
+        chat_msgs.insert(0, {"role": "user", "content": "[Scene begins.]"})
+
+    return system_blocks, chat_msgs
+
+
+def _chat_complete_text(client, provider: str, model_name: str, messages, temperature=None, json_mode=False) -> str:
+    """Run a non-streaming completion across Anthropic (Claude) or OpenAI and return plain text."""
+    clean_model = _normalize_model_id(model_name, provider)
+    if provider == "Anthropic (Claude)":
+        system_blocks, chat_msgs = _prepare_anthropic_payload(messages)
+        kwargs = {
+            "model": clean_model,
+            "max_tokens": 2048,
+            "messages": chat_msgs,
+        }
+        if system_blocks:
+            kwargs["system"] = system_blocks
+        if temperature is not None:
+            kwargs["temperature"] = temperature
+        resp = client.messages.create(**kwargs)
+        parts = [getattr(b, "text", "") for b in getattr(resp, "content", []) if getattr(b, "type", "") == "text"]
+        return "".join(parts).strip()
+
     kwargs = {"model": clean_model, "messages": messages}
     no_temp_prefixes = ("gpt-6", "gpt-5", "o1", "o3", "o4")
     if temperature is not None and not clean_model.startswith(no_temp_prefixes):
         kwargs["temperature"] = temperature
     if json_mode:
         kwargs["response_format"] = {"type": "json_object"}
-    if stream:
-        kwargs["stream"] = True
-    return client.chat.completions.create(**kwargs)
+    resp = client.chat.completions.create(**kwargs)
+    return (resp.choices[0].message.content or "").strip()
+
+
+def _stream_llm_text(client, provider: str, model_name: str, messages, temperature=None):
+    """Yield streamed text chunks across Anthropic (Claude) or OpenAI."""
+    clean_model = _normalize_model_id(model_name, provider)
+    if provider == "Anthropic (Claude)":
+        system_blocks, chat_msgs = _prepare_anthropic_payload(messages)
+        kwargs = {
+            "model": clean_model,
+            "max_tokens": 2048,
+            "messages": chat_msgs,
+        }
+        if system_blocks:
+            kwargs["system"] = system_blocks
+        if temperature is not None:
+            kwargs["temperature"] = temperature
+        with client.messages.stream(**kwargs) as stream:
+            for text in stream.text_stream:
+                if text:
+                    yield text
+        return
+
+    kwargs = {"model": clean_model, "messages": messages, "stream": True}
+    no_temp_prefixes = ("gpt-6", "gpt-5", "o1", "o3", "o4")
+    if temperature is not None and not clean_model.startswith(no_temp_prefixes):
+        kwargs["temperature"] = temperature
+    stream_resp = client.chat.completions.create(**kwargs)
+    for chunk in stream_resp:
+        choices = getattr(chunk, "choices", None)
+        if choices:
+            delta = getattr(choices[0], "delta", None)
+            content = getattr(delta, "content", None) if delta else None
+            if content:
+                yield content
 
 
 def calculate_rescue_points(events: list[dict], villain_points: int) -> int:
@@ -1468,9 +1578,9 @@ def _build_live_constraints(state, last_user_action: str = ""):
     )
 
 
-def _compress_memory_log(api_key, model_name, existing_summary, oldest_entries):
-    client = OpenAI(api_key=api_key.strip())
-    auditor_model = _get_auditor_model(model_name)
+def _compress_memory_log(provider, api_key, model_name, existing_summary, oldest_entries):
+    client = _make_client(provider, api_key)
+    auditor_model = _get_auditor_model(model_name, provider)
     prompt = (
         "Merge the existing story summary and the oldest memory log entries into one concise, factual 4–6 sentence summary. "
         "Preserve all NPC names, promises, injuries, exam results, and direct canon divergences. Output ONLY the summary text.\n\n"
@@ -1478,13 +1588,13 @@ def _compress_memory_log(api_key, model_name, existing_summary, oldest_entries):
         f"OLDEST MEMORIES TO FOLD IN:\n{json.dumps(oldest_entries)}"
     )
     try:
-        resp = _chat_create(
+        summary = _chat_complete_text(
             client,
+            provider,
             auditor_model,
             [{"role": "user", "content": prompt}],
             temperature=0.2
         )
-        summary = (resp.choices[0].message.content or "").strip()
         if summary:
             return summary
     except Exception:
@@ -1493,7 +1603,7 @@ def _compress_memory_log(api_key, model_name, existing_summary, oldest_entries):
     return (existing_summary + " " + fallback_addition).strip()
 
 
-def _run_state_auditor(client, model_name, state, arc_index, user_action, narrative, hidden_rolls=None):
+def _run_state_auditor(client, provider, model_name, state, arc_index, user_action, narrative, hidden_rolls=None):
     player = state["player"]
     gs = state["game_state"]
     metrics = state["arc_metrics"]
@@ -1502,7 +1612,7 @@ def _run_state_auditor(client, model_name, state, arc_index, user_action, narrat
     current_arc_bucket = get_arc_score_bucket(metrics, arc_order, active_arc)
     arc_outcome_full = calculate_arc_outcome(arc_order, metrics, active_arc)
     _, _, _, target_cap = get_biofield_progression(player, state)
-    auditor_model = _get_auditor_model(model_name)
+    auditor_model = _get_auditor_model(model_name, provider)
 
     auditor_prompt = f"""
 You are the strict State Accountant for a My Hero Academia RPG.
@@ -1613,14 +1723,14 @@ JSON SCHEMA:
             {"role": "user", "content": audit_user_msg if attempt == 0 else audit_user_msg + "\n\nCRITICAL: Output ONLY valid JSON."}
         ]
         try:
-            resp = _chat_create(
+            raw_audit = _chat_complete_text(
                 client,
+                provider,
                 auditor_model,
                 msgs,
                 temperature=0.0,
                 json_mode=True
             )
-            raw_audit = resp.choices[0].message.content or ""
             match = re.search(r"\{.*\}", raw_audit, re.DOTALL)
             if match:
                 parsed = json.loads(match.group(0))
@@ -1648,9 +1758,9 @@ def transcribe_audio(audio_file):
         return None
 
 
-def generate_ben_action(api_key, model_name, state):
+def generate_ben_action(provider, api_key, model_name, state):
     player = state["player"]
-    client = OpenAI(api_key=api_key.strip())
+    client = _make_client(provider, api_key)
     convo = [clean_message_for_llm(m) for m in st.session_state.messages[-10:]]
     live_constraints = _build_live_constraints(state)
 
@@ -1674,26 +1784,16 @@ RULES:
 - Respect his Bio-Web sensory limits (50–100m Breathing Mode, 10–20m Spotlight Mode bypassing his -1.0 visual blur; zero headache on 1v1s or small groups within his Clean Target Tolerance—cranial pressure only when active bots/targets or chaos exceed that tolerance; or Threading + Bio-Electrical Arc-Step if awakened, where pre-awakening density caps no longer matter). Zero future knowledge. Do NOT write NPC reactions or narrate the outcome—only what Ben says or does right now.
 """
     with st.spinner("Playing as Ben..."):
-        resp = _chat_create(
+        return _chat_complete_text(
             client,
+            provider,
             model_name,
             [{"role": "system", "content": ben_prompt}, *convo],
             temperature=0.75
         )
-        return (resp.choices[0].message.content or "").strip()
 
 
-def _stream_narrative_chunks(stream_resp):
-    for chunk in stream_resp:
-        choices = getattr(chunk, "choices", None)
-        if choices:
-            delta = getattr(choices[0], "delta", None)
-            content = getattr(delta, "content", None) if delta else None
-            if content:
-                yield content
-
-
-def generate_reply(api_key, model_name, slot_name, state, continue_scene=False):
+def generate_reply(provider, api_key, model_name, slot_name, state, continue_scene=False):
     player = state["player"]
     gs = state["game_state"]
     metrics = state["arc_metrics"]
@@ -1817,21 +1917,22 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
 {_build_live_constraints(state, last_user_action=last_user_action)}
 """
 
-    client = OpenAI(api_key=api_key.strip())
+    client = _make_client(provider, api_key)
 
     with st.chat_message("assistant"):
-        stream_resp = _chat_create(
-            client,
-            model_name,
-            [
-                {"role": "system", "content": static_narrator_prompt},
-                {"role": "system", "content": dynamic_context_prompt},
-                *convo
-            ],
-            temperature=0.8,
-            stream=True
+        streamed_text = st.write_stream(
+            _stream_llm_text(
+                client,
+                provider,
+                model_name,
+                [
+                    {"role": "system", "content": static_narrator_prompt},
+                    {"role": "system", "content": dynamic_context_prompt},
+                    *convo
+                ],
+                temperature=0.8
+            )
         )
-        streamed_text = st.write_stream(_stream_narrative_chunks(stream_resp))
         narrative = (str(streamed_text or "")).strip()
         if not narrative:
             narrative = "*(Empty response from model—try clicking Regenerate or switching models.)*"
@@ -1839,7 +1940,7 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
 
         extra_blocks = ""
         with st.spinner("Updating world state..."):
-            audit = _run_state_auditor(client, model_name, state, arc_index, last_user_action, narrative, hidden_rolls=hidden_rolls)
+            audit = _run_state_auditor(client, provider, model_name, state, arc_index, last_user_action, narrative, hidden_rolls=hidden_rolls)
 
             if audit.get("sensory_mode") in SENSORY_MODE_OPTIONS:
                 if audit["sensory_mode"] == "Threading (Awakened)" and not player.get("quirk_awakened", False):
@@ -2088,7 +2189,7 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                 if len(mem) > 25:
                     oldest = mem[:10]
                     state["story_so_far"] = _compress_memory_log(
-                        api_key, model_name, state.get("story_so_far", ""), oldest
+                        provider, api_key, model_name, state.get("story_so_far", ""), oldest
                     )
                     state["memory_log"] = mem[10:]
 
@@ -2191,14 +2292,27 @@ with st.sidebar:
             st.session_state.pending_slot = None
             st.rerun()
 
-    default_api_key = get_default_api_key()
+    provider = st.selectbox("AI Provider", PROVIDERS, index=0)
+    if st.session_state.get("last_provider") != provider:
+        st.session_state.last_provider = provider
+        st.session_state.model_input = DEFAULT_MODELS[provider]
+
+    key_label = "Anthropic API Key" if provider == "Anthropic (Claude)" else "OpenAI API Key"
+    key_env = "ANTHROPIC_API_KEY" if provider == "Anthropic (Claude)" else "OPENAI_API_KEY"
+    key_prefix = "sk-ant-..." if provider == "Anthropic (Claude)" else "sk-proj-..."
+    default_api_key = get_default_api_key(provider)
     api_key = st.text_input(
-        "OpenAI API Key",
+        key_label,
         value=default_api_key,
         type="password",
-        help="Automatically loaded from Streamlit Secrets (OPENAI_API_KEY) if configured, or paste your sk-proj-... key here."
+        key=f"api_key_{provider}",
+        help=f"Automatically loaded from Streamlit Secrets ({key_env}) if configured, or paste your {key_prefix} key here."
     ).strip()
-    model_name = _normalize_model_id(st.text_input("Model", value="gpt-4.1"))
+    model_name = _normalize_model_id(
+        st.text_input("Model", key="model_input"),
+        provider
+    )
+    st.caption(f"Background State Auditor: `{_get_auditor_model(model_name, provider)}`")
 
     col_reset, col_upd, col_dl = st.columns(3)
     with col_reset:
@@ -2644,31 +2758,31 @@ for i, msg in enumerate(st.session_state.messages):
 if st.session_state.pending_generation:
     st.session_state.pending_generation = False
     if not api_key:
-        st.warning("Please enter your OpenAI API key in the sidebar (or set OPENAI_API_KEY in Streamlit Secrets) first.")
+        st.warning(f"Please enter your {key_label} in the sidebar (or set {key_env} in Streamlit Secrets) first.")
     else:
-        generate_reply(api_key, model_name, st.session_state.active_slot, state)
+        generate_reply(provider, api_key, model_name, st.session_state.active_slot, state)
         st.rerun()
 
 if st.session_state.get("pending_continue"):
     st.session_state.pending_continue = False
     if not api_key:
-        st.warning("Please enter your OpenAI API key in the sidebar (or set OPENAI_API_KEY in Streamlit Secrets) first.")
+        st.warning(f"Please enter your {key_label} in the sidebar (or set {key_env} in Streamlit Secrets) first.")
     else:
-        generate_reply(api_key, model_name, st.session_state.active_slot, state, continue_scene=True)
+        generate_reply(provider, api_key, model_name, st.session_state.active_slot, state, continue_scene=True)
         st.rerun()
 
 if st.session_state.get("pending_play_for_me"):
     st.session_state.pending_play_for_me = False
     if not api_key:
-        st.warning("Please enter your OpenAI API key in the sidebar (or set OPENAI_API_KEY in Streamlit Secrets) first.")
+        st.warning(f"Please enter your {key_label} in the sidebar (or set {key_env} in Streamlit Secrets) first.")
     else:
-        ben_action = generate_ben_action(api_key, model_name, state)
+        ben_action = generate_ben_action(provider, api_key, model_name, state)
         if ben_action:
             st.session_state.messages.append({"role": "user", "content": ben_action})
             save_slot(st.session_state.active_slot, state, st.session_state.messages)
             with st.chat_message("user"):
                 st.markdown(ben_action)
-            generate_reply(api_key, model_name, st.session_state.active_slot, state)
+            generate_reply(provider, api_key, model_name, st.session_state.active_slot, state)
         st.rerun()
 
 if player.get("health_status") == "Deceased":
@@ -2677,7 +2791,7 @@ if player.get("health_status") == "Deceased":
 
 if submission := st.chat_input("Type or tap the mic to speak Ben's action...", accept_audio=True):
     if not api_key:
-        st.warning("Please enter your OpenAI API key in the sidebar (or set OPENAI_API_KEY in Streamlit Secrets) first.")
+        st.warning(f"Please enter your {key_label} in the sidebar (or set {key_env} in Streamlit Secrets) first.")
         st.stop()
 
     prompt = (submission.text or "").strip()
@@ -2694,5 +2808,5 @@ if submission := st.chat_input("Type or tap the mic to speak Ben's action...", a
         with st.chat_message("user"):
             st.markdown(prompt)
 
-        generate_reply(api_key, model_name, st.session_state.active_slot, state)
+        generate_reply(provider, api_key, model_name, st.session_state.active_slot, state)
         st.rerun()
