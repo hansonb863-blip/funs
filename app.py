@@ -121,13 +121,13 @@ ARC_SYSTEM_PROFILES = {
     "usj": {
         "key": "usj",
         "canon_anchors": "Apr 17 U.S.J. rescue training ambushed by Shigaraki, Kurogiri, and the Bio-Engineered Nomu.",
-        "improv_rules": "If Ben prevents a canon injury, holds a zone, or assists backup/All Might early, log a canon divergence and adapt villain tactics.",
+        "improv_rules": "If Ben directly prevents a canon injury, holds a zone, or assists backup/All Might early, log a canon divergence and adapt villain tactics strictly to his intervention.",
         "default_data": {"allies_protected": 0, "villains_neutralized": 0, "boss_interference": 0, "comms_or_backup_assist": False, "injury_severity": 0},
     },
     "sports_festival": {
         "key": "sports_festival",
         "canon_anchors": "May 13 U.A. Sports Festival (Obstacle Race -> Cavalry Battle -> 1v1 Tournament) followed by Hero Name Presentation ('Sanctus').",
-        "improv_rules": "Tournament brackets, media spotlight, and pro hero draft offers scale dynamically from Ben's obstacle rank, alliances, and scout interest.",
+        "improv_rules": "Tournament brackets, media spotlight, and pro hero draft offers scale dynamically from Ben's obstacle rank, alliances, and scout interest while keeping uninvolved canon matches intact.",
         "default_data": {"obstacle_race_rank": 42, "cavalry_battle_points": 0, "cavalry_qualified": False, "tournament_round_reached": "None", "pro_hero_scout_interest": 0},
     },
     "internship_hosu": {
@@ -151,7 +151,7 @@ ARC_SYSTEM_PROFILES = {
     "forest_kamino": {
         "key": "forest_kamino",
         "canon_anchors": "Aug 1-7 Forest Training Camp (Wild, Wild Pussycats) ambushed by Vanguard Action Squad, leading to Aug 8-12 Kamino Hideout Raid.",
-        "improv_rules": "Quirk training gains carry directly into combat; preventing a canon capture or shifting Kamino rescue creates a major canon divergence.",
+        "improv_rules": "Quirk training gains carry directly into combat; only deviate from canon outcomes if Ben directly prevents a capture or intervenes.",
         "default_data": {"quirk_training_gains": 0, "students_rescued": 0, "villains_repelled": 0, "kamino_impact": 0},
     },
     "provisional_license": {
@@ -169,19 +169,19 @@ ARC_SYSTEM_PROFILES = {
     "shie_hassaikai": {
         "key": "shie_hassaikai",
         "canon_anchors": "Autumn Work-Studies, Nighteye intel gathering, Eri protection, and raid against Overhaul.",
-        "improv_rules": "Reward recon, quirk-suppression counterplay, and Eri/ally protection; raid outcomes can alter casualties and agency standing.",
+        "improv_rules": "Reward recon, quirk-suppression counterplay, and Eri/ally protection; keep underground canon intact unless Ben directly intervenes.",
         "default_data": {"intel_gathered": 0, "eri_protection_score": 0, "combat_support_impact": 0},
     },
     "school_festival": {
         "key": "school_festival",
         "canon_anchors": "Nov 1-10 U.A. School Festival, Eri's smile, and Gentle Criminal / La Brava infiltration.",
-        "improv_rules": "Balance festival morale/logistics with stealth interception if Ben spots Gentle outside campus.",
+        "improv_rules": "Balance festival morale/logistics with stealth interception only if Ben crosses paths with Gentle outside campus.",
         "default_data": {"morale_contribution": 0, "performance_or_logistics_score": 0, "disruption_prevented": False},
     },
     "joint_training": {
         "key": "joint_training",
         "canon_anchors": "Dec 1-20 Joint Training (5v5 matches at Ground Gamma) & Nabu Island.",
-        "improv_rules": "Track captures, teammate losses, and mid-match quirk adaptation or Threading mastery.",
+        "improv_rules": "Track captures, teammate losses, and mid-match quirk adaptation or Threading mastery while keeping other rounds canon.",
         "default_data": {"match_won": False, "opponents_captured": 0, "teammates_lost": 0, "adaptation_bonus": 0},
     },
     "endeavor_agency": {
@@ -193,25 +193,25 @@ ARC_SYSTEM_PROFILES = {
     "war_arc": {
         "key": "war_arc",
         "canon_anchors": "Mar 24-31 Paranormal Liberation War (Jaku Hospital & Gunga Mountain Villa raids).",
-        "improv_rules": "Every evacuation, ally save, and frontline hold shifts regional casualty rates and post-war hero society trust.",
+        "improv_rules": "Evacuations, ally saves, and frontline holds shift Ben's sector while canon milestones remain intact unless Ben directly alters them.",
         "default_data": {"evacuation_count": 0, "frontline_hold_score": 0, "plf_neutralized": 0, "ally_saves": 0, "exhaustion_strain": 0},
     },
     "final_war": {
         "key": "final_war",
         "canon_anchors": "U.A. Coffin/Shelter defense and Final War against All For One & Shigaraki.",
-        "improv_rules": "Synthesize all prior alliances, canon divergences, and Threading mastery into final battlefield outcomes and pro debut trajectory.",
+        "improv_rules": "Synthesize all prior alliances, direct canon divergences, and Threading mastery into battlefield outcomes and pro debut trajectory.",
         "default_data": {"alliance_coordination": 0, "civilian_shelter_morale": 0, "key_villain_disruption": 0, "quirk_mastery_peak": 0},
     },
     "offscreen_or_bystander": {
         "key": "offscreen_or_bystander",
         "canon_anchors": "Follow this lorebook entry's Off-Screen Canon and Ben's Integration Track.",
-        "improv_rules": "Ben is absent or non-participating in the main canon conflict by default; keep him in his normal U.A./Musutafu routine or watching news unless he actively chooses to intervene and creates a canon divergence.",
+        "improv_rules": "Ben is absent or non-participating in the main canon conflict by default; keep him in his normal U.A./Musutafu routine or watching news unless he actively chooses to intervene.",
         "default_data": {"divergence_notes": []},
     },
     "narrative_track": {
         "key": "narrative_track",
         "canon_anchors": "Follow this lorebook entry's Canon Anchors and Ben's Integration Track.",
-        "improv_rules": "Balance daily U.A. Integration schedule, character relationships, and Quirk conditioning with organic canon divergences.",
+        "improv_rules": "Keep canon strictly intact by default; adapt scenes only in direct response to Ben's choices and interactions.",
         "default_data": {"milestones": []},
     },
 }
@@ -1421,6 +1421,7 @@ def _build_live_constraints(state, last_user_action: str = ""):
 
     return (
         f"[LIVE CONSTRAINTS — OBEY STRICTLY]\n"
+        f"- Strict Canon Lock: Follow My Hero Academia canon 100% strictly by default. ONLY deviate where Ben's direct choices, actions, or interactions explicitly alter a person or event—NEVER invent unprompted canon changes.\n"
         f"- Enrollment Status: {status}{status_override}\n"
         f"- Active Arc: [{arc.get('arc_order', arc_order)}] {arc.get('title', gs.get('current_arc_name', ''))} | Track Mode: {arc.get('track_mode', 'SEPARATE')}\n"
         f"- Canon Anchors (Default Timeline): {arc_profile['canon_anchors']}\n"
@@ -1445,7 +1446,7 @@ def _compress_memory_log(api_key, model_name, existing_summary, oldest_entries):
     auditor_model = _get_auditor_model(model_name)
     prompt = (
         "Merge the existing story summary and the oldest memory log entries into one concise, factual 4–6 sentence summary. "
-        "Preserve all NPC names, promises, injuries, exam results, and canon divergences. Output ONLY the summary text.\n\n"
+        "Preserve all NPC names, promises, injuries, exam results, and direct canon divergences. Output ONLY the summary text.\n\n"
         f"EXISTING SUMMARY:\n{existing_summary or 'None'}\n\n"
         f"OLDEST MEMORIES TO FOLD IN:\n{json.dumps(oldest_entries)}"
     )
@@ -1514,7 +1515,7 @@ RULES:
   - `"risk"`: `"SAFE"` (no danger), `"HAZARD"` (entered active danger zone), or `"INJURY"` (took damage/strain while rescuing).
 - `rescue_points_delta`: Integer rescue points delta ONLY for non-Entrance-Exam arcs (keep `0` during Entrance Exam when using `rescue_events_added`, as Python computes the exact score automatically).
 - `arc_metrics_patch`: Optional dict updating keys in CURRENT ARC BUCKET (e.g., `{{"written_score": 84}}` in Entrance Exam/Final Exams, `{{"obstacle_race_rank": 12, "pro_hero_scout_interest": 35}}` in Sports Festival, `{{"phase1_targets_eliminated": 2, "phase2_deductions": 10}}` in Provisional License). Only include keys that changed in this scene; use `null` if unchanged.
-- `new_divergence`: Concise 1-sentence string ONLY if Ben's choices or D100 outcomes meaningfully changed a canon event or outcome (else `null`).
+- `new_divergence`: Concise 1-sentence string ONLY if Ben's direct choices, actions, or interactions actively altered an established canon event or canon character outcome (NEVER log routine Battle Center C fights, normal Integration Homeroom classes, or unprompted world drift; else `null`).
 - `notable_play`: Short 1-line summary if Ben pulled off a notable tactical play in this scene (else null).
 - `exam_results_revealed`: Boolean (`true` once U.A.'s Early March holographic results disc has played and announced Ben's Entrance Exam scores; keep `false` prior to that scene).
 - `enrollment_status`: Update ONLY if an official U.A. admission/transfer decision occurred in this scene (`INTEGRATION_HERO`, `GENERAL_STUDIES_FALLBACK`, or `REJECTED_ALT_SCHOOL`), otherwise keep current status.
@@ -1697,7 +1698,10 @@ GM EXECUTION RULES (CRITICAL):
 1. **Neutral Referee (No Bias For or Against):** Never rig situations in Ben's favor out of narrative mercy, and never artificially punish him just to force a failure. Judge every action objectively based on physics, Quirk mechanics, stamina/sensory strain limits, and NPC intelligence.
 2. **Present Openings, Never Decisions:** In every evaluation, exam, or crisis, actively populate the environment with multiple distinct opportunities (e.g., high-point targets, trapped examinees, tactical cover, or alternate routes) alongside their visible risks. Stop and let Ben decide which opening to take—or whether to hold back.
 3. **Earned Outcomes & Python Arc Metrics:** Admission into the Integration Hero Course, exam passes, rankings, and tournament advancement are strictly earned through Ben's choices and governed by the authoritative `Python-Calculated Arc Outcome` in `[LIVE CONSTRAINTS]` rather than eyeballing scores.
-4. **Canon Accuracy + Organic Improvisation (Zero Railroading):** Follow canon timelines, locations, and character beats accurately by default (`Canon Anchors`), but **NEVER railroad** over Ben's choices, creative Quirk applications, or D100 outcomes. Whenever Ben meaningfully alters a canon event, improvise realistic ripple effects and adapt subsequent NPC reactions and arcs accordingly (`CANON DIVERGENCES SO FAR`).
+4. **Strict Canon Adherence (Deviate ONLY From Ben's Direct Choices & Interactions):**
+  - Treat *My Hero Academia* canon (`Canon Anchors`, `Off-Screen Canon`, character personalities, timelines, matchups, and outcomes) as **100% fixed and immutable by default**.
+  - **NEVER** invent unprompted canon changes, alter off-screen events, change canon NPCs' decisions on your own, or trigger random "butterfly effects" that Ben did not directly cause.
+  - The story may **ONLY** deviate from canon at the exact point where Ben's direct choices, dialogue, quirk usage, or physical presence actively interfere with a scene or character—and even then, keep every surrounding canon beat intact unless Ben directly changes it.
 5. **Hidden Multi-Aspect D100 Checks (Social/Charisma, Strategy/Planning, Tactics/Execution):**
   - Every turn includes `[HIDDEN BEHIND-THE-SCENES D100 CHECKS]` rolled in Python for Ben's `social_charisma`, `strategy_planning`, and `tactics_execution`.
   - **NEVER** print the raw dice numbers or roll tags in the story—keep them completely behind the scenes.
@@ -1709,7 +1713,7 @@ GM EXECUTION RULES (CRITICAL):
   - Recovery is governed by injury/strain **severity**, **duration elapsed**, and **medical care**. A 1-minute break NEVER heals a real injury or heavy exhaustion—only multi-hour rest or multi-day recovery (e.g., 1–3 days for moderate, 3–7 days for severe) restores Ben fully.
 7. **Strict Fog of War (Never Spoil Unannounced Twists or Secret Scoring):** Do NOT reveal unannounced exam twists, secret grading criteria, surprise opponents, or hidden plot twists before they occur in-world. During the Entrance Exam, Present Mic only explains 1-, 2-, and 3-point faux villains and the 0-point obstacle trap.
 8. **Respect Track Mode & Enrollment Status:** If `Track Mode` indicates Ben is absent or non-participating in that canon event (`BACKGROUND`), keep him off-screen or in his daily U.A./Musutafu routine unless he actively intervenes. If `Track Mode` is `CONDITIONAL`, enforce the prerequisite condition in `Ben's Integration Track`. If `enrollment_status` indicates he did not qualify for the Integration Hero track, enforce the CRITICAL ENROLLMENT OVERRIDE without exceptions.
-9. **Preserve Off-Screen Canon:** Events under `Off-Screen Canon` proceed normally in the background unless Ben is explicitly present and intervenes.
+9. **Preserve Off-Screen Canon:** Events under `Off-Screen Canon` proceed 100% identically to canon in the background unless Ben is explicitly present and directly intervenes.
 10. **Honor Queued D100 Rolls:** If the player's action includes a `[MECHANICAL CHECK — D100 Roll: ...]` or `[QUIRK AWAKENING CHECK — D100 Roll: ...]` directive, narrate the scene strictly honoring that outcome. Never overturn the roll.
 11. **Play Out Canon Briefings, Speeches & Iconic Beats (Never Fast-Forward):** Whenever Ben attends a canon orientation, classroom briefing, speech, or public announcement (such as Present Mic's Entrance Exam orientation, Aizawa/Hound Dog's Day 1 evaluation, All Might's Battle Trial rules, or Midnight's Sports Festival rules), NEVER skip or summarize it in a single sentence. Write out the speaker's canon dialogue, rules explanation, and crowd/examinee interruptions in-scene—while describing any Class 1-A students Ben has not met yet strictly by appearance rather than by name.
 
