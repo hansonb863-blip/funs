@@ -1500,6 +1500,7 @@ VALID ENROLLMENT STATUSES: {json.dumps(ENROLLMENT_STATUSES)}
 
 RULES:
 - `sensory_mode`: Must match one of VALID SENSORY MODES (`Breathing Mode (50–100m Passive)` for normal ambient awareness, `Spotlight Mode (10–20m Selective Focus)` when locking sharp focus, `Threading (Awakened)` only if `quirk_awakened` is true).
+- `quirk_activated_this_turn`: Boolean (`true` if Ben actively engaged/used his Quirk in this scene—such as switching into `Spotlight Mode (10–20m Selective Focus)`, focusing his Bio-Web to lock/read targets, or triggering a static micro-pulse—and `false` if he only relied on passive background Breathing Mode without actively using his Quirk).
 - `environment_noise_glare`: Must match one of VALID ENVIRONMENTS based on the current scene's noise and glare.
 - `sensory_strain_change`: Integer delta (-100 to +100). IMPORTANT:
   - If `quirk_awakened` is true, pre-awakening target-density caps no longer matter: sensory cross-talk inside 10–20m is filtered cleanly (`0` headache strain), and progression shifts to smoother Threading control and Arc-Step stamina efficiency.
@@ -1508,7 +1509,10 @@ RULES:
 - `is_resting_or_recovering`: Boolean (`true` if Ben is resting, sleeping, catching his breath, or receiving medical care in this scene; `false` otherwise).
 - `medical_care_present`: Boolean (`true` if Recovery Girl, a nurse, hospital, or proper first aid/medical treatment is actively treating Ben; `false` otherwise).
 - `stamina_status`: Short label summarizing current stamina/condition (e.g., "100% (Fresh)", "75% (Winded)", "40% (Cranial Pressure)").
-- `intense_event`: Boolean (`true` ONLY if this scene involved intense physical/Quirk training OR an intense combat/crisis/life-or-death scenario that pushed Ben's limits—triggers +10% Awakening chance; `false` for normal school classes, dialogue, walking, or routine downtime—triggers +0.1% normal adaptation).
+- `scenario_intensity`: Must be one of `"none"`, `"moderate"`, or `"intense"`:
+  - `"none"`: Routine dialogue, walking, written exams, normal classroom lectures, meals, or rest (+0.1% passive Awakening gain).
+  - `"moderate"`: Controlled combat or practical exam skirmishes against peer-level opponents or standard 1P/2P/3P villain bots under time pressure; rescuing examinees from standard hazards; or structured, demanding physical/Quirk conditioning drills under U.A. instructors that drain stamina or test Ben's Clean Target Tolerance without life-or-death peril (+2.5% Awakening gain + D100 roll).
+  - `"intense"`: High-stakes, life-or-death emergencies, real villain ambushes (U.S.J., Hosu Nomu/Stain, Forest Camp Vanguard Action Squad, Shie Hassaikai, War Arcs), Zero-Pointer rescues, severe sensory overload, or brutal limit-breaking Quirk regimens where failure means severe injury, capture, or death (+10.0% Awakening gain + D100 roll).
 - `villain_points_delta`: Integer villain points earned in this scene during practical exams/evaluations (0 if none).
 - `rescue_events_added`: For Entrance Exam rescues, list of dicts for each distinct rescue Ben performed in this scene (else null or `[]`). Each dict MUST use:
   - `"tier"`: `"MINOR"` (minor assist/warning), `"DEFENSE"` (blocked/deflected an attack on an examinee), `"CRITICAL"` (saved examinee from major/incapacitating hit or rubble), or `"APEX"` (Zero-Pointer / life-saving intervention).
@@ -1546,6 +1550,7 @@ JSON SCHEMA:
   "enrollment_status": "{gs['enrollment_status']}",
   "outfit": "{player['current_outfit']}",
   "sensory_mode": "{player.get('sensory_mode', SENSORY_MODE_OPTIONS[0])}",
+  "quirk_activated_this_turn": false,
   "environment_noise_glare": "{player.get('environment_noise_glare', SENSORY_ENVIRONMENT_OPTIONS[1])}",
   "wearing_lenses": {str(player.get('wearing_lenses', True)).lower()},
   "sensory_strain_change": 0,
@@ -1553,7 +1558,7 @@ JSON SCHEMA:
   "is_resting_or_recovering": false,
   "medical_care_present": false,
   "stamina_status": "{metrics.get('stamina_status', '100% (Fresh)')}",
-  "intense_event": false,
+  "scenario_intensity": "none",
   "villain_points_delta": 0,
   "rescue_events_added": null,
   "rescue_points_delta": 0,
@@ -1914,8 +1919,17 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
             if audit.get("exam_or_loss_note"):
                 player.setdefault("exam_losses_log", []).append(str(audit["exam_or_loss_note"]))
 
-            # Quirk Awakening Progression: starts at 1.0%, +0.1% normal turn, +10.0% intense training/event, +20.0% severe injury
-            is_intense = bool(audit.get("intense_event", False))
+            # Quirk Awakening Progression:
+            # Base 1.0%: +0.1% passive/normal turn, +0.5% active Quirk use, +2.5% moderate scenario, +10.0% intense scenario, +20.0% severe injury
+            scenario_intensity = str(audit.get("scenario_intensity", "none")).lower().strip()
+            if scenario_intensity not in ("none", "moderate", "intense"):
+                scenario_intensity = "intense" if audit.get("intense_event") else "none"
+
+            quirk_used = (
+                bool(audit.get("quirk_activated_this_turn", False))
+                or player.get("sensory_mode") == SENSORY_MODE_OPTIONS[1]
+                or strain_delta > 0
+            )
             newly_severely_injured = (
                 player["health_status"] in ("Severely Injured", "Hospitalized")
                 and prev_health not in ("Severely Injured", "Hospitalized")
@@ -1925,16 +1939,22 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                 if newly_severely_injured:
                     boost = 20.0
                     boost_reason = "+20.0% from severe injury"
-                elif is_intense:
+                elif scenario_intensity == "intense":
                     boost = 10.0
-                    boost_reason = "+10.0% from intense training/scenario"
+                    boost_reason = "+10.0% from intense scenario/training"
+                elif scenario_intensity == "moderate":
+                    boost = 2.5
+                    boost_reason = "+2.5% from moderate scenario/training"
+                elif quirk_used:
+                    boost = 0.5
+                    boost_reason = "+0.5% from active Quirk use"
                 else:
                     boost = 0.1
                     boost_reason = "+0.1% normal adaptation"
 
                 player["awakening_chance"] = round(min(100.0, cur_chance + boost), 1)
 
-                if newly_severely_injured or is_intense:
+                if newly_severely_injured or scenario_intensity in ("moderate", "intense") or quirk_used:
                     chance = player["awakening_chance"]
                     aw_res = resolve_awakening_roll(chance)
                     if aw_res["awakened"]:
@@ -1944,7 +1964,7 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                         player["sensory_strain"] = 0
                         extra_blocks += (
                             f"\n\n> **[QUIRK AWAKENING: THREADING — D100: {aw_res['roll']:.1f} vs {aw_res['target']:.1f}%]** "
-                            "Under intense pressure, Ben's Bio-Web stops broadcasting an unfiltered wave and weaves "
+                            "Under pressure, Ben's Bio-Web stops broadcasting an unfiltered wave and weaves "
                             "insulated bio-electrical filaments—filtering background noise/glare inside 10–20m, locking selectively "
                             "onto chosen targets, and unlocking **Bio-Electrical Arc-Step**!"
                         )
@@ -2259,20 +2279,32 @@ with st.sidebar:
     else:
         st.progress(
             max(0.0, min(100.0, aw_chance)) / 100.0,
-            text=f"Awakening Chance: {aw_chance:.1f}% (Base 1.0% | +0.1% normal | +10% intense | +20% severe injury)"
+            text=f"Awakening: {aw_chance:.1f}% (+0.1% passive | +0.5% Quirk | +2.5% mod | +10% intense | +20% injury)"
         )
-        aw_c1, aw_c2, aw_c3 = st.columns(3)
-        with aw_c1:
-            if st.button("+10% Train", use_container_width=True):
+        aw_r1_c1, aw_r1_c2, aw_r1_c3 = st.columns(3)
+        with aw_r1_c1:
+            if st.button("+0.5% Quirk", use_container_width=True):
+                player["awakening_chance"] = round(min(100.0, aw_chance + 0.5), 1)
+                save_slot(st.session_state.active_slot, state, st.session_state.messages)
+                st.rerun()
+        with aw_r1_c2:
+            if st.button("+2.5% Mod", use_container_width=True):
+                player["awakening_chance"] = round(min(100.0, aw_chance + 2.5), 1)
+                save_slot(st.session_state.active_slot, state, st.session_state.messages)
+                st.rerun()
+        with aw_r1_c3:
+            if st.button("+10% Intense", use_container_width=True):
                 player["awakening_chance"] = round(min(100.0, aw_chance + 10.0), 1)
                 save_slot(st.session_state.active_slot, state, st.session_state.messages)
                 st.rerun()
-        with aw_c2:
+
+        aw_r2_c1, aw_r2_c2 = st.columns(2)
+        with aw_r2_c1:
             if st.button("+20% Injury", use_container_width=True):
                 player["awakening_chance"] = round(min(100.0, aw_chance + 20.0), 1)
                 save_slot(st.session_state.active_slot, state, st.session_state.messages)
                 st.rerun()
-        with aw_c3:
+        with aw_r2_c2:
             if st.button("Roll D100", use_container_width=True):
                 aw_res = resolve_awakening_roll(aw_chance)
                 st.session_state.last_awakening_roll = aw_res
