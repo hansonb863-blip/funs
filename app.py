@@ -71,6 +71,7 @@ DEFAULT_RECOVERY_TRACKER = {
     "medical_care": False,
     "last_roll_note": ""
 }
+DEFAULT_AWAKENING_CHANCE = 1.0
 
 BASE_POINTS = {
     "MINOR": 4,
@@ -950,10 +951,10 @@ def resolve_action_roll(
     return {"roll": roll, "target": target, "outcome": outcome}
 
 
-def resolve_awakening_roll(chance_pct: int) -> dict:
-    """Roll-under D100 check for Bio-Web -> Threading awakening."""
-    target = max(1, min(100, int(chance_pct)))
-    roll = random.randint(1, 100)
+def resolve_awakening_roll(chance_pct: float) -> dict:
+    """Roll-under D100 check (to 0.1% precision) for Bio-Web -> Threading awakening."""
+    target = round(max(0.1, min(100.0, float(chance_pct))), 1)
+    roll = round(random.randint(1, 1000) / 10.0, 1)
     return {"roll": roll, "target": target, "awakened": roll <= target}
 
 
@@ -996,7 +997,7 @@ def _ensure_state_defaults(state):
     p.setdefault("environment_noise_glare", SENSORY_ENVIRONMENT_OPTIONS[1])
     p.setdefault("wearing_lenses", True)
     p.setdefault("quirk_awakened", False)
-    p.setdefault("awakening_chance", 5)
+    p["awakening_chance"] = round(float(p.get("awakening_chance", DEFAULT_AWAKENING_CHANCE)), 1)
     p.setdefault("exam_results_revealed", False)
     p.setdefault("scene_location", "U.A. High — Main Gate (Written Exam Check-In)")
     p.setdefault("health_status", "Healthy")
@@ -1067,7 +1068,7 @@ def load_template():
     p["environment_noise_glare"] = SENSORY_ENVIRONMENT_OPTIONS[1]
     p["wearing_lenses"] = True
     p["quirk_awakened"] = False
-    p["awakening_chance"] = 5
+    p["awakening_chance"] = DEFAULT_AWAKENING_CHANCE
     p["exam_results_revealed"] = False
     p["scene_location"] = "U.A. High — Main Gate (Written Exam Check-In)"
     p["health_status"] = "Healthy"
@@ -1371,7 +1372,7 @@ def _build_live_constraints(state, last_user_action: str = ""):
     quirk_stage, capabilities, drawback_note, target_cap = get_biofield_progression(player, state)
     strain = player.get("sensory_strain", 0)
     stamina = player.get("stamina", 100)
-    awakening_chance = player.get("awakening_chance", 5)
+    awakening_chance = round(float(player.get("awakening_chance", DEFAULT_AWAKENING_CHANCE)), 1)
     lenses_str = "Wearing -1.0 lenses" if player.get("wearing_lenses", True) else "NO lenses (slight distance blur beyond 10–20m unless using Spotlight Mode)"
     injuries = ", ".join(player.get("injuries", [])) or "None"
     npcs = ", ".join(str(x) for x in ledger.get("npcs_present", [])) or "None listed"
@@ -1433,7 +1434,7 @@ def _build_live_constraints(state, last_user_action: str = ""):
         f"- Clock & Place: {cal['month']} {cal['day']} · {cal['time']} (Day {cal['day_counter']}) | {player.get('scene_location', ledger.get('location'))} | Outfit: {player.get('current_outfit')}\n"
         f"- Physical State: Health={player.get('health_status')} | Injuries={injuries} | Stamina={stamina}% ({metrics.get('stamina_status', 'Fresh')}) | {lenses_str}\n"
         f"- Recovery Status: {rec_str}\n"
-        f"- Quirk State: {quirk_stage} | Mode={player.get('sensory_mode')} | Environment={player.get('environment_noise_glare')} | Sensory Strain={strain}% | Awakening Chance={awakening_chance}%\n"
+        f"- Quirk State: {quirk_stage} | Mode={player.get('sensory_mode')} | Environment={player.get('environment_noise_glare')} | Sensory Strain={strain}% | Awakening Chance={awakening_chance:.1f}%\n"
         f"- Clean Target Tolerance: {target_cap} ({drawback_note})\n"
         f"- Active Bio-Web Capabilities: {', '.join(capabilities)}\n"
         f"- Arc Metrics: Villain Points={metrics.get('villain_points', 0)}\n"
@@ -1507,7 +1508,7 @@ RULES:
 - `is_resting_or_recovering`: Boolean (`true` if Ben is resting, sleeping, catching his breath, or receiving medical care in this scene; `false` otherwise).
 - `medical_care_present`: Boolean (`true` if Recovery Girl, a nurse, hospital, or proper first aid/medical treatment is actively treating Ben; `false` otherwise).
 - `stamina_status`: Short label summarizing current stamina/condition (e.g., "100% (Fresh)", "75% (Winded)", "40% (Cranial Pressure)").
-- `intense_event`: Boolean (`true` ONLY if this scene involved an intense combat/crisis/life-or-death scenario OR intense physical/Quirk training that pushed Ben's limits; `false` for normal school classes, dialogue, walking, or routine downtime).
+- `intense_event`: Boolean (`true` ONLY if this scene involved intense physical/Quirk training OR an intense combat/crisis/life-or-death scenario that pushed Ben's limits—triggers +10% Awakening chance; `false` for normal school classes, dialogue, walking, or routine downtime—triggers +0.1% normal adaptation).
 - `villain_points_delta`: Integer villain points earned in this scene during practical exams/evaluations (0 if none).
 - `rescue_events_added`: For Entrance Exam rescues, list of dicts for each distinct rescue Ben performed in this scene (else null or `[]`). Each dict MUST use:
   - `"tier"`: `"MINOR"` (minor assist/warning), `"DEFENSE"` (blocked/deflected an attack on an examinee), `"CRITICAL"` (saved examinee from major/incapacitating hit or rubble), or `"APEX"` (Zero-Pointer / life-saving intervention).
@@ -1913,31 +1914,42 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
             if audit.get("exam_or_loss_note"):
                 player.setdefault("exam_losses_log", []).append(str(audit["exam_or_loss_note"]))
 
-            # Quirk Awakening D100 Progression: starts at 5%, +10% per intense scenario or intense training
+            # Quirk Awakening Progression: starts at 1.0%, +0.1% normal turn, +10.0% intense training/event, +20.0% severe injury
             is_intense = bool(audit.get("intense_event", False))
-            near_death = (
+            newly_severely_injured = (
                 player["health_status"] in ("Severely Injured", "Hospitalized")
                 and prev_health not in ("Severely Injured", "Hospitalized")
             )
-            if not player.get("quirk_awakened", False) and (is_intense or near_death):
-                if is_intense:
-                    player["awakening_chance"] = min(100, int(player.get("awakening_chance", 5)) + 10)
-                chance = int(player.get("awakening_chance", 5))
-                aw_res = resolve_awakening_roll(chance)
-                if aw_res["awakened"]:
-                    player["quirk_awakened"] = True
-                    player["quirk_stage"] = "Awakened (Threading)"
-                    player["sensory_mode"] = "Threading (Awakened)"
-                    player["sensory_strain"] = 0
-                    extra_blocks += (
-                        f"\n\n> **[QUIRK AWAKENING: THREADING — D100: {aw_res['roll']} vs {aw_res['target']}%]** "
-                        "Under intense pressure, Ben's Bio-Web stops broadcasting an unfiltered wave and weaves "
-                        "insulated bio-electrical filaments—filtering background noise/glare inside 10–20m, locking selectively "
-                        "onto chosen targets, and unlocking **Bio-Electrical Arc-Step**!"
-                    )
+            if not player.get("quirk_awakened", False) and player["health_status"] != "Deceased":
+                cur_chance = round(float(player.get("awakening_chance", DEFAULT_AWAKENING_CHANCE)), 1)
+                if newly_severely_injured:
+                    boost = 20.0
+                    boost_reason = "+20.0% from severe injury"
+                elif is_intense:
+                    boost = 10.0
+                    boost_reason = "+10.0% from intense training/scenario"
                 else:
-                    boost_note = " (+10% from intense scenario/training)" if is_intense else ""
-                    extra_blocks += f"\n\n> *[Quirk Awakening D100: {aw_res['roll']} vs {aw_res['target']}% — No Awakening{boost_note}]*"
+                    boost = 0.1
+                    boost_reason = "+0.1% normal adaptation"
+
+                player["awakening_chance"] = round(min(100.0, cur_chance + boost), 1)
+
+                if newly_severely_injured or is_intense:
+                    chance = player["awakening_chance"]
+                    aw_res = resolve_awakening_roll(chance)
+                    if aw_res["awakened"]:
+                        player["quirk_awakened"] = True
+                        player["quirk_stage"] = "Awakened (Threading)"
+                        player["sensory_mode"] = "Threading (Awakened)"
+                        player["sensory_strain"] = 0
+                        extra_blocks += (
+                            f"\n\n> **[QUIRK AWAKENING: THREADING — D100: {aw_res['roll']:.1f} vs {aw_res['target']:.1f}%]** "
+                            "Under intense pressure, Ben's Bio-Web stops broadcasting an unfiltered wave and weaves "
+                            "insulated bio-electrical filaments—filtering background noise/glare inside 10–20m, locking selectively "
+                            "onto chosen targets, and unlocking **Bio-Electrical Arc-Step**!"
+                        )
+                    else:
+                        extra_blocks += f"\n\n> *[Quirk Awakening D100: {aw_res['roll']:.1f} vs {aw_res['target']:.1f}% — No Awakening ({boost_reason})]*"
 
             if not player.get("quirk_awakened", False) and player["sensory_strain"] >= 75:
                 extra_blocks += (
@@ -2007,7 +2019,8 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
         if metrics.get("villain_points", 0) > 0:
             pts_str = f" · Pts `V:{metrics['villain_points']}`"
 
-        awakening_str = " · `Threading Awakened`" if player.get("quirk_awakened") else f" · Awakening `{player.get('awakening_chance', 5)}%`"
+        aw_display = round(float(player.get("awakening_chance", DEFAULT_AWAKENING_CHANCE)), 1)
+        awakening_str = " · `Threading Awakened`" if player.get("quirk_awakened") else f" · Awakening `{aw_display:.1f}%`"
         assistant_turns = sum(1 for m in st.session_state.messages if m["role"] == "assistant")
         quicksave_tag = " · `Auto Quick-Saved`" if (assistant_turns > 0 and assistant_turns % 10 == 0) else ""
 
@@ -2240,19 +2253,27 @@ with st.sidebar:
         )
 
     st.subheader("Quirk Awakening D100")
-    aw_chance = int(player.get("awakening_chance", 5))
+    aw_chance = round(float(player.get("awakening_chance", DEFAULT_AWAKENING_CHANCE)), 1)
     if player.get("quirk_awakened", False):
         st.success("Bio-Web Awakened: **Threading** unlocked!")
     else:
-        st.progress(max(0, min(100, aw_chance)) / 100, text=f"Awakening Chance: {aw_chance}% (Starts 5%, +10% per intense event)")
-        aw_c1, aw_c2 = st.columns(2)
+        st.progress(
+            max(0.0, min(100.0, aw_chance)) / 100.0,
+            text=f"Awakening Chance: {aw_chance:.1f}% (Base 1.0% | +0.1% normal | +10% intense | +20% severe injury)"
+        )
+        aw_c1, aw_c2, aw_c3 = st.columns(3)
         with aw_c1:
-            if st.button("+10% Intense", use_container_width=True):
-                player["awakening_chance"] = min(100, aw_chance + 10)
+            if st.button("+10% Train", use_container_width=True):
+                player["awakening_chance"] = round(min(100.0, aw_chance + 10.0), 1)
                 save_slot(st.session_state.active_slot, state, st.session_state.messages)
                 st.rerun()
         with aw_c2:
-            if st.button("Roll Awakening", use_container_width=True):
+            if st.button("+20% Injury", use_container_width=True):
+                player["awakening_chance"] = round(min(100.0, aw_chance + 20.0), 1)
+                save_slot(st.session_state.active_slot, state, st.session_state.messages)
+                st.rerun()
+        with aw_c3:
+            if st.button("Roll D100", use_container_width=True):
                 aw_res = resolve_awakening_roll(aw_chance)
                 st.session_state.last_awakening_roll = aw_res
                 if aw_res["awakened"]:
@@ -2262,14 +2283,14 @@ with st.sidebar:
                     player["sensory_strain"] = 0
                     save_slot(st.session_state.active_slot, state, st.session_state.messages)
                     st.session_state.pending_roll_directive = (
-                        f"[QUIRK AWAKENING CHECK — D100 Roll: {aw_res['roll']} vs Target: {aw_res['target']}% -> AWAKENED! "
+                        f"[QUIRK AWAKENING CHECK — D100 Roll: {aw_res['roll']:.1f} vs Target: {aw_res['target']:.1f}% -> AWAKENED! "
                         "Narrate Ben's Bio-Web awakening into Threading right now, weaving insulated bio-electrical filaments, filtering sensory chaos, and unlocking Bio-Electrical Arc-Step.]"
                     )
                     st.rerun()
 
         if st.session_state.get("last_awakening_roll") and not player.get("quirk_awakened", False):
             lr = st.session_state.last_awakening_roll
-            st.info(f"Last Awakening Roll: **{lr['roll']}** vs **{lr['target']}%** — Not awakened yet.")
+            st.info(f"Last Awakening Roll: **{lr['roll']:.1f}** vs **{lr['target']:.1f}%** — Not awakened yet.")
 
     if st.session_state.get("pending_roll_directive"):
         st.warning(f"**Queued for next action:**\n\n{st.session_state.pending_roll_directive}")
