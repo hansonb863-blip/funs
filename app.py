@@ -1616,6 +1616,7 @@ PREVIOUS ARC METRICS: {json.dumps(metrics)}
 CURRENT ARC ({arc_order} - {get_arc_profile(active_arc, arc_order)['key']}) BUCKET: {json.dumps(current_arc_bucket)}
 FULL PYTHON ARC OUTCOME (INCLUDING HIDDEN METRICS): {json.dumps(arc_outcome_full)}
 ACTIVE ARC HIDDEN TWISTS (FOR SILENT SCORING ONLY): {active_arc.get('hidden_twists', 'None') if isinstance(active_arc, dict) else 'None'}
+ACTIVE ARC COMBAT/TRAINING INTENSITY PROFILE: {active_arc.get('combat_training_intensity', 'Moderate') if isinstance(active_arc, dict) else 'Moderate'}
 PREVIOUS PLAYER STATE: {json.dumps(player)}
 PREVIOUS ACTIVE SCENE LEDGER: {json.dumps(state.get('active_scene_ledger', DEFAULT_SCENE_LEDGER))}
 PREVIOUS RELATIONSHIPS: {json.dumps(state['relationships'])}
@@ -1632,7 +1633,7 @@ RULES:
   - Keep `"Breathing Mode (50–100m Passive)"` whenever Ben is walking, talking, sitting in class, eating, or relying on passive background awareness/involuntary static, and return to `"Breathing Mode (50–100m Passive)"` once a focused scan or drill ends.
   - Set `"Spotlight Mode (10–20m Selective Focus)"` ONLY when Ben actively narrows his focus into his 10–20m higher-detail sensory mode (to resolve crisp 3D spatial contours, bypass his `-1.0` visual blur, track micro-movements, or focus in combat/drills).
   - Set `"Threading (Awakened)"` only if `quirk_awakened` is true.
-- `spotlight_activated_this_turn`: Boolean (`true` ONLY if Ben actively engaged/used his 10–20m higher-detail `Spotlight Mode (10–20m Selective Focus)` during this scene; `false` if he only stayed in passive background `Breathing Mode (50–100m Passive)` or experienced an involuntary static micro-pulse).
+- `spotlight_activated_this_turn`: Boolean (`true` ONLY if Ben explicitly turns on or actively uses his 10–20m `Spotlight Mode (10–20m Selective Focus)` in his action/dialogue this turn; `false` if he stays in passive `Breathing Mode (50–100m Passive)`, does not explicitly use Spotlight Mode, or only feels an involuntary static pulse).
 - `environment_noise_glare`: Must match one of VALID ENVIRONMENTS based on the current scene's noise and glare.
 - `sensory_strain_change`: Integer delta (-100 to +100). IMPORTANT:
   - If `quirk_awakened` is true, pre-awakening target-density caps no longer matter: sensory cross-talk inside 10–20m is filtered cleanly (`0` headache strain), and progression shifts to smoother Threading control and Arc-Step stamina efficiency.
@@ -1641,11 +1642,11 @@ RULES:
 - `is_resting_or_recovering`: Boolean (`true` if Ben is resting, sleeping, catching his breath, or receiving medical care in this scene; `false` otherwise).
 - `medical_care_present`: Boolean (`true` if Recovery Girl, a nurse, hospital, or proper first aid/medical treatment is actively treating Ben; `false` otherwise).
 - `stamina_status`: Short label summarizing current stamina/condition (e.g., "100% (Fresh)", "75% (Winded)", "40% (Cranial Pressure)").
-- `scenario_intensity`: Must be one of `"none"`, `"low"`, `"moderate"`, or `"intense"`:
-  - `"none"`: Routine dialogue, walking, written exams, normal classroom lectures, meals, or rest (0% intensity bonus; if `Spotlight Mode (10–20m Selective Focus)` is active, Spotlight alone still adds +1.0% + D100 roll; if Spotlight Mode is off, Awakening chance resets to 1.0%).
-  - `"low"`: Light Quirk practice, brief sensory scans/drills, tense standoffs, minor skirmishes, or light physical/mental pressure (+1.0% Awakening gain + D100 roll).
-  - `"moderate"`: Controlled combat or practical exam skirmishes against peer-level opponents or standard 1P/2P/3P villain bots under time pressure; rescuing examinees from standard hazards; or structured, demanding physical/Quirk conditioning drills under U.A. instructors that drain stamina or test Ben's Clean Target Tolerance without life-or-death peril (+2.5% Awakening gain + D100 roll).
-  - `"intense"`: High-stakes, life-or-death emergencies, real villain ambushes (U.S.J., Hosu Nomu/Stain, Forest Camp Vanguard Action Squad, Shie Hassaikai, War Arcs), Zero-Pointer rescues, severe sensory overload, or brutal limit-breaking Quirk regimens where failure means severe injury, capture, or death (+10.0% Awakening gain + D100 roll).
+- `scenario_intensity`: Must match the active scene and the arc's `COMBAT/TRAINING INTENSITY PROFILE` (`"none"`, `"low"`, `"moderate"`, or `"intense"`):
+  - `"none"`: Routine dialogue, walking, written exams, normal classroom lectures, meals, or rest (0% bonus; builds +1.0% only if Spotlight Mode is active; does NOT roll D100).
+  - `"low"`: Light Quirk practice, baseline fitness evaluations, brief sensory scans/drills, or tense non-violent standoffs (+1.0% Awakening buildup if Spotlight Mode is active; does NOT roll D100 unless Ben is injured).
+  - `"moderate"`: Controlled combat or practical exam skirmishes (1P/2P/3P bots, Battle Trials, Cavalry Battle, rescue drills, standard patrols) with moderate injury risk (+2.5% Awakening buildup if Spotlight Mode is active; does NOT roll D100 unless Ben takes an injury).
+  - `"intense"`: Intense, high-stakes combat (real villain ambushes like U.S.J., Stain/Nomu, Vanguard Action Squad, Overhaul, War Arcs; life-or-death Zero-Pointer rescues; or all-out combat vs. Pro Heroes/top rivals) (+10.0% Awakening gain; triggers a D100 Awakening roll ONLY if Spotlight Mode is explicitly active).
 - `villain_points_delta`: Integer villain points earned in this scene during practical exams/evaluations (0 if none).
 - `rescue_events_added`: For Entrance Exam rescues, list of dicts for each distinct rescue Ben performed in this scene (else null or `[]`). Each dict MUST use:
   - `"tier"`: `"MINOR"` (minor assist/warning), `"DEFENSE"` (blocked/deflected an attack on an examinee), `"CRITICAL"` (saved examinee from major/incapacitating hit or rubble), or `"APEX"` (Zero-Pointer / life-saving intervention).
@@ -2059,9 +2060,9 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                 player.setdefault("exam_losses_log", []).append(str(audit["exam_or_loss_note"]))
 
             # Quirk Awakening Progression:
-            # - Every instance in Spotlight Mode (10–20m) stacks +1.0% (plus any intensity/injury bonus) and rolls D100.
-            # - Intensity tiers: low (+1.0%), moderate (+2.5%), intense (+10.0%), severe injury (+20.0%).
+            # - Spotlight Mode (10–20m) stacks +1.0% per turn (plus any intensity/injury bonus) while active.
             # - The moment Spotlight Mode turns off, awakening_chance resets to 1.0% (DEFAULT_AWAKENING_CHANCE).
+            # - D100 Awakening Roll ONLY triggers during intense combat, intense training, or when Ben takes an injury.
             scenario_intensity = str(audit.get("scenario_intensity", "none")).lower().strip()
             if scenario_intensity not in ("none", "low", "moderate", "intense"):
                 scenario_intensity = "intense" if audit.get("intense_event") else "none"
@@ -2074,6 +2075,10 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                 player["health_status"] in ("Severely Injured", "Hospitalized")
                 and prev_health not in ("Severely Injured", "Hospitalized")
             )
+            # Strict 2-Criteria Awakening Roll Gate:
+            # 1) Spotlight Mode MUST be explicitly active (no roll in Breathing Mode).
+            # 2) Scene MUST be intense combat and/or an intense/severe injury (never low/moderate combat or minor injuries).
+            can_roll_awakening = spotlight_active and ((scenario_intensity == "intense") or newly_severely_injured)
 
             if not player.get("quirk_awakened", False) and player["health_status"] != "Deceased":
                 cur_chance = round(float(player.get("awakening_chance", DEFAULT_AWAKENING_CHANCE)), 1)
@@ -2082,10 +2087,10 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
 
                 if newly_severely_injured:
                     intensity_boost = 20.0
-                    reason_parts.append("+20.0% severe injury")
+                    reason_parts.append("+20.0% intense injury")
                 elif scenario_intensity == "intense":
                     intensity_boost = 10.0
-                    reason_parts.append("+10.0% intense scenario")
+                    reason_parts.append("+10.0% intense combat")
                 elif scenario_intensity == "moderate":
                     intensity_boost = 2.5
                     reason_parts.append("+2.5% moderate scenario")
@@ -2097,29 +2102,8 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                     total_boost = 1.0 + intensity_boost
                     reason_parts.insert(0, "+1.0% Spotlight Mode")
                     player["awakening_chance"] = round(min(100.0, cur_chance + total_boost), 1)
-                    aw_res = resolve_awakening_roll(player["awakening_chance"])
-                    if aw_res["awakened"]:
-                        player["quirk_awakened"] = True
-                        player["quirk_stage"] = "Awakened (Threading)"
-                        player["sensory_mode"] = "Threading (Awakened)"
-                        player["sensory_strain"] = 0
-                        extra_blocks += (
-                            f"\n\n> **[QUIRK AWAKENING: THREADING — D100: {aw_res['roll']:.1f} vs {aw_res['target']:.1f}%]** "
-                            "Under pressure, Ben's Bio-Web stops broadcasting an unfiltered wave and weaves "
-                            "insulated bio-electrical filaments—filtering background noise/glare inside 10–20m, locking selectively "
-                            "onto chosen targets, and unlocking **Bio-Electrical Arc-Step**!"
-                        )
-                    else:
-                        extra_blocks += (
-                            f"\n\n> *[Quirk Awakening D100: {aw_res['roll']:.1f} vs {aw_res['target']:.1f}% "
-                            f"— No Awakening ({', '.join(reason_parts)})]*"
-                        )
-                else:
-                    # Spotlight Mode is off: reset stacked chance back to 1.0%
-                    was_above_base = cur_chance > DEFAULT_AWAKENING_CHANCE
-                    if intensity_boost > 0.0:
-                        roll_target = round(min(100.0, DEFAULT_AWAKENING_CHANCE + intensity_boost), 1)
-                        aw_res = resolve_awakening_roll(roll_target)
+                    if can_roll_awakening:
+                        aw_res = resolve_awakening_roll(player["awakening_chance"])
                         if aw_res["awakened"]:
                             player["quirk_awakened"] = True
                             player["quirk_stage"] = "Awakened (Threading)"
@@ -2127,21 +2111,21 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                             player["sensory_strain"] = 0
                             extra_blocks += (
                                 f"\n\n> **[QUIRK AWAKENING: THREADING — D100: {aw_res['roll']:.1f} vs {aw_res['target']:.1f}%]** "
-                                "Under pressure, Ben's Bio-Web stops broadcasting an unfiltered wave and weaves "
+                                "Under extreme pressure, Ben's Bio-Web stops broadcasting an unfiltered wave and weaves "
                                 "insulated bio-electrical filaments—filtering background noise/glare inside 10–20m, locking selectively "
                                 "onto chosen targets, and unlocking **Bio-Electrical Arc-Step**!"
                             )
                         else:
-                            player["awakening_chance"] = DEFAULT_AWAKENING_CHANCE
-                            reset_note = " · Spotlight off: reset to 1.0%" if was_above_base else ""
                             extra_blocks += (
                                 f"\n\n> *[Quirk Awakening D100: {aw_res['roll']:.1f} vs {aw_res['target']:.1f}% "
-                                f"— No Awakening ({', '.join(reason_parts)}{reset_note})]*"
+                                f"— No Awakening ({', '.join(reason_parts)})]*"
                             )
-                    else:
-                        player["awakening_chance"] = DEFAULT_AWAKENING_CHANCE
-                        if was_above_base:
-                            extra_blocks += "\n\n> *[Spotlight Mode turned off — Quirk Awakening chance reset to 1.0%.]*"
+                else:
+                    # Spotlight Mode is off: NEVER roll D100; reset stacked chance back to 1.0%
+                    was_above_base = cur_chance > DEFAULT_AWAKENING_CHANCE
+                    player["awakening_chance"] = DEFAULT_AWAKENING_CHANCE
+                    if was_above_base:
+                        extra_blocks += "\n\n> *[Spotlight Mode turned off — Quirk Awakening chance reset to 1.0%.]*"
 
             if not player.get("quirk_awakened", False) and player["sensory_strain"] >= 75:
                 extra_blocks += (
