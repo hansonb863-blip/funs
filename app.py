@@ -105,11 +105,11 @@ ARC_SYSTEM_PROFILES = {
         "key": "entrance_exam",
         "canon_anchors": (
             "Feb 26 written exam (09:00-10:30); 10:45 Main Auditorium orientation with Present Mic "
-            "(radio-DJ 'Everybody say HEY!' met by dead silence; 10-minute mock urban battle rules; "
+            "(radio-DJ call-and-response intro met by dead silence; 10-minute mock urban battle rules; "
             "1-point, 2-point, and 3-point faux villains; rule against attacking other examinees; "
             "an unrecognized stiff bespectacled examinee standing up to question the 4th villain on the printout "
             "and scolding a muttering green-haired examinee; Present Mic explaining the 0-point arena obstacle "
-            "meant to be avoided and closing with 'PLUS ULTRA!'); 11:30 Battle Center C practical with original "
+            "meant to be avoided before his closing send-off); 11:30 Battle Center C practical with original "
             "examinees only; Early March main-teacher hologram disc."
         ),
         "improv_rules": "Reward creative non-lethal bot disables, crowd protection, and original examinee rivalries; track written_score alongside villain_points and silent rescue_events.",
@@ -360,7 +360,7 @@ CANON_CHARACTER_VOICES = {
     "Hound Dog": "Gruff, fiercely protective, disciplined guidance counselor and Integration homeroom teacher; barks or growls out of frustration when stressed before catching himself and speaking clearly.",
     "Liam Vance": "Practical, mildly sarcastic, perpetually tired UK transfer tinkering in Support Studio coveralls; trades dry, low-energy banter with Ben and stays focused on gear repairs rather than hero drama.",
     "Hana Lindqvist": "Polite, organized, observant Swedish transfer; speaks cleanly and helps Ben keep up with rapid spoken Japanese lectures and hero law briefings (jotting quick written notes when people talk too fast) without hovering.",
-    "Midnight": "Playful, dramatic, teasingly theatrical ('Youthful passion!'), yet sharp and genuinely instructive when teaching hero ethics, public conduct, and law.",
+    "Midnight": "Playful, dramatic, teasingly theatrical, yet sharp and genuinely instructive when teaching hero ethics, public conduct, and law.",
     "Ectoplasm": "Calm, methodical, no-nonsense math instructor; speaks with crisp precision and encourages steady problem-solving under pressure.",
     "Principal Nezu": "Polite, cheerful, razor-sharp intellect with unsettlingly calm tea-sipping composure; frames complex treaties and hero society dynamics clearly.",
     "Thirteen": "Gentle, earnest, safety-first rescue specialist in a spacesuit; speaks clearly and emphasizes disaster readiness and protecting civilians.",
@@ -374,20 +374,20 @@ CANON_CHARACTER_VOICES = {
     "Tenya Iida": "Rigidly formal, loud, earnest; chops the air with stiff hand gestures. Obsessed with rules, punctuality, and his brother Ingenium's legacy.",
     "Ochaco Uraraka": "Warm, upbeat, practical, quietly determined; slips into casual Kansai-flavored warmth when excited. Motivated by helping her parents financially.",
     "Shota Aizawa": "Exhausted, dry, unsentimental, brutally pragmatic; hates wasted time and media flash. Uses 'logical ruses' to test resolve; fiercely protective of students.",
-    "All Might": "Booming, theatrical, reassuring smile ('I am here!') in muscle form; soft-spoken, coughing, humble, and burdened by his failing body as Toshinori.",
-    "Present Mic": "Loud, radio-DJ hype cadence ('YEAHHH!'), English interjections; sharp and observant underneath the showmanship.",
+    "All Might": "Booming, theatrical, reassuring smile in muscle form; soft-spoken, coughing, humble, and burdened by his failing body as Toshinori.",
+    "Present Mic": "Loud, radio-DJ hype cadence with English interjections; sharp and observant underneath the showmanship.",
     "Mina Ashido": "Bubbly, expressive, teasing, energetic; loves gossip, dancing, and hyping up classmates.",
-    "Yuga Aoyama": "Flamboyant, sparkling, dramatic, drops French phrases ('Oui!', 'Mademoiselle'); secretly anxious about fitting in.",
-    "Fumikage Tokoyami": "Brooding, stoic, speaks in poetic/gothic metaphors ('revelry in the dark'); disciplined and fiercely protective of allies.",
-    "Tsuyu Asui": "Calm, blunt, unshakeably composed ('Kero'); says exactly what she thinks without sugarcoating, even in crises.",
+    "Yuga Aoyama": "Flamboyant, sparkling, dramatic, drops French phrases naturally; secretly anxious about fitting in.",
+    "Fumikage Tokoyami": "Brooding, stoic, speaks in poetic/gothic metaphors; disciplined and fiercely protective of allies.",
+    "Tsuyu Asui": "Calm, blunt, unshakeably composed with frog-like speech quirks; says exactly what she thinks without sugarcoating, even in crises.",
     "Momo Yaoyorozu": "Polite, refined, tea-party diction; brilliant strategist who occasionally overthinks or doubts herself early on.",
     "Eijiro Kirishima": "Boisterous, warm, loyal; frames courage and grit as 'manly', respects guts and straightforwardness.",
-    "Denki Kaminari": "Playful, slangy, easily flustered or goofy; turns brain-fried ('Wheeeey...') if he over-discharges.",
+    "Denki Kaminari": "Playful, slangy, easily flustered or goofy; turns brain-fried and vacant if he over-discharges.",
     "Kyoka Jiro": "Dry, sarcastic, tomboyish, music-oriented; easily embarrassed by sincere praise.",
     "Mezo Shoji": "Quiet, stoic, gentle giant; speaks concisely and prioritizes protecting others without drawing attention.",
     "Toru Hagakure": "Cheerful, chatty, expressive through gestures since she's invisible; hates being ignored.",
     "Mashirao Ojiro": "Humble, grounded, traditional martial artist; values hard work and fair play.",
-    "Tomura Shigaraki": "Raspy, scratching his neck when irritated; early-arc gamer-logic petulance ('game over', 'NPCs') evolving into cold, nihilistic conviction.",
+    "Tomura Shigaraki": "Raspy, scratching his neck when irritated; early-arc gamer-logic petulance evolving into cold, nihilistic conviction.",
     "Kurogiri": "Impeccably polite, calm, bartender-like composure; protective caretaker of Shigaraki.",
     "Endeavor": "Gruff, intimidating, curt; obsessed with surpassing All Might early on before slowly confronting his past.",
     "Hawks": "Laid-back, fast-talking, deflective humor masking razor-sharp calculation and exhaustion."
@@ -1452,7 +1452,7 @@ def _filter_voices_for_turn(state, convo):
     ledger = state.get("active_scene_ledger", {})
     haystack = (
         json.dumps(ledger) + " " +
-        " ".join(m.get("content", "") for m in convo[-3:])
+        " ".join(m.get("content", "") for m in convo[-6:])
     ).lower()
     active_voices = {}
     for name, profile in CANON_CHARACTER_VOICES.items():
@@ -1528,7 +1528,7 @@ def _build_live_constraints(state, last_user_action: str = ""):
             )
         else:
             exam_lock = (
-                "\n- Entrance Exam Schedule & Strict Fog-of-War Lock: Written Exam (09:00–10:30) MUST happen FIRST. Next, Present Mic's 10:45 Main Auditorium briefing MUST be played out on-screen with his canon beats—his 'Everybody say HEY!' intro into dead silence, the 10-minute mock urban battle rules, the 1-point/2-point/3-point faux villains and rule against attacking examinees, a stiff bespectacled examinee (do NOT name Iida or Midoriya—Ben does not know them) interrupting about the 4th bot on the printout and scolding a muttering green-haired examinee, Present Mic explaining the 0-point arena obstacle meant to be avoided, and his 'PLUS ULTRA!' send-off—before routing Ben to Battle Center C (11:30) with original examinees ONLY (NEVER Battle Center A or B, NEVER with Midoriya, Bakugo, Uraraka, or Iida). "
+                "\n- Entrance Exam Schedule & Strict Fog-of-War Lock: Written Exam (09:00–10:30) MUST happen FIRST. Next, Present Mic's 10:45 Main Auditorium briefing MUST be played out on-screen with his canon beats—his radio-DJ call-and-response intro into dead silence, the 10-minute mock urban battle rules, the 1-point/2-point/3-point faux villains and rule against attacking examinees, a stiff bespectacled examinee (do NOT name Iida or Midoriya—Ben does not know them) interrupting about the 4th bot on the printout and scolding a muttering green-haired examinee, Present Mic explaining the 0-point arena obstacle meant to be avoided, and his closing send-off—before routing Ben to Battle Center C (11:30) with original examinees ONLY (NEVER Battle Center A or B, NEVER with Midoriya, Bakugo, Uraraka, or Iida). "
                 "ABSOLUTE SPOILER LOCK: NEVER mention, hint at, or imply any hidden scoring system or secondary points (including Rescue Points) before the Early March results hologram."
             )
     else:
@@ -1550,10 +1550,7 @@ def _build_live_constraints(state, last_user_action: str = ""):
         improv_text = _redact_rescue_spoilers(improv_text)
 
     return (
-        f"[LIVE CONSTRAINTS — OBEY STRICTLY]\n"
-        f"- Strict Canon & MHA Source Accuracy Lock: Depict all My Hero Academia canon events, rules, Quirks, dates, locations, character voices, and outcomes accurately as established in the official manga/anime and MHA Fandom Wiki / official databooks. ONLY deviate where Ben's direct choices, actions, or interactions explicitly alter a person or event—NEVER invent unprompted canon changes.\n"
-        f"- Strict Hidden-Info Lock: NEVER reveal, foreshadow, or let NPCs hint at hidden mechanics, secret scoring, unannounced twists, surprise villains, or secret identities before the exact in-arc moment they are revealed in canon.\n"
-        f"- Integration Program Lore Lock: U.A.'s Integration Program is a brand-new pilot program created specifically for this school year; it has NEVER existed or been run before.\n"
+        f"[LIVE CONSTRAINTS]\n"
         f"- Enrollment Status: {status}{status_override}\n"
         f"- Active Arc: [{arc.get('arc_order', arc_order)}] {arc.get('title', gs.get('current_arc_name', ''))} | Track Mode: {arc.get('track_mode', 'SEPARATE')}\n"
         f"- Canon Anchors (Default Timeline): {arc_profile['canon_anchors']}\n"
@@ -1578,8 +1575,8 @@ def _compress_memory_log(provider, api_key, model_name, existing_summary, oldest
     client = _make_client(provider, api_key)
     auditor_model = _get_auditor_model(model_name, provider)
     prompt = (
-        "Merge the existing story summary and the oldest memory log entries into one concise, factual 4–6 sentence summary. "
-        "Preserve all NPC names, promises, injuries, exam results, and direct canon divergences. Output ONLY the summary text.\n\n"
+        "Merge the existing story summary and the oldest memory log entries into one concise, grounded 4–6 sentence summary. "
+        "Preserve all NPC names, relationship dynamics/tension, promises, injuries, exam results, unresolved hooks, and direct canon divergences. Output ONLY the summary text.\n\n"
         f"EXISTING SUMMARY:\n{existing_summary or 'None'}\n\n"
         f"OLDEST MEMORIES TO FOLD IN:\n{json.dumps(oldest_entries)}"
     )
@@ -1826,7 +1823,7 @@ def generate_reply(provider, api_key, model_name, slot_name, state, continue_sce
 
     static_narrator_prompt = """
 You are the Narrator / Game Master for an interactive My Hero Academia RPG.
-Write ONLY the immersive story scene in 2–4 tight, sensory paragraphs (with canon NPC dialogue). Do NOT output JSON, stat blocks, or out-of-character notes—another system handles state tracking separately.
+Write ONLY the immersive story scene—no JSON, stat blocks, or out-of-character notes. Match length to the moment: 2–3 crisp paragraphs for quick exchanges or movement, and 4–7 paragraphs with natural line-by-line dialogue when a canon briefing, confrontation, or quiet character moment needs room to breathe.
 
 GM EXECUTION RULES (CRITICAL):
 1. **Neutral Referee (No Bias For or Against):** Never rig situations in Ben's favor out of narrative mercy, and never artificially punish him just to force a failure. Judge every action objectively based on physics, Quirk mechanics, stamina/sensory strain limits, and NPC intelligence.
@@ -1853,8 +1850,11 @@ GM EXECUTION RULES (CRITICAL):
 9. **Preserve Off-Screen Canon:** Events under `Off-Screen Canon` proceed 100% identically to canon in the background unless Ben is explicitly present and directly intervenes.
 10. **Honor Queued D100 Rolls:** If the player's action includes a `[MECHANICAL CHECK — D100 Roll: ...]` or `[QUIRK AWAKENING CHECK — D100 Roll: ...]` directive, narrate the scene strictly honoring that outcome. Never overturn the roll.
 11. **Play Out Canon Briefings, Speeches & Continuity Beats Faithfully (Never Fast-Forward):**
-  - Whenever Ben is present for a canon orientation, briefing, speech, classroom announcement, or continuity event (e.g., Present Mic's Entrance Exam briefing with the handout question about the 4th faux villain and the scolding of the muttering examinee, the U.A. gate reporters and cafeteria alarm, All Might's Battle Trial intro, Midnight's Sports Festival rules, or the Heights Alliance room tours), **NEVER** summarize or fast-forward past it.
-  - Play the scene out beat-for-beat with canon-accurate rules, terminology, pacing, and each character's authentic voice/mannerisms—while still obeying Fog of War by describing any canon students Ben has not met yet strictly by appearance rather than by name.
+  - Whenever Ben is present for a canon orientation, briefing, speech, classroom announcement, or continuity event (e.g., Present Mic's Entrance Exam briefing with the handout question about the 4th faux villain and the scolding of the muttering examinee, the U.A. gate reporters and cafeteria alarm, All Might's Battle Trial intro, Midnight's Sports Festival rules, or the Heights Alliance room tours), play the scene out beat-for-beat with canon-accurate rules, terminology, pacing, and each character's authentic voice—while obeying Fog of War by describing any canon students Ben has not met yet strictly by appearance rather than by name.
+12. **Prose Craft, Show-Don't-Label & Living World:**
+  - **Show, never label mechanics:** Never print system terms (`Breathing Mode`, `Spotlight Mode`, `Clean Target Tolerance`, `Single-Thread Focus`, relationship numbers, or D100 results) in the story. Render them physically—a faint static prickle along his forearms, distant neon softening without his lenses, a restless knee under a stiff desk, or ambient chatter dropping out when he locks onto a target.
+  - **Bilingual Realism:** Render Japanese dialogue in natural English, but reflect Ben's weak spoken/listening Japanese through pacing—catching fragments of fast banter, missing slang or rapid-fire jokes, leaning on printed handouts, and replying in short, deliberate, overly literal phrasing (contrasted with his immediate ease in English with Present Mic, Liam, or Hana).
+  - **NPC Agency & Ambient Canon:** Let NPCs pursue their own agendas mid-scene—interrupting, misreading Ben's deadpan silence, or reacting naturally to Hound Dog's temper. Weave in light ambient canon overlap (distant blasts from another Ground Beta match, Bakugo yelling down a corridor, morning news playing at Ben's kitchen table) without pulling Ben out of his Integration lane.
 
 STRICT CHARACTER & QUIRK RULES FOR BENJAMIN "BEN" HANSON (SANCTUS):
 1. **Physical & Micro-Mutation Traits:**
