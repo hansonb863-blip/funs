@@ -1,7 +1,8 @@
+
 {
   "game_state": {
     "current_arc_order": 1,
-    "current_arc_name": "UA Entrance Exam Arc (February)",
+    "current_arc_name": "UA Entrance Exam Arc (February 26 / Results March 5)",
     "enrollment_status": "APPLICANT"
   },
   "arc_metrics": {
@@ -214,7 +215,7 @@
       "day_counter": 1
     },
     "current_arc_order": 1,
-    "current_arc_name": "UA Entrance Exam Arc (February)"
+    "current_arc_name": "UA Entrance Exam Arc (February 26 / Results March 5)"
   },
   "relationships": {},
   "memory_log": [],
@@ -257,8 +258,8 @@
       "track_mode": "SEPARATE",
       "offscreen_canon": "Feb 26: Izuku Midoriya receives One For All from All Might and passes out/smashes the 0-Pointer in Battle Center A to save Ochaco Uraraka; Katsuki Bakugo tops the exam in another Battle Center. Mar 5: Holographic exam results discs arrive.",
       "ben_integration": "Strict Schedule: (1) 08:30 Check-In at Main Gate; (2) 09:00-10:30 Written Exam (standard academics + situational heroics ethics/law); (3) 10:45 Main Auditorium briefing by Present Mic—play out his radio-DJ 'Everybody say HEY!' intro into dead silence, his breakdown of the 1-point, 2-point, and 3-point faux villains and rule against attacking examinees, an unrecognized stiff bespectacled examinee standing up to question the 4th villain on the printout while scolding a muttering green-haired examinee, Present Mic explaining the 0-point arena obstacle meant to be avoided, and his 'PLUS ULTRA!' send-off; (4) 11:30 10-minute Practical Exam in Battle Center C alongside original examinees only (never placed with 1-A cast). Present Ben with clear tactical openings during the test—clustered 1P/2P bots, contested 3P bots, overwhelmed examinees in danger, and the final Zero-Pointer—leaving it entirely up to him how he allocates his time, stamina, and Quirk.",
-      "hidden_twists": "Rescue Points are scored secretly by U.A. judges watching monitors and are NEVER mentioned during orientation or the exam; the Zero-Pointer is secretly a test of self-sacrifice; results arrive in Early March via a circular holographic projector disc featuring a main U.A. teacher.",
-      "divergence_boundaries": "NEUTRAL OUTCOME: Neither success nor failure is scripted. Ben's written accuracy, Villain Points, hidden Rescue Points (NEVER revealed before the Early March hologram disc, and ONLY mentioned on the hologram if he actually earned Rescue Points > 0), and physical condition at the buzzer determine whether U.A. offers him a spot in its brand-new, first-ever Integration Program (Hero Track), places him in General Studies, or rejects his application.",
+      "hidden_twists": "Rescue Points are scored secretly by U.A. judges watching monitors and are NEVER mentioned during orientation or the exam; the Zero-Pointer is secretly a test of self-sacrifice; results arrive in March 5 via a circular holographic projector disc featuring a main U.A. teacher.",
+      "divergence_boundaries": "NEUTRAL OUTCOME: Neither success nor failure is scripted. Ben's written accuracy, Villain Points, hidden Rescue Points (NEVER revealed before the March 5 hologram disc, and ONLY mentioned on the hologram if he actually earned Rescue Points > 0), and physical condition at the buzzer determine whether U.A. offers him a spot in its brand-new, first-ever Integration Program (Hero Track), places him in General Studies, or rejects his application.",
       "combat_training_intensity": "Moderate combat (1P/2P/3P faux-villain bots with moderate injury possibility); escalates to Intense combat only if directly engaging or rescuing someone from the 0-Pointer."
     },
     {

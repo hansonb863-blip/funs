@@ -621,7 +621,7 @@ def is_entrance_exam_arc(state: dict) -> bool:
 
 
 def is_exam_results_revealed(state: dict, last_user_action: str = "") -> bool:
-    """True once U.A.'s Early March hologram results disc plays."""
+    """True once U.A.'s March 5 hologram results disc plays."""
     player = state.get("player", {})
     gs = state.get("game_state", {})
     if player.get("exam_results_revealed") or gs.get("enrollment_status", "APPLICANT") != "APPLICANT":
@@ -635,7 +635,7 @@ def is_exam_results_revealed(state: dict, last_user_action: str = "") -> bool:
 
 
 def _redact_rescue_spoilers(text: str) -> str:
-    """Strip explicit 'Rescue Points' mentions from narrator prompts before Early March results."""
+    """Strip explicit 'Rescue Points' mentions from narrator prompts before March 5 results."""
     if not text:
         return text
     return re.sub(r"\brescue\s+points?\b", "unannounced evaluation criteria", text, flags=re.IGNORECASE)
