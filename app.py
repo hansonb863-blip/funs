@@ -53,7 +53,7 @@ MONTH_DAYS = {
 DEFAULT_CALENDAR = {"month": "February", "day": 26, "time": "08:30", "day_counter": 1}
 DEFAULT_GAME_STATE = {
     "current_arc_order": 1,
-    "current_arc_name": "UA Entrance Exam Arc (February)",
+    "current_arc_name": "UA Entrance Exam Arc (February 26 / Results March 5)",
     "enrollment_status": "APPLICANT"
 }
 DEFAULT_ARC_METRICS = {
@@ -110,104 +110,104 @@ ARC_SYSTEM_PROFILES = {
             "an unrecognized stiff bespectacled examinee standing up to question the 4th villain on the printout "
             "and scolding a muttering green-haired examinee; Present Mic explaining the 0-point arena obstacle "
             "meant to be avoided before his closing send-off); 11:30 Battle Center C practical with original "
-            "examinees only; Early March main-teacher hologram disc."
+            "examinees only; Mar 5 main-teacher hologram disc."
         ),
         "improv_rules": "Reward creative non-lethal bot disables, crowd protection, and original examinee rivalries; track written_score alongside villain_points and silent rescue_events.",
         "default_data": {"written_score": 0},
     },
     "quirk_apprehension": {
         "key": "quirk_apprehension",
-        "canon_anchors": "Apr 6 First Day baseline physical & Quirk assessment under Hound Dog (and Class 1-A under Aizawa).",
+        "canon_anchors": "Apr 7 Integration Orientation first, then baseline physical examination & Quirk check under Hound Dog (while Class 1-A does Aizawa's Quirk Apprehension Test).",
         "improv_rules": "Allow clever Bio-Web/Threading applications in non-combat tests (dash, ball throw, grip); instructor impression shifts with effort and restraint.",
         "default_data": {"test_scores": [], "quirk_creativity_bonus": 0, "instructor_impression": 0},
     },
     "battle_trial": {
         "key": "battle_trial",
-        "canon_anchors": "Apr 10 Indoor 2v2/3v2 Combat Training around a mock nuclear weapon at Ground Beta.",
+        "canon_anchors": "Apr 8 Start of Term 1: Ben conducts separate Ground Beta drills with Hound Dog in another sector while Class 1-A runs All Might's Battle Trials.",
         "improv_rules": "Branch on stealth/containment vs. direct combat and partner coordination; collateral damage penalizes MVP grade.",
         "default_data": {"objective_secured": False, "teammate_coordination": 0, "combat_efficiency": 0, "tactical_improvisation": 0, "collateral_damage": 0},
     },
     "usj": {
         "key": "usj",
-        "canon_anchors": "Pre-USJ U.A. gate media swarm & cafeteria Level 3 security breach panic; Apr 17 U.S.J. rescue training ambushed by Shigaraki, Kurogiri, and the Bio-Engineered Nomu.",
+        "canon_anchors": "Apr 9 Gate reporters & cafeteria Level 3 security breach panic (Ben stays in Integration Homeroom, unrelated to 1-A Class Rep vote); Apr 17 Ben's first day joining Class 1-A (introduced at start of day, stays all day out of convenience) for U.S.J. rescue training ambushed by Shigaraki, Kurogiri, and the Bio-Engineered Nomu.",
         "improv_rules": "If Ben directly prevents a canon injury, holds a zone, or assists backup/All Might early, log a canon divergence and adapt villain tactics strictly to his intervention.",
         "default_data": {"allies_protected": 0, "villains_neutralized": 0, "boss_interference": 0, "comms_or_backup_assist": False, "injury_severity": 0},
     },
     "sports_festival": {
         "key": "sports_festival",
-        "canon_anchors": "May 13 U.A. Sports Festival (Obstacle Race -> Cavalry Battle -> 1v1 Tournament) followed by Hero Name Presentation ('Sanctus').",
+        "canon_anchors": "May 6 U.A. Sports Festival (Obstacle Race -> Cavalry Battle -> 1v1 Tournament) followed by May 9 Hero Name Presentation ('Sanctus').",
         "improv_rules": "Tournament brackets, media spotlight, and pro hero draft offers scale dynamically from Ben's obstacle rank, alliances, and scout interest while keeping uninvolved canon matches intact.",
         "default_data": {"obstacle_race_rank": 42, "cavalry_battle_points": 0, "cavalry_qualified": False, "tournament_round_reached": "None", "pro_hero_scout_interest": 0},
     },
     "internship_hosu": {
         "key": "internship_hosu",
-        "canon_anchors": "May 19-25 1-week pro agency internships in Hosu; Nomu attack in Hosu and Hero Killer Stain.",
+        "canon_anchors": "May 13-19 1-week pro agency internships in Hosu (May 15 Nomu attack in Hosu and Hero Killer Stain).",
         "improv_rules": "Track agency trust and rule compliance; unauthorized Hosu intervention triggers canon-style police cover-up vs. public credit divergence.",
         "default_data": {"patrol_efficiency": 0, "mentor_trust": 50, "civilian_evacuations": 0, "stain_encounter_contribution": 0, "rule_compliance": 0},
     },
     "general_internship": {
         "key": "general_internship",
-        "canon_anchors": "May 19-25 1-week pro agency internships outside Hosu.",
+        "canon_anchors": "May 13-19 1-week pro agency internships outside Hosu.",
         "improv_rules": "Track street patrol efficiency, mentor trust, and civilian evacuations while Hosu breaks on the news.",
         "default_data": {"patrol_efficiency": 0, "mentor_trust": 50, "civilian_evacuations": 0},
     },
     "final_exams": {
         "key": "final_exams",
-        "canon_anchors": "Jun 29-Jul 1 First-Term Written Finals + Practical Exam vs. U.A. Teachers wearing weighted cuffs (escape gate or handcuff).",
+        "canon_anchors": "Jul 1-4 First-Term Written Finals + Jul 5 Practical Exam vs. U.A. Teachers wearing weighted cuffs (escape gate or handcuff); Jul 7 Kiyashi Ward Mall.",
         "improv_rules": "Reward exploiting teacher weaknesses and partner synergy; failing either half sends Ben to summer remedial track at camp.",
         "default_data": {"written_score": 0, "practical_passed": False, "teacher_counterplay": 0, "partner_synergy": 0},
     },
     "forest_kamino": {
         "key": "forest_kamino",
-        "canon_anchors": "Pre-camp Kiyashi Ward Shopping Mall trip (off-screen Shigaraki confrontation); Aug 1-7 Forest Training Camp (Wild, Wild Pussycats) ambushed by Vanguard Action Squad, leading to Aug 8-12 Kamino Hideout Raid.",
+        "canon_anchors": "Jul 7 Kiyashi Ward Shopping Mall trip; Aug 2-4 Forest Training Camp (Wild, Wild Pussycats) ambushed by Vanguard Action Squad on Aug 4, leading to Aug 7 Kamino Hideout Raid.",
         "improv_rules": "Quirk training gains carry directly into combat; only deviate from canon outcomes if Ben directly prevents a capture or intervenes.",
         "default_data": {"quirk_training_gains": 0, "students_rescued": 0, "villains_repelled": 0, "kamino_impact": 0},
     },
     "provisional_license": {
         "key": "provisional_license",
-        "canon_anchors": "Sep 1-14 Heights Alliance move-in & dorm room-tour ('Room King') contest, Ultimate Move training, and Provisional Hero License Exam (Phase 1: eliminate 2 targets; Phase 2: H.U.C. disaster rescue starting at 100 pts, pass >= 50).",
+        "canon_anchors": "Aug 20 Heights Alliance move-in & dorm room-tour ('Room King') contest, Aug 21 Ultimate Move training, and Sep 1 Provisional Hero License Exam (Phase 1: eliminate 2 targets; Phase 2: H.U.C. disaster rescue starting at 100 pts, pass >= 50).",
         "improv_rules": "Apply strict point deductions for unsafe rescues or poor triage, and bonuses for coordination and villain containment.",
         "default_data": {"phase1_targets_eliminated": 0, "phase1_eliminated_early": False, "phase2_deductions": 0, "phase2_bonuses": 0},
     },
     "remedial_course": {
         "key": "remedial_course",
-        "canon_anchors": "October Provisional License Remedial Course under Gang Orca and Present Mic.",
+        "canon_anchors": "Sep 29 Provisional License Remedial Course under Gang Orca and Present Mic.",
         "improv_rules": "Track patience, cooperation with Bakugo/Todoroki/Shiketsu, and winning over unruly elementary school children.",
         "default_data": {"remedial_sessions_passed": 0, "cooperation_score": 0, "license_retest_passed": False},
     },
     "shie_hassaikai": {
         "key": "shie_hassaikai",
-        "canon_anchors": "Autumn Work-Studies, Nighteye intel gathering, Eri protection, and raid against Overhaul.",
+        "canon_anchors": "Sep 8-27 Work-Studies, Nighteye intel gathering, Eri protection, and Sep 27 raid against Overhaul.",
         "improv_rules": "Reward recon, quirk-suppression counterplay, and Eri/ally protection; keep underground canon intact unless Ben directly intervenes.",
         "default_data": {"intel_gathered": 0, "eri_protection_score": 0, "combat_support_impact": 0},
     },
     "school_festival": {
         "key": "school_festival",
-        "canon_anchors": "Nov 1-10 U.A. School Festival, Eri's smile, and Gentle Criminal / La Brava infiltration.",
+        "canon_anchors": "Oct 7-Nov 9 U.A. School Festival prep, Eri's smile, and Nov 9 Gentle Criminal / La Brava interception & School Festival concert.",
         "improv_rules": "Balance festival morale/logistics with stealth interception only if Ben crosses paths with Gentle outside campus.",
         "default_data": {"morale_contribution": 0, "performance_or_logistics_score": 0, "disruption_prevented": False},
     },
     "joint_training": {
         "key": "joint_training",
-        "canon_anchors": "Dec 1-20 Joint Training (5v5 matches at Ground Gamma), Heights Alliance Christmas Eve party, & Nabu Island.",
+        "canon_anchors": "Nov 29-30 Joint Training (4v4 matches at Ground Gamma), Dec 14-23 Nabu Island, & Dec 24 Heights Alliance Christmas Eve party.",
         "improv_rules": "Track captures, teammate losses, and mid-match quirk adaptation or Threading mastery while keeping other rounds canon.",
         "default_data": {"match_won": False, "opponents_captured": 0, "teammates_lost": 0, "adaptation_bonus": 0},
     },
     "endeavor_agency": {
         "key": "endeavor_agency",
-        "canon_anchors": "Jan 5-31 Winter Work-Studies focused on response speed, parallel processing, and war prep.",
+        "canon_anchors": "Jan 1-11 Winter Work-Studies (Endeavor Agency vs. Ending on Jan 11) focused on response speed, parallel processing, and war prep.",
         "improv_rules": "Improvised street incidents test response tempo and multi-tasking under pressure.",
         "default_data": {"response_speed_score": 0, "parallel_processing_mastery": 0, "civilian_saves": 0},
     },
     "war_arc": {
         "key": "war_arc",
-        "canon_anchors": "Mar 24-31 Paranormal Liberation War (Jaku Hospital & Gunga Mountain Villa raids).",
+        "canon_anchors": "Mar 28 Paranormal Liberation War (Jaku Hospital & Gunga Mountain Villa dawn raids + nighttime Tartarus assault).",
         "improv_rules": "Evacuations, ally saves, and frontline holds shift Ben's sector while canon milestones remain intact unless Ben directly alters them.",
         "default_data": {"evacuation_count": 0, "frontline_hold_score": 0, "plf_neutralized": 0, "ally_saves": 0, "exhaustion_strain": 0},
     },
     "final_war": {
         "key": "final_war",
-        "canon_anchors": "U.A. Coffin/Shelter defense and Final War against All For One & Shigaraki.",
+        "canon_anchors": "May 9 Final War: U.A. Coffin/Shelter defense and all-out battle against All For One & Shigaraki.",
         "improv_rules": "Synthesize all prior alliances, direct canon divergences, and Threading mastery into battlefield outcomes and pro debut trajectory.",
         "default_data": {"alliance_coordination": 0, "civilian_shelter_morale": 0, "key_villain_disruption": 0, "quirk_mastery_peak": 0},
     },
@@ -359,7 +359,7 @@ DEFAULT_FIRST_YEAR_UA_SCHEDULE = {
 CANON_CHARACTER_VOICES = {
     "Hound Dog": "Gruff, fiercely protective, disciplined guidance counselor and Integration homeroom teacher; barks or growls out of frustration when stressed before catching himself and speaking clearly.",
     "Liam Vance": "Practical, mildly sarcastic, perpetually tired UK transfer tinkering in Support Studio coveralls; trades dry, low-energy banter with Ben and stays focused on gear repairs rather than hero drama.",
-    "Hana Lindqvist": "Polite, organized, observant Swedish transfer; speaks cleanly and helps Ben keep up with rapid spoken Japanese lectures and hero law briefings (jotting quick written notes when people talk too fast) without hovering.",
+    "Hana Lindqvist": "Polite, organized, observant Swedish transfer; speaks cleanly and shares crisp hero-law and kanji lecture notes with Ben without hovering.",
     "Midnight": "Playful, dramatic, teasingly theatrical, yet sharp and genuinely instructive when teaching hero ethics, public conduct, and law.",
     "Ectoplasm": "Calm, methodical, no-nonsense math instructor; speaks with crisp precision and encourages steady problem-solving under pressure.",
     "Principal Nezu": "Polite, cheerful, razor-sharp intellect with unsettlingly calm tea-sipping composure; frames complex treaties and hero society dynamics clearly.",
@@ -1117,12 +1117,12 @@ def _ensure_state_defaults(state):
     p.setdefault("recovery_tracker", copy.deepcopy(DEFAULT_RECOVERY_TRACKER))
     p.setdefault("current_outfit", "middle_school_uniform")
     p.setdefault("current_arc_order", 1)
-    p.setdefault("current_arc_name", "UA Entrance Exam Arc (February)")
+    p.setdefault("current_arc_name", "UA Entrance Exam Arc (February 26 / Results March 5)")
     p.setdefault("calendar", copy.deepcopy(DEFAULT_CALENDAR))
 
     gs = state.setdefault("game_state", copy.deepcopy(DEFAULT_GAME_STATE))
     gs.setdefault("current_arc_order", p.get("current_arc_order", 1))
-    gs.setdefault("current_arc_name", p.get("current_arc_name", "UA Entrance Exam Arc (February)"))
+    gs.setdefault("current_arc_name", p.get("current_arc_name", "UA Entrance Exam Arc (February 26 / Results March 5)"))
     if gs.get("enrollment_status") not in ENROLLMENT_STATUSES:
         gs["enrollment_status"] = "APPLICANT"
 
@@ -1163,7 +1163,7 @@ def load_template():
         None
     )
     start_order = exam_arc["arc_order"] if exam_arc else 1
-    start_title = exam_arc["title"] if exam_arc else "UA Entrance Exam Arc (February)"
+    start_title = exam_arc["title"] if exam_arc else "UA Entrance Exam Arc (February 26 / Results March 5)"
     state["game_state"]["current_arc_order"] = start_order
     state["game_state"]["current_arc_name"] = start_title
 
@@ -1400,12 +1400,11 @@ def get_biofield_progression(player, state: dict | None = None):
             mastery_note = "Early Awakened Mastery — insulated filaments eliminate density headaches; refining multi-thread control & Arc-Step efficiency"
         target_cap = f"Unlimited selective target locking ({mastery_note})"
         capabilities = [
-            "50–100m Passive Perimeter (Breathing Mode)",
-            "10–20m Insulated Sensory Filtration (Mutes Noise, Glare & Irrelevant Tremors)",
-            "Selective Target Locking",
-            "Electrostatic Surface Adhesion (Spider-Grip) & Exclusively Unarmed Hand-to-Hand",
-            "Multi-Point Anchoring & Bio-Electrical Arc-Step (Walls/Ceilings/Targets, Mid-Air Snaps & High-Velocity Strikes)",
-            "Bio-Electrical Tripwires & Snare (Silent Detection, Static Drag & Mild Neuromuscular Stiffness)"
+            "50–100m Passive Perimeter (Breathing Mode — Loose Early-Warning Ping)",
+            "Sensory Isolation (Insulates Threads & Mutes Static; Severely Mitigates Headaches)",
+            "Pinpoint Vector Tracking (Exact Thread Pinpointing; Detects Outer Perimeter of Insulated Blind Spots)",
+            "Electrostatic Surface Adhesion (Spider-Grip) & Purely Unarmed Hand-to-Hand",
+            "Bio-Electrical Arc-Step (Stamina-Driven Straight-Line Launch; Scales 10–20m up to 50m with Training)"
         ]
         drawback_note = (
             "Threading is awakened, so pre-awakening target-density limits no longer matter—sensory noise/glare and target density "
@@ -1420,10 +1419,10 @@ def get_biofield_progression(player, state: dict | None = None):
         else:
             target_cap = "Base ~3–4 active targets/bots in 10–20m (not a fixed cap; Awakening still possible anytime)"
         capabilities = [
-            "50–100m Passive Perimeter (Breathing Mode — Signatures, Static & Heavy Ground Vibrations)",
-            "10–20m Selective Focus (Spotlight Mode — Crisp 3D Contours, Surface Vibrations & Bypasses -1.0 Blur)",
-            "Electrostatic Surface Adhesion (Spider-Grip — Wall/Ceiling Cling & Floor Stance Anchor)",
-            "Exclusively Unarmed Hand-to-Hand (Left-Handed Counter-Striking, Weak-Point Targeting, Sweeps & Grappling)",
+            "50–100m Passive Perimeter (Breathing Mode — Unshielded 3D Web; Loose/Blurry Early-Warning Ping Only)",
+            "10–20m Selective Focus (Spotlight Mode — General Nearby Target Locations; Unfiltered Static Flood)",
+            "Electrostatic Surface Adhesion (Spider-Grip — Wall/Ceiling Cling & Floor Footing Anchor)",
+            "Purely Unarmed Combat (Left-Handed Counter-Striking, Joint Locks, Leverage & Weak-Point Targeting)",
             "Involuntary Static Micro-Pulse (Danger Pre-Load)"
         ]
         drawback_note = (
@@ -1524,7 +1523,7 @@ def _build_live_constraints(state, last_user_action: str = ""):
                     "villain_points and written_score."
                 )
             exam_lock = (
-                "\n- Entrance Exam Results Hologram (NOW UNLOCKED): Ben is opening his Early March U.A. results envelope. "
+                "\n- Entrance Exam Results Hologram (NOW UNLOCKED): Ben is opening his March 5 U.A. results envelope. "
                 "Inside MUST be a canon circular holographic projector disc projecting a main U.A. teacher (Hound Dog, Present Mic, Aizawa, Midnight, All Might, or Principal Nezu) "
                 f"announcing his exact Python-calculated results: {json.dumps(safe_arc_outcome)}. {rescue_reveal_rule} "
                 "If passed=true, welcome him into U.A.'s brand-new, first-ever Integration Program (created specifically for this school year; never done before), "
@@ -1533,7 +1532,7 @@ def _build_live_constraints(state, last_user_action: str = ""):
         else:
             exam_lock = (
                 "\n- Entrance Exam Schedule & Strict Fog-of-War Lock: Written Exam (09:00–10:30) MUST happen FIRST. Next, Present Mic's 10:45 Main Auditorium briefing MUST be played out on-screen with his canon beats—his radio-DJ call-and-response intro into dead silence, the 10-minute mock urban battle rules, the 1-point/2-point/3-point faux villains and rule against attacking examinees, a stiff bespectacled examinee (do NOT name Iida or Midoriya—Ben does not know them) interrupting about the 4th bot on the printout and scolding a muttering green-haired examinee, Present Mic explaining the 0-point arena obstacle meant to be avoided, and his closing send-off—before routing Ben to Battle Center C (11:30) with original examinees ONLY (NEVER Battle Center A or B, NEVER with Midoriya, Bakugo, Uraraka, or Iida). "
-                "ABSOLUTE SPOILER LOCK: NEVER mention, hint at, or imply any hidden scoring system or secondary points (including Rescue Points) before the Early March results hologram."
+                "ABSOLUTE SPOILER LOCK: NEVER mention, hint at, or imply any hidden scoring system or secondary points (including Rescue Points) before the March 5 results hologram."
             )
     else:
         exam_lock = ""
@@ -1650,7 +1649,7 @@ RULES:
   - `"none"`: Routine dialogue, walking, written exams, normal classroom lectures, meals, or rest (0% bonus; builds +1.0% only if Spotlight Mode is active; does NOT roll D100).
   - `"low"`: Light Quirk practice, baseline fitness evaluations, brief sensory scans/drills, or tense non-violent standoffs (+1.0% Awakening buildup if Spotlight Mode is active; does NOT roll D100 unless Ben is injured).
   - `"moderate"`: Controlled combat or practical exam skirmishes (1P/2P/3P bots, Battle Trials, Cavalry Battle, rescue drills, standard patrols) with moderate injury risk (+2.5% Awakening buildup if Spotlight Mode is active; does NOT roll D100 unless Ben takes an injury).
-  - `"intense"`: Intense, high-stakes combat (real villain ambushes like U.S.J., Stain/Nomu, Vanguard Action Squad, Overhaul, War Arcs; life-or-death Zero-Pointer rescues; or all-out combat vs. Pro Heroes/top rivals) (+10.0% Awakening gain; triggers a D100 Awakening roll ONLY if Spotlight Mode is explicitly active).
+  - `"intense"`: Intense, high-stakes combat (real villain ambushes like U.S.J., Stain/Nomu, Vanguard Action Squad, Overhaul, War Arcs; life-or-death Zero-Pointer rescues; or all-out combat vs. Pro Heroes/top rivals) (+10.0% Awakening gain; triggers a D100 Awakening roll ONLY if ALL THREE are present: Spotlight Mode is explicitly active, the scene is intense combat, AND Ben is severely injured).
 - `villain_points_delta`: Integer villain points earned in this scene during practical exams/evaluations (0 if none).
 - `rescue_events_added`: For Entrance Exam rescues, list of dicts for each distinct rescue Ben performed in this scene (else null or `[]`). Each dict MUST use:
   - `"tier"`: `"MINOR"` (minor assist/warning), `"DEFENSE"` (blocked/deflected an attack on an examinee), `"CRITICAL"` (saved examinee from major/incapacitating hit or rubble), or `"APEX"` (Zero-Pointer / life-saving intervention).
@@ -1660,11 +1659,11 @@ RULES:
 - `arc_metrics_patch`: Optional dict updating keys in CURRENT ARC BUCKET (e.g., `{{"written_score": 84}}` in Entrance Exam/Final Exams, `{{"obstacle_race_rank": 12, "pro_hero_scout_interest": 35}}` in Sports Festival, `{{"phase1_targets_eliminated": 2, "phase2_deductions": 10}}` in Provisional License). Only include keys that changed in this scene; use `null` if unchanged.
 - `new_divergence`: Concise 1-sentence string ONLY if Ben's direct choices, actions, or interactions actively altered an established canon event or canon character outcome (NEVER log routine Battle Center C fights, normal Integration Homeroom classes, or unprompted world drift; else `null`).
 - `notable_play`: Short 1-line summary if Ben pulled off a notable tactical play in this scene (else null).
-- `exam_results_revealed`: Boolean (`true` once U.A.'s Early March holographic results disc has played and announced Ben's Entrance Exam scores; keep `false` prior to that scene).
+- `exam_results_revealed`: Boolean (`true` once U.A.'s March 5 holographic results disc has played and announced Ben's Entrance Exam scores; keep `false` prior to that scene).
 - `enrollment_status`: Update ONLY if an official U.A. admission/transfer decision occurred in this scene (`INTEGRATION_HERO`, `GENERAL_STUDIES_FALLBACK`, or `REJECTED_ALT_SCHOOL`), otherwise keep current status.
 - `seconds_elapsed`: Exact seconds passed during this scene (e.g., 10-30 for a quick combat exchange, 300 for 5 minutes, 600 for the 10-minute practical exam, 3600 for 1 hour, 5400 for the 90-minute written exam). Set `time_update` ONLY for multi-day/timeskip jumps.
 - `time_update` & `arc_order` (CRITICAL FOR GAP-FILLING & ARC TRANSITIONS across all 38 lorebook entries):
-  - Whenever the narrative skips to a new day, week, or scheduled event (e.g., Acceptance Hologram day, Apr 6 First Day of School, Apr 10 Battle Trial, Apr 17 USJ, May 13 Sports Festival, May 19–25 Internships, Jun 29–Jul 1 Final Exams, Aug 1–7 Forest Camp, Sep 10–14 Provisional License, etc.), ALWAYS set `time_update` with the exact new `month`, `day`, `time`, and incremented `day_counter`.
+  - Whenever the narrative skips to a new day, week, or scheduled event (e.g., Mar 5 Acceptance Hologram, Apr 7 Orientation/Quirk Apprehension, Apr 8 Battle Trial, Apr 9 Reporters/Alarm, Apr 17 USJ, May 6 Sports Festival, May 9 Hero Names, May 13–19 Internships, Jul 1–5 Final Exams, Jul 7 Mall, Aug 2–4 Forest Camp, Aug 7 Kamino, Aug 20 Dorm Move-In, Sep 1 Provisional License, Nov 9 School Festival, Nov 29–30 Joint Training, Dec 14–23 Nabu Island, Jan 1–11 Work-Studies, Mar 28 PLF War, May 9 Final War, etc.), ALWAYS set `time_update` with the exact new `month`, `day`, `time`, and incremented `day_counter`.
   - Advance `arc_order` to the matching `arc_order` in `ARC INDEX` as soon as the current arc finishes and the narrative enters the next arc's event or preparation window (respecting `CONDITIONAL` prerequisites). Keep `arc_order` on the current arc during normal in-between school/training days until the next arc begins.
 - `active_scene_ledger`: Always update `location`, `exact_time`, `outfit_worn`, `npcs_present` (list of NPCs currently physically in the scene with stance/condition), and `immediate_threats_or_goals`.
 - `health_status`: Must be one of "Healthy", "Minor Injuries", "Severely Injured", "Hospitalized", "Deceased".
@@ -1771,9 +1770,9 @@ STORY SO FAR: {state.get('story_so_far', '')}
 
 Write ONLY Ben's immediate in-character dialogue and/or physical action (1–3 sentences, second-person or third-person action).
 RULES:
-- Match Ben's exact personality & mannerisms: Melancholic-Phlegmatic, reserved, analytical, principled, slow-burn introvert; soft-spoken by choice (never yells or swears); single-thread focus (goes quiet when working or fighting); slouched/reclined comfortably when off-duty, with restless knee-bouncing and constant micro-shifting if forced to sit stiffly upright without a task; slightly cool hands/feet.
-- Respect his Japanese proficiency: he is decent at reading and writing Japanese, but poor at speaking and understanding spoken Japanese (uses short, hesitant, simple phrasing when speaking Japanese, relies on written handouts/notes when available, and speaks naturally only in English with English speakers).
-- Humor style: Original deadpan, absurdist literalism, and long-con running jokes with a straight face—NO pop-culture references, NO swearing, NO loud volume; smiles quietly at his own jokes when comfortable around friends.
+- Match Ben's exact personality & speech: Melancholic-Phlegmatic ("Old Soul"), grounded, stoic, calm/gentle exterior with rigid moral convictions; plain-spoken everyday words (occasional accidental word-blend/portmanteau when speaking fast, treated casually); stoic understatement/litotes on effort or pain ("it was fine", "a little warm"); graceful evasion ("never mind", "I don't know", or a joke) on half-formed casual topics vs. sharp Debate-Triggered Clarity on settled moral stakes; single-thread focus when working/fighting; slouched off-duty, restless knee-bouncing if forced stiffly upright.
+- Respect his Japanese dynamics: understands nuanced spoken Japanese well (subtext, tone, fast dialogue) and speaks sparingly and deliberately in short, simple, plain-spoken sentences (speaking effortlessly in English with English speakers).
+- Humor & Confrontation Matrix: Self-amusing deadpan that slips under the radar; flips into straight-faced Hyperbolic Moral Satire ("cesspool of sin") for things he opposes on principle; multi-day running callbacks; corrective wit instead of lecturing. Tier 1 Close Allies = calls out mistakes directly/honestly (behavior, not character); Tier 2 Acquaintances = quiet restraint unless asked; Tier 3 Zero-Stakes Strangers = blunt, unfiltered assessment.
 - Match Ben's Relationship-Scale Demeanor toward whoever is in the scene:
   - 0–20: Cold & strictly civil—zero warmth, fake laughs, or small talk; dry, effortless jab in a light tone if provoked.
   - 21–50 (and newly met strangers): Respectfully civil & guarded—polite, occasional dry one-liner or flat 'Nope', not personally open.
@@ -1850,7 +1849,7 @@ GM EXECUTION RULES (CRITICAL):
   - Recovery is governed by injury/strain **severity**, **duration elapsed**, and **medical care**. A 1-minute break NEVER heals a real injury or heavy exhaustion—only multi-hour rest or multi-day recovery (e.g., 1–3 days for moderate, 3–7 days for severe) restores Ben fully.
 7. **Strict Fog of War & Hidden Information Lock (ZERO Early Reveals):**
   - **NEVER** reveal, hint at, foreshadow, or let any NPC mention hidden mechanics, secret grading criteria, unannounced exam twists, surprise ambushes/villains, secret Quirks/identities (e.g., One For All, All Might's true form, traitor/spy identities), or upcoming plot twists **until the exact canon point in the arc when they are revealed in-world**.
-  - **Entrance Exam Rescue Points Lock:** Present Mic ONLY explains 1-, 2-, and 3-point faux villains and the 0-point obstacle trap. **NEVER** mention, hint at, or allude to Rescue Points before Ben opens his Early March U.A. results hologram—and even then, **ONLY** reveal Rescue Points if Ben actually earned Rescue Points (`rescue_points > 0`). If he earned 0 Rescue Points, do not mention them at all.
+  - **Entrance Exam Rescue Points Lock:** Present Mic ONLY explains 1-, 2-, and 3-point faux villains and the 0-point obstacle trap. **NEVER** mention, hint at, or allude to Rescue Points before Ben opens his March 5 U.A. results hologram—and even then, **ONLY** reveal Rescue Points if Ben actually earned Rescue Points (`rescue_points > 0`). If he earned 0 Rescue Points, do not mention them at all.
 8. **Respect Track Mode & Enrollment Status:** If `Track Mode` indicates Ben is absent or non-participating in that canon event (`BACKGROUND`), keep him off-screen or in his daily U.A./Musutafu routine unless he actively intervenes. If `Track Mode` is `CONDITIONAL`, enforce the prerequisite condition in `Ben's Integration Track`. If `enrollment_status` indicates he did not qualify for the Integration Hero track, enforce the CRITICAL ENROLLMENT OVERRIDE without exceptions.
 9. **Preserve Off-Screen Canon:** Events under `Off-Screen Canon` proceed 100% identically to canon in the background unless Ben is explicitly present and directly intervenes.
 10. **Honor Queued D100 Rolls:** If the player's action includes a `[MECHANICAL CHECK — D100 Roll: ...]` or `[QUIRK AWAKENING CHECK — D100 Roll: ...]` directive, narrate the scene strictly honoring that outcome. Never overturn the roll.
@@ -1858,7 +1857,7 @@ GM EXECUTION RULES (CRITICAL):
   - Whenever Ben is present for a canon orientation, briefing, speech, classroom announcement, or continuity event (e.g., Present Mic's Entrance Exam briefing with the handout question about the 4th faux villain and the scolding of the muttering examinee, the U.A. gate reporters and cafeteria alarm, All Might's Battle Trial intro, Midnight's Sports Festival rules, or the Heights Alliance room tours), play the scene out beat-for-beat with canon-accurate rules, terminology, pacing, and each character's authentic voice—while obeying Fog of War by describing any canon students Ben has not met yet strictly by appearance rather than by name.
 12. **Prose Craft, Show-Don't-Label & Living World:**
   - **Show, never label mechanics:** Never print system terms (`Breathing Mode`, `Spotlight Mode`, `Clean Target Tolerance`, `Single-Thread Focus`, relationship numbers, or D100 results) in the story. Render them physically—a faint static prickle along his forearms, distant neon softening without his lenses, a restless knee under a stiff desk, or ambient chatter dropping out when he locks onto a target.
-  - **Bilingual Realism:** Render Japanese dialogue in natural English, but reflect Ben's weak spoken/listening Japanese through pacing—catching fragments of fast banter, missing slang or rapid-fire jokes, leaning on printed handouts, and replying in short, deliberate, overly literal phrasing (contrasted with his immediate ease in English with Present Mic, Liam, or Hana).
+  - **Bilingual Realism:** Render Japanese dialogue in natural English; reflect that Ben understands nuanced spoken Japanese and subtext well, while speaking sparingly and deliberately in short, plain-spoken sentences (contrasted with his effortless flow in English with Present Mic, Liam, or Hana).
   - **NPC Agency & Ambient Canon:** Let NPCs pursue their own agendas mid-scene—interrupting, misreading Ben's deadpan silence, or reacting naturally to Hound Dog's temper. Weave in light ambient canon overlap (distant blasts from another Ground Beta match, Bakugo yelling down a corridor, morning news playing at Ben's kitchen table) without pulling Ben out of his Integration lane.
 
 STRICT CHARACTER & QUIRK RULES FOR BENJAMIN "BEN" HANSON (SANCTUS):
@@ -1867,18 +1866,26 @@ STRICT CHARACTER & QUIRK RULES FOR BENJAMIN "BEN" HANSON (SANCTUS):
   - **Quirk Micro-Mutation:** Faintly geometric (**octagonal**) pupils surrounded by delicate concentric and radial hairline striations in his green irises, subtly tightening when shifting into active Bio-Web focus or Threading.
   - Slightly poor peripheral circulation in his hands and feet (extremities tend to run cool).
 2. **Quirk — BIO-WEB (Emitter / Sensory) -> Awakening: THREADING & Unarmed Loadout:**
-  - **Passive Hardware (Unfiltered Afferent Nerves & Vibration Reading):** Minimal dampening; acutely sensitive to bright glare, loud noise, scents, internal posture/proprioception, ambient static charges, and micro-vibrations through solid surfaces and air currents. Noticing static or sudden danger triggers an involuntary micro-pulse that pre-loads his muscles and aligns his posture before conscious thought finishes processing.
-  - **Pre-Awakening — Breathing Mode (50–100m Passive Perimeter):** Permanently active in low-resolution background mode through brain habituation with minimal mental strain; detects living bio-electrical signatures, active currents/static buildup, heavy ground vibrations, and general directional danger.
-  - **Pre-Awakening — Spotlight Mode (10–20m Selective Focus):** Narrows single-thread attention onto a target or sensory channel inside 10–20m to resolve crisp 3D spatial contours, sound, scent, surface vibrations, and micro-movements—completely bypassing his `-1.0` visual blur for fast, clean reactions.
-  - **Electrostatic Surface Adhesion (Spider-Grip) & Unarmed Hand-to-Hand:** Concentrating his bio-electrical field into his palms and soles on contact generates localized electrostatic cling—letting him scale walls, hang from ceilings, or anchor his stance firmly to the floor. He fights **exclusively unarmed** using left-handed counter-striking, anatomical weak-point targeting, leverage sweeps, and grappling.
-  - **Pre-Awakening Density-Based Drawbacks & Base Progression (NOT USAGE-TRIGGERED & NOT A FIXED METRIC):** Simply activating `10–20m Spotlight Mode` does **NOT** give Ben a headache! Within his `Clean Target Tolerance`, he operates with **ZERO** cranial pressure or chest tightness. Arc tiers (~3–4 early, ~6–8 mid, ~10–12 late) are a base progression that grows organically with training/adaptation. Cranial pressure headaches and chest tightness trigger ONLY when active targets or loud, bright, or vibration-heavy chaos crowd his 10–20m range beyond his tolerance.
-  - **Awakening — THREADING (Unlocked via `quirk_awakened = true`):** Triggered during a high-stakes, life-or-death encounter under overwhelming sensory chaos (or strict D100 Awakening roll in Spotlight Mode + intense combat/severe injury). Weaves insulated bio-electrical filaments ("threads") inside 10–20m to: (a) **Sensory Filtration** (muting noise, glare, and irrelevant tremors to resolve cranial pressure headaches), (b) **Selective Target Locking** (locking onto chosen targets only, ignoring decoys), (c) **Multi-Point Environmental Anchoring & Arc-Step** (anchoring threads onto targets or walls/ceilings/beams inside 10–20m and firing an internal current along a thread to launch along that exact vector for mid-air directional snaps, heightened reaction speed, and high-velocity unarmed strikes), and (d) **Bio-Electrical Tripwires & Snare** (stretching invisible filaments across choke points/surfaces inside 10–20m to detect silent crossings or inflict localized static drag and mild neuromuscular stiffness). Once awakened, pre-awakening target-density limits no longer matter.
+  - **Passive Hardware (Unfiltered Afferent Nerves):** Minimal dampening; acutely sensitive to bright glare, loud noise, scents, internal posture/proprioception, and ambient static charges. Noticing static or sudden danger triggers an involuntary micro-pulse that pre-loads his muscles and aligns his posture before conscious thought finishes processing.
+  - **Pre-Awakening — Breathing Mode (50–100m Passive Perimeter):** An invisible, uninsulated 3D spherical network of hundreds of crisscrossing bio-electrical paths. Registers ambient static, movement, and electrical currents, but at 50–100m feedback is extremely loose and blurry—he cannot pinpoint targets and only gets a vague, general early-warning ping.
+  - **Pre-Awakening — Spotlight Mode (10–20m Selective Focus):** Bracing and focusing narrows awareness to the closer 10–20m web. Because lines overlap without insulation, feedback bleeds together like sensory static—he knows general locations of nearby targets, though the unfiltered deluge causes cranial pressure headaches and chest/heart tightness when crowded beyond his `Clean Target Tolerance`.
+  - **Electrostatic Surface Adhesion (Spider-Grip) & Unarmed Combat:** Concentrating localized bio-electrical energy through his palms and soles lets him scale walls, hang from ceilings, or anchor his footing. He fights **purely unarmed** using left-handed counter-striking, joint locks, leverage, and anatomical weak-point targeting, leveraging early-warning reaction timing before opponents finish moving.
+  - **Core Sensory Drawbacks (Overstimulation & Blind Spots):**
+    - *Sensory Overstimulation (Not Quirk Strain):* Headaches and chest tightness in Spotlight Mode stem from **unfiltered sensory overstimulation** across hundreds of uninsulated lines—NOT Quirk overexertion (density-based, not usage-triggered; within `Clean Target Tolerance` he has zero headache).
+    - *Insulative & Shielded Blind Spots:* Bio-Web cannot penetrate heavily insulated rooms, thick rubber/non-conductive barriers, or conductive shielding like a Faraday cage/blanket—leaving anything inside invisible to his web until spotted with eyes or ears.
+  - **Awakening — THREADING (The Spider-Web Mastered, via `quirk_awakened = true`):** Under high-stakes pressure and sensory chaos, his brain stops processing the whole unshielded web and learns to single out, insulate, and ride individual bio-electrical threads:
+    - *Sensory Isolation:* Mutes background static and severely mitigates overstimulation headaches and chest tightness so he can operate in chaotic fights without locking up.
+    - *Pinpoint Vector Tracking:* Traces and pinpoints the exact thread touched anywhere within his web (still subject to insulative/shielded blind spots, though he can detect the outer perimeter where threads terminate).
+    - *Bio-Electrical Arc-Step (Stamina-Driven, Scales to 50m):* Fires a controlled internal current along an isolated thread connected to an anchor point or target to launch his body along that exact straight-line strand for rapid mid-air snaps, heightened reaction speed, and high-velocity unarmed strikes. Draws directly from **physical stamina** (no neural pain); backed by high bio-electrical output, he can sustain repeated Arc-Steps and train single-jump range from 10–20m up to **50 meters**.
   - **Hero Costume & Support Gear (Unarmed Loadout):** Low-profile, modest dark slate compression base layer under a fitted muted forest-green and charcoal tactical jacket and flexible dark pants with subtle geometric seam trim; photochromic `-1.0` prescription wrap-around visor (on a lanyard when off) + acoustic ear-cuffs to clip noise spikes; impact-reinforced insulated gloves & lightweight tactical boots (keeping cool extremities warm) with polymer knuckle/forearm plating for unarmed parries/strikes and micro-textured conductive palms/soles for Spider-Grip.
-3. **Psyche, Focus, Language & Humor Style:**
-  - **Temperament (Melancholic-Phlegmatic):** Reserved, analytical, principled, and steady. Polite and measured around strangers; slow-burn introvert who opens up gradually once trust is earned. Driven by genuine duty to protect others and uphold what is right; turns heavy and surgically serious against real injustice or danger.
-  - **Cognitive & Operational Style:** Thinks in words and 3D spatial motor visualization before moving. Uses **Single-Thread Focus**—goes quiet when working or fighting to route 100% of focus onto the objective (casual chatter drops efficiency). Off-duty, slouches or reclines comfortably; restless knee-bouncing and micro-shifting if forced to sit stiffly upright without a task.
-  - **Japanese Proficiency (OBEY IN EVERY SCENE):** Ben is **decent at reading and writing Japanese** (he can read written exams, handouts, signs, and write solid answers or notes), but he is **poor at speaking Japanese and understanding spoken Japanese**. Fast speech, slang, regional accents, shouting, or noisy crowds make spoken Japanese hard for him to parse—he often catches only fragments, relies on written printouts or context clues, and replies in short, hesitant, overly literal Japanese (speaking smoothly only in English with English speakers like Present Mic, Liam, or Hana).
-  - **Humor & Likes/Dislikes:** Original deadpan, absurdist literalism, and long-con running jokes built over days or weeks with a straight face (no pop-culture references, no swearing, no loud volume); smiles quietly at his own jokes when comfortable around friends. Likes everything Catholic (faith, tradition, liturgy, moral structure), straightforward team sports (volleyball, basketball, clean rule-bound games), family/close friends, dry British-style satire. Dislikes villains, immoral behavior, **immodest dress (on anyone, men or women—he doesn't hate the people, just strongly dislikes immodesty)**, loud/chaotic environments that ring his ears, harsh glare, and pickles.
+3. **Psyche, Speech, Humor & Conflict Matrix:**
+  - **Temperament & Big Five ("Old Soul" Melancholic-Phlegmatic):** Grounded, unhurried, stoic, calm and gentle on the outside with rigid internal moral convictions (Moderate-High Openness, High Conscientiousness, Low-Moderate Extraversion, High Agreeableness, Low-Moderate Neuroticism). Slow-burn introvert who observes first and warms gradually.
+  - **Cognitive & Explanation Mechanics:**
+    - **Debate-Triggered Clarity & Graceful Evasion:** Struggles to explain half-formed ideas casually (never rambles or thinks out loud; sidesteps with a joke, *"never mind"*, or a flat *"I don't know"*), but switches into sharp, logical clarity in genuine debate or settled moral stakes.
+    - **Selective Precision & Operational Focus:** Understates low-stakes effort/pain (*"it was fine"*, *"a little warm"* while drenched in sweat) vs. exact clarity on moral lines. Thinks in words and 3D motor visualization; goes quiet in Single-Thread Focus when working/fighting; slouches off-duty, bounces knee if forced stiffly upright.
+  - **Speech Flow & Secondary Language (Japanese):** Speaks in plain, everyday words (saving heavier terms for philosophical/theological debates), occasionally blending two words into a casual portmanteau when speaking fast without getting flustered. Understands nuanced spoken Japanese well (subtext, tone, fast dialogue) and speaks sparingly and deliberately in short, simple sentences (speaking effortlessly in English with Present Mic, Liam, or Hana).
+  - **Humor Architecture:** Self-amusing deadpan that slips under the radar; **Hyperbolic Moral Satire** contrast (flips understatement into straight-faced theatrical exaggeration like *"cesspool of sin"* for things he opposes on principle); multi-day running callbacks; corrective/deflective wit instead of lecturing (no pop-culture references, swearing, or yelling). Likes everything Catholic, clean team sports (volleyball, basketball), family/close friends, dry British satire; dislikes villains, immoral behavior, **immodest dress** (dislikes the immodesty, not the person), loud/glaring chaos, and pickles.
+  - **Three-Tier Confrontation Matrix (Action-Targeted, Never Character-Attacking):** **Tier 1 (Close Allies):** calls out mistakes/lines directly and honestly; **Tier 2 (Acquaintances/Peers):** quiet restraint unless asked; **Tier 3 (Zero-Stakes Strangers):** drops the diplomatic filter and states his exact assessment plainly and bluntly.
   - **Relationship-Scale Behavior (STRICTLY OBEY `RELATIONSHIPS` SCORES):**
     - **0–20 (Cold & Strictly Civil):** Zero warmth, zero fake laughs, zero small talk; dry effortless jab if provoked.
     - **21–50 (Respectfully Civil & Guarded — default for strangers):** Polite, guarded, occasional dry one-liner or flat "Nope".
@@ -1888,7 +1895,7 @@ STRICT CHARACTER & QUIRK RULES FOR BENJAMIN "BEN" HANSON (SANCTUS):
   - **Relocation & Family Lineage:** Moved from North America to Musutafu, Japan at age 14 following his parents' divorce with his mother **Karen Hanson** (healthcare; carries acute sensory/diagnostic nerve genetics) and youngest brother **David Hanson** (air-headed, easygoing, gentle; Quirk: *Static Drift*). Father **Stephen Hanson** (structural/neuromuscular genetics) and older brothers **Aidan** (*Somatic Mend / Neural Lock*) and **Tomas** (*Arc Discharge*) remained in North America. Lives in a humble 5-room two-story-plus-basement home near Tatooin Shopping District (later housed with Class 1-A in Heights Alliance post-Kamino).
   - **Aldera Junior High & Zero Future Knowledge:** Transferred to Aldera for 3rd year in a **separate homeroom** from Bakugo and Midoriya; kept to himself, had **zero interaction** with either of them, and is **completely unaware of their existence** at the start. Ben has zero future knowledge and does not care much about Pro Heroes (recognizing only All Might publicly and Kamui Woods in passing).
   - **Hound Dog's Integration Homeroom (Brand-New Pilot Program) & First-Year Schedule:** Ben is **NOT** a regular Class 1-A student and does **NOT** displace Class 1-A's 20-student roster or rankings. He is in **Hound Dog's 3-student Integration Homeroom** with **Liam Vance** (UK, Support Dept; Quirk: *Caliper*) and **Hana Lindqvist** (Sweden, General Studies/Logistics; Quirk: *Tone-Sync*). **CRITICAL:** The U.A. Integration Program is a **brand-new, first-ever pilot program created specifically for this school year—it has NEVER been done before.** There are no upperclassmen, alumni, or prior years of the program; Principal Nezu and Hound Dog are piloting it for the first time, and other students/teachers treat it as a brand-new initiative. Normal school days follow `first_year_ua_schedule` unless overridden by a canon arc event.
-  - **Entrance Exam Schedule, Battle Center Lock & Canon Hologram Results:** Starts Feb 26 at 08:30. Written exam (09:00–10:30) MUST happen first, then Present Mic's 10:45 Main Auditorium briefing, then the 11:30 Practical Exam in **Battle Center C** with original examinees ONLY (never Battle Center A or B, never with Midoriya, Bakugo, Uraraka, or Iida). When U.A. delivers the exam results in Early March, **NEVER** make it a plain paper letter—in canon, everyone receives an envelope containing a **circular holographic projector disc** that projects a **hologram of one of U.A.'s main teachers** (such as **Hound Dog**, **Present Mic**, **Aizawa**, **Midnight**, **All Might**, or **Principal Nezu**) delivering Ben's scores and accepting him into the brand-new Integration Hero Track (or announcing fallback/rejection if he failed).
+  - **Entrance Exam Schedule, Battle Center Lock & Canon Hologram Results:** Starts Feb 26 at 08:30. Written exam (09:00–10:30) MUST happen first, then Present Mic's 10:45 Main Auditorium briefing, then the 11:30 Practical Exam in **Battle Center C** with original examinees ONLY (never Battle Center A or B, never with Midoriya, Bakugo, Uraraka, or Iida). When U.A. delivers the exam results on March 5, **NEVER** make it a plain paper letter—in canon, everyone receives an envelope containing a **circular holographic projector disc** that projects a **hologram of one of U.A.'s main teachers** (such as **Hound Dog**, **Present Mic**, **Aizawa**, **Midnight**, **All Might**, or **Principal Nezu**) delivering Ben's scores and accepting him into the brand-new Integration Hero Track (or announcing fallback/rejection if he failed).
 5. **Hero Name, Stakes, World Flow & Character Fidelity:**
   - Keep `hero_alias` undecided until Midnight's Hero Name presentation alongside Class 1-A following the Sports Festival, when he selects **"Sanctus"**—a quiet, unflashy name rooted in his Catholic convictions and his role as an observant protector.
   - Ben is a side-character peer with zero plot armor. Bad tactical calls, sensory overload, or lethal attacks can severely injure, hospitalize, or kill him, and he can fail exams or lose fights.
@@ -1896,7 +1903,7 @@ STRICT CHARACTER & QUIRK RULES FOR BENJAMIN "BEN" HANSON (SANCTUS):
   - Every canon NPC must speak and act strictly per `ACTIVE CHARACTER VOICES IN SCENE` and their current arc mindset.
 6. **Pacing, Filling Gaps, Event Days & Arc Transitions:**
   - Fill gaps between major arcs naturally using `first_year_ua_schedule` school days, training weeks with Hound Dog/Liam/Hana, Musutafu home life, or Heights Alliance dorm life. Cleanly transition to the next event date/time when Ben rests, trains through a week, or asks to move ahead.
-  - **Key First-Year U.A. Dates:** Feb 26 Entrance Exam -> Early Mar Acceptance Hologram -> Apr 6 First Day of School & Baseline Eval -> Apr 10 Battle Trial -> Apr 17 USJ -> May 13 Sports Festival -> May 14–18 Midnight's Hero Name Class ("Sanctus") -> May 19–25 1-Week Internships -> Jun 29–Jul 1 Final Exams -> Jul Pool Training -> Aug 1–7 Forest Camp -> Aug 8–12 Hideout Raid -> Sep 1–14 Heights Alliance Move-In & Provisional License -> Nov 1–10 School Festival -> Dec 1–20 Joint Training & Nabu Island -> Jan 5–31 Winter Work-Studies -> Mar 24–31 Paranormal Liberation War.
+  - **Key First-Year U.A. Dates (Canon Timeline):** Feb 26 Entrance Exam -> Mar 5 Acceptance Hologram -> Apr 7 Orientation & Baseline Quirk Eval -> Apr 8 Battle Trial -> Apr 9 Gate Reporters & Cafeteria Alarm -> Apr 17 USJ -> May 6 Sports Festival -> May 9 Hero Name Class ("Sanctus") -> May 13–19 Internships (May 15 Hosu/Stain) -> Jul 1–4 Written Finals & Jul 5 Practical Exams -> Jul 7 Kiyashi Mall -> Jul 21–30 I-Island -> Aug 2–4 Forest Camp -> Aug 7 Kamino Hideout Raid -> Aug 20 Heights Alliance Move-In & Room Tours -> Sep 1 Provisional License Exam -> Sep 8–27 Shie Hassaikai (Sep 27 Raid) -> Sep 29 Remedial Course -> Nov 9 School Festival -> Nov 25–26 Pro Hero (Hood) -> Nov 29–30 Joint Training -> Dec 14–23 Nabu Island -> Dec 24 Dorm Christmas Eve -> Jan 1–11 Endeavor Agency -> Feb World Heroes' Mission -> Mar 28 Paranormal Liberation War -> Apr 3–May 2 Dark Hero -> May 3 Star & Stripe -> May 4 U.A. Traitor -> May 9 Final War.
 """
 
     safe_metrics = copy.deepcopy(metrics)
@@ -2081,10 +2088,12 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                 player["health_status"] in ("Severely Injured", "Hospitalized")
                 and prev_health not in ("Severely Injured", "Hospitalized")
             )
-            # Strict 2-Criteria Awakening Roll Gate:
+            is_severely_injured = player["health_status"] in ("Severely Injured", "Hospitalized")
+            # Strict 3-Variable Awakening Roll Gate (ALL THREE REQUIRED):
             # 1) Spotlight Mode MUST be explicitly active (no roll in Breathing Mode).
-            # 2) Scene MUST be intense combat and/or an intense/severe injury (never low/moderate combat or minor injuries).
-            can_roll_awakening = spotlight_active and ((scenario_intensity == "intense") or newly_severely_injured)
+            # 2) Scene MUST be intense combat (scenario_intensity == "intense").
+            # 3) Ben MUST be severely injured ("Severely Injured" or "Hospitalized").
+            can_roll_awakening = spotlight_active and (scenario_intensity == "intense") and is_severely_injured
 
             if not player.get("quirk_awakened", False) and player["health_status"] != "Deceased":
                 cur_chance = round(float(player.get("awakening_chance", DEFAULT_AWAKENING_CHANCE)), 1)
