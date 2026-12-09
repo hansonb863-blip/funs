@@ -42,24 +42,23 @@
       "Harsh glare",
       "Pickles"
     ],
-    "quirk": "BIO-WEB — Emitter / Sensory (Awakening: Threading)",
+    "quirk": "BIO-THREADING — Emitter",
     "quirk_mechanics": {
-      "passive_hardware": "Unfiltered Afferent Nerves (Permanent Neural Adaptation): His nervous system runs with minimal dampening, making him acutely sensitive to bright glare, loud noise, scents, internal posture/proprioception, and ambient static charges. Noticing static or sensing sudden danger triggers an involuntary micro-pulse that pre-loads his muscles and aligns his posture before conscious thought finishes processing.",
-      "pre_awakening": {
-        "breathing_mode": "50–100m Passive Perimeter (Unshielded Broadcast): An invisible, uninsulated network of hundreds of crisscrossing, intersecting bio-electrical paths extending outward in 3D like a massive, spherical spider web. Registers ambient static, movement, and electrical currents, but at distance (50–100m) the feedback is extremely loose and blurry—he cannot pinpoint targets and only receives a vague, general early-warning ping.",
-        "spotlight_mode": "10–20m Selective Focus: By bracing and focusing, Ben narrows his awareness to the closer part of his bio-electrical web (10–20m). Because the lines overlap without insulation, all feedback bleeds together like sensory static. He knows general locations of nearby targets, though the unfiltered deluge causes cranial pressure headaches and chest/heart tightness when crowded.",
-        "electrostatic_surface_adhesion": "Spider-Grip: Concentrating localized bio-electrical energy through his palms and soles allows him to scale walls, hang from ceilings, or anchor his footing securely.",
-        "combat_style": "Unarmed: Purely unarmed. Left-handed counter-striking, joint locks, leverage, and anatomical weak-point targeting, leveraging his early-warning reaction timing before the opponent can complete their movement.",
-        "drawbacks": {
-          "sensory_overstimulation": "Not Quirk Strain: The cranial pressure headaches and chest/heart tightness in Spotlight Mode are NOT caused by Quirk overexertion—they are a direct result of unfiltered sensory overstimulation from hundreds of uninsulated lines flooding his nerves at once (density-based, not usage-triggered).",
-          "insulative_and_shielded_blind_spots": "Because Bio-Web relies on bio-electrical propagation, it cannot penetrate heavily insulated rooms, thick rubber/non-conductive barriers, or conductive shielding like a Faraday cage/blanket—leaving anything inside invisible to his web until he spots it with his eyes or ears."
-        }
+      "core_mechanism": "Ben projects invisible, high-potential electrostatic field lines from his fingertips and sharp extremities onto solid surfaces within range (~10–20m baseline, extendable toward ~50m with focused output and training). There is NO physical silk, NO passive radar, and NO random Quirk Awakening—every advancement comes strictly from training, control, and creative physical application.",
+      "three_base_moves": {
+        "1_webbing_sensory_tripwires_and_triangulation": "Mechanic: Ben casts fragile, invisible electrostatic filaments across surfaces and junction points to form an interconnected spatial web. Function: Every active strand acts as a single-use tripwire. When a solid object crosses a strand, that specific line grounds out and breaks, sending an immediate electrical/capacitance ripple across the connected lattice (1->2->4->8) for a real-time geometric readout of an intruder's position, trajectory, and speed. Drawback: Maintaining too many uninsulated strands at once dumps raw, competing feedback into his central nervous system, causing cranial pressure headaches and chest tightness; progression requires mental node-isolation to filter background noise.",
+        "2_arc_step_single_use_polarity_propulsion": "Mechanic: Ben dumps a bio-electrical charge surge down an intact thread to rapidly accelerate his body along that exact vector. Function: Operates in two directions—Pull (Attraction): switching to opposite polarity to slingshot himself rapidly toward an anchor point or tagged target; Push (Repulsion): flipping to matching polarity at close range to violently kick himself backward off a wall or opponent, breaking grapples or aborting bad exchanges. Drawback: Triggering either a Pull or a Push discharges and consumes that specific thread; once used, the line is spent and must be re-established before he can travel that path again.",
+        "3_grounding_surface_anchored_vibration_reading": "Mechanic: Ben directs and anchors specific bio-electrical threads directly into the ground or floor surfaces. Function: Mechanical micro-vibrations from footsteps and impacts transfer through the surface anchors into his electrostatic lines, allowing him to gauge approximate weight, gait, and mass alongside movement. Drawback: Ground anchors pick up ambient environmental rumble (wind, settling concrete, distant traffic), rapidly accelerating sensory overstimulation and headaches if left open without filtering."
       },
-      "awakening_threading": {
-        "means_of_awakening": "The Spider-Web Mastered: Pushed to critical limits under high-stakes pressure and overwhelming sensory chaos, Ben's brain stops trying to process the entire unshielded web and learns to single out, insulate, and ride individual bio-electrical threads.",
-        "sensory_isolation": "Mitigates Overstimulation Headaches: Because pressure headaches stem from raw sensory overstimulation rather than Quirk strain, isolating specific threads and muting background static severely mitigates those headaches and chest tightness—allowing him to operate in chaotic fights without locking up.",
-        "pinpoint_vector_tracking": "Traces and pinpoints the exact thread touched anywhere within his web (still subject to insulative/shielded blind spots, though he can detect the outer perimeter of an insulated barrier where his threads terminate).",
-        "bio_electrical_arc_step": "Stamina-Driven, Scales to 50m: Isolates a single bio-electrical thread connected to an anchor point or target and fires a controlled internal current along that exact vector to launch his body along that straight-line strand—enabling rapid mid-air snaps across the web, heightened reaction speed, and high-velocity unarmed strikes. Draws directly from physical stamina rather than causing neural pain; backed by his high bio-electrical output, he can sustain repeated Arc-Steps for extended engagements, and with focused training can extend single-jump Arc-Step range from 10–20m up to 50 meters."
+      "learned_hybrid_applications": {
+        "static_adhesion_wall_clinging": "Learned Hybrid of Grounding + Arc Step (developed through pre-U.A. experimentation): Combines Grounding's surface-anchoring with Arc Step's opposite-polarity attraction at zero distance. Maintaining a continuous localized charge through his palms and soles allows him to climb walls, hang from ceilings, and hold inverted footing. Limits: Active energy drain (not a passive biological mutation), steadily taxes stamina and focus, requires conductive contact points in gloves/boots, and fails on heavily insulated surfaces.",
+        "reverse_cobweb_slingshot": "Learned Multi-Thread Arc Step (MUST BE TRAINED UP TO): Inspired by cobweb spiders that load tension onto anchor lines to launch prey, Ben applies the principle in reverse to launch himself. Given setup time, he anchors two or more high-tension threads to converging structural points and discharges their attraction simultaneously, compounding his acceleration to slingshot his frame faster and harder than a single thread allows—turning his body into a high-momentum kinetic strike. Limits: Requires deliberate multi-anchor setup time, consumes all linked lines on launch, and demands strict recoil management on impact."
+      },
+      "hard_limits_and_counterplay": {
+        "baseline_vulnerability": "Without active threads cast in his environment, Ben fights purely at ordinary human strength, speed, and durability.",
+        "insulative_and_shielded_blind_spots": "Threads and static adhesion cannot anchor to or propagate through heavy rubberized insulation, thick non-conductive barriers, or Faraday shielding.",
+        "charge_dissipation": "Electrostatic tags placed on moving targets naturally bleed into the ground within seconds unless actively maintained.",
+        "newtons_third_law_recoil": "High-velocity Arc Step and Reverse Cobweb Slingshot impacts transfer heavy kinetic force back into Ben, requiring specialized support gear to absorb shock."
       }
     },
     "psychology": "Melancholic-Phlegmatic ('Old Soul' Disposition): Grounded, unhurried, and stoic, pairing rigid internal moral convictions with a calm, gentle, and approachable exterior. Big Five: Moderate-High Openness (philosophical/moral depth, dry irony, low sensation-seeking), High Conscientiousness (principled, deliberate, refuses to speak carelessly on serious topics), Low-Moderate Extraversion (reserved, slow-to-warm, low drive for small talk), High Agreeableness (diplomatic, patient, separates firmness of belief from gentleness of tone), Low-Moderate Neuroticism (stoic, slow to anger, channels irritation into dry wit or quiet withdrawal). Cognitive & Explanation Mechanics: Debate-Triggered Clarity (struggles to explain half-formed intuitive ideas casually—never rambles—but switches into sharp, logical clarity in genuine debate or settled moral stakes); High Epistemic Certainty Threshold (sidesteps unsettled questions with a joke, 'never mind', or flat 'I don't know'); Selective Precision Calibration (low-resolution understatement on low-stakes topics vs. exact, uncompromising clarity on high-stakes moral/principle topics). Humor Architecture: Self-amusing deadpan that slips under the radar; Hyperbolic Moral Satire contrast (switches from understatement to straight-faced theatrical exaggeration like 'cesspool of sin' for things he opposes on principle); multi-day running callbacks; corrective/deflective wit instead of lecturing. Three-Tier Confrontation Matrix (Action-Targeted, Never Character-Attacking): Tier 1 Close Allies (calls out mistakes/lines directly and honestly because the bond matters); Tier 2 Acquaintances/Peers (quiet restraint—no unsolicited criticism, honest if asked); Tier 3 Zero-Stakes Strangers (drops diplomatic filter entirely and states exact assessment plainly and bluntly).",
@@ -182,19 +181,17 @@
       "summer_uniform": "U.A. High summer uniform: short-sleeved white dress shirt, dark green tie, dark teal trousers, and prescription lenses (-1.0) (no blazer).",
       "pe_uniform": "U.A. High Gym/P.E. uniform: dark blue tracksuit with thick white stripes forming 'UA' across the chest and white-striped track pants (worn for fitness evaluations, Sports Festival, and physical drills).",
       "swimwear": "U.A. High regulation dark navy swim jammers (worn for pool endurance training).",
-      "hero_costume": "Unarmed Loadout — Suit: Low-profile, modest dark slate compression base layer beneath a fitted muted forest-green and charcoal tactical jacket and flexible dark pants with subtle geometric seam trim. Photochromic Prescription Visor & Acoustic Ear-Cuffs: Light-tinting -1.0 prescription wrap-around lenses (worn on a lanyard when off) to cut harsh glare, paired with low-profile earpieces that clip high-decibel noise spikes. Impact-Reinforced Insulated Gloves & Tactical Boots: Thin, insulated gloves and supportive lightweight boots to keep his cool extremities warm and responsive, reinforced with polymer knuckle/forearm plating for unarmed parries and strikes plus micro-textured conductive palms/soles for electrostatic wall-grip.",
+      "hero_costume": "Suit: Dark forest-green and charcoal tactical jacket over a compression base layer, reinforced dark tactical cargo pants, and an acoustic ear-cuff to help regulate auditory/sensory strain (paired with his -1.0 prescription lenses). Conductive & Impact Gear: Polymer-reinforced black tactical gloves, forearm plating, and heavy-duty boots engineered with conductive contact points (allowing electrostatic threads and wall-adhesion to pass through) and shock-absorbing padding to prevent bone fractures during high-velocity Arc Step impacts.",
       "casual": "Modest layered flannel or jacket over a plain crew tee, straight-leg work jeans, worn leather boots, and prescription lenses (-1.0).",
       "formal": "Tailored dark wool suit or navy dress shirt and dark slacks.",
       "lounging": "Soft cotton sweatpants, loose athletic hoodie, and thick wool socks."
     },
-    "quirk_stage": "Pre-Awakening (Bio-Web)",
-    "sensory_mode": "Breathing Mode (50–100m Passive)",
+    "quirk_stage": "Baseline (Bio-Threading: ~10–20m)",
+    "sensory_mode": "Unthreaded (Ordinary Human Baseline)",
     "sensory_strain": 0,
     "stamina": 100,
     "environment_noise_glare": "Mild / Normal",
     "wearing_lenses": true,
-    "quirk_awakened": false,
-    "awakening_chance": 1,
     "exam_results_revealed": false,
     "health_status": "Healthy",
     "injuries": [],
@@ -215,7 +212,9 @@
       "day_counter": 1
     },
     "current_arc_order": 1,
-    "current_arc_name": "UA Entrance Exam Arc (February 26 / Results March 5)"
+    "current_arc_name": "UA Entrance Exam Arc (February 26 / Results March 5)",
+    "quirk_training_mastery": 0,
+    "reverse_cobweb_slingshot_unlocked": false
   },
   "relationships": {},
   "memory_log": [],
@@ -603,7 +602,7 @@
       "offscreen_canon": "Heroes split the PLF across Coffin in the Sky, Gunga, Kamino, and Okuto Island, culminating in the final defeats of All For One and Shigaraki.",
       "ben_integration": "Ben deploys to the Gunga Mountain Villa Front alongside U.A. classmates and Pro Heroes.",
       "hidden_twists": "Operation Troy's divided-battlefield warp trap using Monoma's Copy of Warp Gate, All For One's Rewind drug, Kurogiri awakening as Oboro Shirakumo, and Midoriya transferring One For All's vestiges to defeat Shigaraki.",
-      "divergence_boundaries": "Ben's combat, injuries, and potential Quirk Awakening under battlefield pressure are open-ended without overriding the canon defeats of All For One and Shigaraki.",
+      "divergence_boundaries": "Ben's combat, injuries, and high-stakes Bio-Threading execution under battlefield pressure are open-ended without overriding the canon defeats of All For One and Shigaraki.",
       "combat_training_intensity": "Intense combat (Final War across Japan; extreme injury possibility)."
     },
     {

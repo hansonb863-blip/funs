@@ -79,7 +79,6 @@ DEFAULT_RECOVERY_TRACKER = {
     "medical_care": False,
     "last_roll_note": ""
 }
-DEFAULT_AWAKENING_CHANCE = 1.0
 
 BASE_POINTS = {
     "MINOR": 4,
@@ -118,7 +117,7 @@ ARC_SYSTEM_PROFILES = {
     "quirk_apprehension": {
         "key": "quirk_apprehension",
         "canon_anchors": "Apr 7 Integration Orientation first, then baseline physical examination & Quirk check under Hound Dog (while Class 1-A does Aizawa's Quirk Apprehension Test).",
-        "improv_rules": "Allow clever Bio-Web/Threading applications in non-combat tests (dash, ball throw, grip); instructor impression shifts with effort and restraint.",
+        "improv_rules": "Allow clever Bio-Threading applications (Webbing, Arc Step, Grounding, Static Adhesion) in non-combat tests (dash, ball throw, grip); instructor impression shifts with effort and restraint.",
         "default_data": {"test_scores": [], "quirk_creativity_bonus": 0, "instructor_impression": 0},
     },
     "battle_trial": {
@@ -233,9 +232,10 @@ ENROLLMENT_STATUSES = [
 ]
 
 SENSORY_MODE_OPTIONS = [
-    "Breathing Mode (50–100m Passive)",
-    "Spotlight Mode (10–20m Selective Focus)",
-    "Threading (Awakened)"
+    "Unthreaded (Ordinary Human Baseline)",
+    "Webbing (Spatial Tripwire Lattice)",
+    "Grounding (Surface Vibration Anchors)",
+    "Active Multi-Thread (Webbing + Grounding + Arc Step)"
 ]
 
 SENSORY_ENVIRONMENT_OPTIONS = [
@@ -883,9 +883,9 @@ def roll_ben_aspects(user_action: str, state: dict) -> dict:
     # 2. Strategy & Planning D100 (Tactical mind bonus -> easier target)
     strain = int(player.get("sensory_strain", 0))
     stamina = int(player.get("stamina", 100))
-    awakened = bool(player.get("quirk_awakened", False))
+    mastery = int(player.get("quirk_training_mastery", 0))
 
-    strat_target = 30 + (10 if strain >= 50 else 0) - (10 if awakened else 0)
+    strat_target = 30 + (10 if strain >= 50 else 0) - (5 if mastery >= 40 else 0) - (5 if mastery >= 75 else 0)
     strat_target = max(15, min(65, strat_target))
     strat_roll = random.randint(1, 100)
     if strat_roll >= 75:
@@ -896,7 +896,7 @@ def roll_ben_aspects(user_action: str, state: dict) -> dict:
         strat_tier = "FLAWED_READ (Overthinks a detail or misses an unexpected variable)"
 
     # 3. Tactics / Execution D100 (Physical & Quirk execution)
-    exec_target = 45 + (15 if stamina < 40 else 0) + (15 if strain >= 60 else 0) - (10 if awakened else 0)
+    exec_target = 45 + (15 if stamina < 40 else 0) + (15 if strain >= 60 else 0) - (5 if mastery >= 40 else 0) - (5 if mastery >= 75 else 0)
     exec_target = max(20, min(85, exec_target))
     exec_roll = random.randint(1, 100)
     if exec_roll >= 80:
@@ -1062,13 +1062,6 @@ def resolve_action_roll(
     return {"roll": roll, "target": target, "outcome": outcome}
 
 
-def resolve_awakening_roll(chance_pct: float) -> dict:
-    """Roll-under D100 check (to 0.1% precision) for Bio-Web -> Threading awakening."""
-    target = round(max(0.1, min(100.0, float(chance_pct))), 1)
-    roll = round(random.randint(1, 1000) / 10.0, 1)
-    return {"roll": roll, "target": target, "awakened": roll <= target}
-
-
 def _make_snapshot(state):
     return copy.deepcopy({k: v for k, v in state.items() if k != "lorebook"})
 
@@ -1094,21 +1087,21 @@ def _ensure_state_defaults(state):
     p.setdefault("planned_hero_alias", "Sanctus")
     p.setdefault("middle_school", "Aldera Junior High (transferred for 3rd year; separate class from Bakugo and Midoriya)")
     p.setdefault("first_year_ua_schedule", copy.deepcopy(DEFAULT_FIRST_YEAR_UA_SCHEDULE))
-    p["quirk"] = "Bio-Web (Emitter / Sensory) -> Threading"
-    if "Bio-Field" in str(p.get("quirk_stage", "")):
-        p["quirk_stage"] = p["quirk_stage"].replace("Bio-Field", "Bio-Web")
-    p.setdefault("quirk_stage", "Pre-Awakening (Bio-Web)")
-    if p.get("sensory_mode") == "Breathing Mode (50-100m Passive)":
+    p["quirk"] = "BIO-THREADING — Emitter"
+    p.pop("quirk_awakened", None)
+    p.pop("awakening_chance", None)
+    if "Bio-Web" in str(p.get("quirk_stage", "")) or "Bio-Field" in str(p.get("quirk_stage", "")) or "Awakened" in str(p.get("quirk_stage", "")):
+        p["quirk_stage"] = "Baseline (Bio-Threading: ~10–20m)"
+    p.setdefault("quirk_stage", "Baseline (Bio-Threading: ~10–20m)")
+    if p.get("sensory_mode") not in SENSORY_MODE_OPTIONS:
         p["sensory_mode"] = SENSORY_MODE_OPTIONS[0]
-    elif p.get("sensory_mode") == "Spotlight Mode (10-20m Selective Focus)":
-        p["sensory_mode"] = SENSORY_MODE_OPTIONS[1]
     p.setdefault("sensory_mode", SENSORY_MODE_OPTIONS[0])
     p.setdefault("sensory_strain", 0)
     p.setdefault("stamina", 100)
     p.setdefault("environment_noise_glare", SENSORY_ENVIRONMENT_OPTIONS[1])
     p.setdefault("wearing_lenses", True)
-    p.setdefault("quirk_awakened", False)
-    p["awakening_chance"] = round(float(p.get("awakening_chance", DEFAULT_AWAKENING_CHANCE)), 1)
+    p["quirk_training_mastery"] = max(0, min(100, int(p.get("quirk_training_mastery", 0))))
+    p["reverse_cobweb_slingshot_unlocked"] = bool(p.get("reverse_cobweb_slingshot_unlocked", False))
     p.setdefault("exam_results_revealed", False)
     p.setdefault("scene_location", "U.A. High — Main Gate (Written Exam Check-In)")
     p.setdefault("health_status", "Healthy")
@@ -1171,15 +1164,15 @@ def load_template():
     p["age"] = 15
     p["hero_alias"] = "Undecided (chosen alongside Class 1-A during the Hero Name Presentation following the U.A. Sports Festival)"
     p["planned_hero_alias"] = "Sanctus"
-    p["quirk"] = "Bio-Web (Emitter / Sensory) -> Threading"
-    p["quirk_stage"] = "Pre-Awakening (Bio-Web)"
+    p["quirk"] = "BIO-THREADING — Emitter"
+    p["quirk_stage"] = "Baseline (Bio-Threading: ~10–20m)"
     p["sensory_mode"] = SENSORY_MODE_OPTIONS[0]
     p["sensory_strain"] = 0
     p["stamina"] = 100
     p["environment_noise_glare"] = SENSORY_ENVIRONMENT_OPTIONS[1]
     p["wearing_lenses"] = True
-    p["quirk_awakened"] = False
-    p["awakening_chance"] = DEFAULT_AWAKENING_CHANCE
+    p["quirk_training_mastery"] = 0
+    p["reverse_cobweb_slingshot_unlocked"] = False
     p["exam_results_revealed"] = False
     p["scene_location"] = "U.A. High — Main Gate (Written Exam Check-In)"
     p["health_status"] = "Healthy"
@@ -1203,7 +1196,7 @@ def opening_message(state):
             f"Welcome to **{player['current_arc_name']}**, {player['nickname']}. "
             "You arrive at U.A. High's towering main gates in your black Aldera middle school uniform and `-1.0` prescription lenses, "
             "the cool February air leaving your hands and feet slightly chilly as examinees file past toward check-in. "
-            "Your Bio-Web hums quietly in passive Breathing Mode, registering the scattered static and steady movement of the crowd around you. "
+            "Your hands are unthreaded at your sides as you take in the scattered chatter and steady movement of the crowd around you. "
             "The **written exam runs from 09:00 to 10:30** first, followed by **Present Mic's auditorium briefing at 10:45** before the practical test. "
             "What do you do?"
         ),
@@ -1259,7 +1252,6 @@ def activate_slot(slot_name):
     st.session_state.pending_slot = None
     st.session_state.pending_update = False
     st.session_state.pending_roll_directive = None
-    st.session_state.last_awakening_roll = None
     st.session_state.undo_history = []
     st.session_state.redo_history = []
 
@@ -1277,7 +1269,6 @@ def reset_slot(slot_name):
     st.session_state.pending_play_for_me = False
     st.session_state.pending_update = False
     st.session_state.pending_roll_directive = None
-    st.session_state.last_awakening_roll = None
     st.session_state.undo_history = []
     st.session_state.redo_history = []
 
@@ -1289,8 +1280,8 @@ def sync_slot_with_template(slot_name, current_state, messages):
 
     progress_keys = [
         "age", "hero_alias", "quirk_stage", "sensory_mode", "sensory_strain",
-        "stamina", "environment_noise_glare", "wearing_lenses", "quirk_awakened",
-        "awakening_chance", "exam_results_revealed", "scene_location", "health_status",
+        "stamina", "environment_noise_glare", "wearing_lenses", "quirk_training_mastery",
+        "reverse_cobweb_slingshot_unlocked", "exam_results_revealed", "scene_location", "health_status",
         "injuries", "exam_losses_log", "recovery_tracker", "current_outfit",
         "current_arc_order", "current_arc_name", "calendar"
     ]
@@ -1375,62 +1366,37 @@ def _advance_calendar(cal, minutes_elapsed):
 
 
 def get_biofield_progression(player, state: dict | None = None):
-    awakened = player.get("quirk_awakened", False)
-    arc_order = int(player.get("current_arc_order", 1))
-    arc_title = str(player.get("current_arc_name", "")).lower()
-    if state:
-        arc = get_active_arc(state, arc_order)
-        if arc and arc.get("title"):
-            arc_title = str(arc["title"]).lower()
+    mastery = max(0, min(100, int(player.get("quirk_training_mastery", 0))))
+    slingshot_unlocked = bool(player.get("reverse_cobweb_slingshot_unlocked", False))
 
-    is_late_war = any(k in arc_title for k in ("paranormal liberation", "war", "final", "dark hero", "coffin"))
-    is_mid_plus = any(k in arc_title for k in (
-        "internship", "hosu", "stain", "final exam", "forest", "kamino",
-        "provisional", "license", "shie hassaikai", "school festival",
-        "joint training", "endeavor"
-    ))
-
-    if awakened:
-        player["quirk_stage"] = "Awakened (Threading)"
-        if is_late_war:
-            mastery_note = "Seasoned Awakened Mastery — effortless multi-target threading & low-cost Arc-Step bursts"
-        elif is_mid_plus:
-            mastery_note = "Developing Awakened Mastery — smoother filament routing & cleaner Arc-Step control"
-        else:
-            mastery_note = "Early Awakened Mastery — insulated filaments eliminate density headaches; refining multi-thread control & Arc-Step efficiency"
-        target_cap = f"Unlimited selective target locking ({mastery_note})"
-        capabilities = [
-            "50–100m Passive Perimeter (Breathing Mode — Loose Early-Warning Ping)",
-            "Sensory Isolation (Insulates Threads & Mutes Static; Severely Mitigates Headaches)",
-            "Pinpoint Vector Tracking (Exact Thread Pinpointing; Detects Outer Perimeter of Insulated Blind Spots)",
-            "Electrostatic Surface Adhesion (Spider-Grip) & Purely Unarmed Hand-to-Hand",
-            "Bio-Electrical Arc-Step (Stamina-Driven Straight-Line Launch; Scales 10–20m up to 50m with Training)"
-        ]
-        drawback_note = (
-            "Threading is awakened, so pre-awakening target-density limits no longer matter—sensory noise/glare and target density "
-            "are filtered cleanly inside 10–20m. Progression now simply improves his control over Threading and Arc-Step stamina efficiency."
-        )
+    if mastery >= 75:
+        player["quirk_stage"] = "Advanced Node Isolation (Bio-Threading: ~35–50m)"
+        range_cap = "~35–50m focused cast range; high-density mental node-isolation filters background noise cleanly"
+    elif mastery >= 35:
+        player["quirk_stage"] = "Developing Control (Bio-Threading: ~20–35m)"
+        range_cap = "~20–35m focused cast range; improving node-isolation & cleaner Arc Step transitions"
     else:
-        player["quirk_stage"] = "Pre-Awakening (Bio-Web)"
-        if is_late_war:
-            target_cap = "Base ~10–12 active targets/bots in 10–20m (not a fixed cap; Awakening still possible anytime)"
-        elif is_mid_plus:
-            target_cap = "Base ~6–8 active targets/bots in 10–20m (not a fixed cap; Awakening still possible anytime)"
-        else:
-            target_cap = "Base ~3–4 active targets/bots in 10–20m (not a fixed cap; Awakening still possible anytime)"
-        capabilities = [
-            "50–100m Passive Perimeter (Breathing Mode — Unshielded 3D Web; Loose/Blurry Early-Warning Ping Only)",
-            "10–20m Selective Focus (Spotlight Mode — General Nearby Target Locations; Unfiltered Static Flood)",
-            "Electrostatic Surface Adhesion (Spider-Grip — Wall/Ceiling Cling & Floor Footing Anchor)",
-            "Purely Unarmed Combat (Left-Handed Counter-Striking, Joint Locks, Leverage & Weak-Point Targeting)",
-            "Involuntary Static Micro-Pulse (Danger Pre-Load)"
-        ]
-        drawback_note = (
-            f"Density-based strain (NOT usage-based; base progression, not a fixed metric): {target_cap} with 0 headache, "
-            "growing organically with training/adaptation. Cranial pressure headaches & chest tightness trigger ONLY when active bots/targets "
-            "or chaotic noise/glare exceed his current tolerance, and Quirk Awakening (Threading) can still happen anytime."
-        )
-    return player["quirk_stage"], capabilities, drawback_note, target_cap
+        player["quirk_stage"] = "Baseline (Bio-Threading: ~10–20m)"
+        range_cap = "~10–20m baseline cast range; uninsulated strands overload quickly under heavy multi-thread lattice load"
+
+    capabilities = [
+        "Webbing (Single-Use Electrostatic Tripwires & 1->2->4->8 Lattice Triangulation)",
+        "Arc Step (Single-Use Polarity Propulsion: Pull Attraction / Push Repulsion; Consumes Thread)",
+        "Grounding (Surface-Anchored Vibration Reading for Weight, Gait & Mass)",
+        "Static Adhesion / Wall-Clinging (Learned Pre-U.A.; Conductive Palms/Soles, Fails on Insulated Surfaces)",
+    ]
+    if slingshot_unlocked:
+        capabilities.append("Reverse Cobweb Slingshot (Multi-Thread Converging Anchor High-Momentum Strike)")
+    else:
+        capabilities.append("Reverse Cobweb Slingshot [LOCKED — Must Be Trained Up To]")
+
+    drawback_note = (
+        f"Training-driven progression ONLY (no passive radar, no physical silk, no random Quirk Awakening): {range_cap}. "
+        "Hard limits: ordinary human strength/speed/durability when unthreaded; cranial pressure headaches & chest tightness from "
+        "too many uninsulated Webbing strands or unfiltered Grounding ambient rumble; insulative/Faraday blind spots; "
+        "tags on moving targets dissipate into ground within seconds; Newton's Third Law recoil on every Arc Step."
+    )
+    return player["quirk_stage"], capabilities, drawback_note, range_cap
 
 
 def _filter_lore_for_turn(state, allow_rescue_reveal: bool = False):
@@ -1484,11 +1450,12 @@ def _build_live_constraints(state, last_user_action: str = ""):
         safe_arc_outcome.pop("rescue_points", None)
         safe_arc_outcome.pop("practical_total", None)
 
-    quirk_stage, capabilities, drawback_note, target_cap = get_biofield_progression(player, state)
+    quirk_stage, capabilities, drawback_note, range_cap = get_biofield_progression(player, state)
     strain = player.get("sensory_strain", 0)
     stamina = player.get("stamina", 100)
-    awakening_chance = round(float(player.get("awakening_chance", DEFAULT_AWAKENING_CHANCE)), 1)
-    lenses_str = "Wearing -1.0 lenses" if player.get("wearing_lenses", True) else "NO lenses (slight distance blur beyond 10–20m unless using Spotlight Mode)"
+    mastery = max(0, min(100, int(player.get("quirk_training_mastery", 0))))
+    slingshot_unlocked = bool(player.get("reverse_cobweb_slingshot_unlocked", False))
+    lenses_str = "Wearing -1.0 lenses" if player.get("wearing_lenses", True) else "NO lenses (slight distance blur—no passive radar to compensate)"
     injuries = ", ".join(player.get("injuries", [])) or "None"
     npcs = ", ".join(str(x) for x in ledger.get("npcs_present", [])) or "None listed"
 
@@ -1566,9 +1533,9 @@ def _build_live_constraints(state, last_user_action: str = ""):
         f"- Clock & Place: {cal['month']} {cal['day']} · {cal['time']} (Day {cal['day_counter']}) | {player.get('scene_location', ledger.get('location'))} | Outfit: {player.get('current_outfit')}\n"
         f"- Physical State: Health={player.get('health_status')} | Injuries={injuries} | Stamina={stamina}% ({metrics.get('stamina_status', 'Fresh')}) | {lenses_str}\n"
         f"- Recovery Status: {rec_str}\n"
-        f"- Quirk State: {quirk_stage} | Mode={player.get('sensory_mode')} | Environment={player.get('environment_noise_glare')} | Sensory Strain={strain}% | Awakening Chance={awakening_chance:.1f}%\n"
-        f"- Clean Target Tolerance: {target_cap} ({drawback_note})\n"
-        f"- Active Bio-Web Capabilities: {', '.join(capabilities)}\n"
+        f"- Quirk State: {quirk_stage} | Mode={player.get('sensory_mode')} | Environment={player.get('environment_noise_glare')} | Sensory Strain={strain}% | Training Mastery={mastery}% | Reverse Cobweb Slingshot={'Unlocked' if slingshot_unlocked else 'Locked (Untrained)'}\n"
+        f"- Cast Range & Hard Limits: {range_cap} ({drawback_note})\n"
+        f"- Active Bio-Threading Capabilities: {', '.join(capabilities)}\n"
         f"- Arc Metrics: Villain Points={metrics.get('villain_points', 0)}\n"
         f"- Active Scene Ledger: NPCs Present=[{npcs}] | Threats/Goals={ledger.get('immediate_threats_or_goals', 'None')}{exam_lock}{school_schedule_note}"
     )
@@ -1607,7 +1574,7 @@ def _run_state_auditor(client, provider, model_name, state, arc_index, user_acti
     active_arc = get_active_arc(state, arc_order)
     current_arc_bucket = get_arc_score_bucket(metrics, arc_order, active_arc)
     arc_outcome_full = calculate_arc_outcome(arc_order, metrics, active_arc)
-    _, _, _, target_cap = get_biofield_progression(player, state)
+    _, _, _, range_cap = get_biofield_progression(player, state)
     auditor_model = _get_auditor_model(model_name, provider)
 
     auditor_prompt = f"""
@@ -1625,7 +1592,7 @@ PREVIOUS ACTIVE SCENE LEDGER: {json.dumps(state.get('active_scene_ledger', DEFAU
 PREVIOUS RELATIONSHIPS: {json.dumps(state['relationships'])}
 HIDDEN D100 ROLLS THIS TURN: {json.dumps(hidden_rolls or {})}
 ARC INDEX: {json.dumps(arc_index)}
-CURRENT CLEAN TARGET TOLERANCE (BASE PROGRESSION): {target_cap}
+CURRENT BIO-THREADING RANGE & CONTROL: {range_cap}
 VALID OUTFITS: {json.dumps(list(player['wardrobe'].keys()))}
 VALID SENSORY MODES: {json.dumps(SENSORY_MODE_OPTIONS)}
 VALID ENVIRONMENTS: {json.dumps(SENSORY_ENVIRONMENT_OPTIONS)}
@@ -1633,23 +1600,20 @@ VALID ENROLLMENT STATUSES: {json.dumps(ENROLLMENT_STATUSES)}
 
 RULES:
 - `sensory_mode`: Must match one of VALID SENSORY MODES:
-  - Keep `"Breathing Mode (50–100m Passive)"` whenever Ben is walking, talking, sitting in class, eating, or relying on passive background awareness/involuntary static, and return to `"Breathing Mode (50–100m Passive)"` once a focused scan or drill ends.
-  - Set `"Spotlight Mode (10–20m Selective Focus)"` ONLY when Ben actively narrows his focus into his 10–20m higher-detail sensory mode (to resolve crisp 3D spatial contours, bypass his `-1.0` visual blur, track micro-movements, or focus in combat/drills).
-  - Set `"Threading (Awakened)"` only if `quirk_awakened` is true.
-- `spotlight_activated_this_turn`: Boolean (`true` ONLY if Ben explicitly turns on or actively uses his 10–20m `Spotlight Mode (10–20m Selective Focus)` in his action/dialogue this turn; `false` if he stays in passive `Breathing Mode (50–100m Passive)`, does not explicitly use Spotlight Mode, or only feels an involuntary static pulse).
+  - Keep `"Unthreaded (Ordinary Human Baseline)"` whenever Ben has no active electrostatic threads cast (walking, talking, sitting in class, eating, or resting), and return to it once he stops maintaining threads.
+  - Set `"Webbing (Spatial Tripwire Lattice)"` when Ben casts/maintains electrostatic tripwire filaments across surfaces/junctions.
+  - Set `"Grounding (Surface Vibration Anchors)"` when Ben anchors threads into the ground/floor to read weight, gait, and mass.
+  - Set `"Active Multi-Thread (Webbing + Grounding + Arc Step)"` when Ben is actively combining Webbing/Grounding with Arc Step propulsion or Static Adhesion in combat/drills.
 - `environment_noise_glare`: Must match one of VALID ENVIRONMENTS based on the current scene's noise and glare.
 - `sensory_strain_change`: Integer delta (-100 to +100). IMPORTANT:
-  - If `quirk_awakened` is true, pre-awakening target-density caps no longer matter: sensory cross-talk inside 10–20m is filtered cleanly (`0` headache strain), and progression shifts to smoother Threading control and Arc-Step stamina efficiency.
-  - Pre-awakening, simply using Spotlight Mode (10–20m) does NOT cause strain (`0` change) when active bots/targets/combatants are within his tolerance ({target_cap} — treat this as a baseline progression, NOT a rigid fixed metric, accounting for recent training/adaptation). Only increase (`+5` to `+25`) when active bots/targets or multi-source chaos/noise/glare clearly exceed his current tolerance; if resting/recovering, keep `sensory_strain_change <= 0` (Python's duration-based recovery roller handles realistic gradual recovery).
-- `stamina_change`: Integer delta (-100 to +100) for physical exertion (-5 to -25). Do NOT grant huge instant stamina recovery for short breaks; Python's duration-based recovery roller calculates realistic recovery from `seconds_elapsed` / `time_update` and `medical_care`.
+  - Cranial pressure headaches and chest tightness trigger when Ben maintains too many uninsulated Webbing strands at once (node overload) or uses Grounding amid heavy ambient rumble without node-isolation filtering (`+5` to `+25`).
+  - Staying `"Unthreaded (Ordinary Human Baseline)"` or using clean, sparse threads within his training mastery causes `0` strain. If resting/recovering, keep `sensory_strain_change <= 0` (Python's duration-based recovery roller handles realistic gradual recovery).
+- `quirk_training_gain`: Integer (`0` to `5`). Grant `+1` to `+2` for deliberate Bio-Threading drills, node-isolation practice, or tactical combat usage; `+3` to `+5` for intensive Quirk training sessions or high-stakes creative application; `0` for routine non-Quirk scenes.
+- `reverse_cobweb_slingshot_unlocked`: Boolean (`true` ONLY once Ben has trained up to and successfully executed the multi-thread Reverse Cobweb Slingshot; keep `false` prior to that).
+- `stamina_change`: Integer delta (-100 to +100) for physical exertion (-5 to -25, including repeated Arc Step launches, Static Adhesion wall-clinging, or Reverse Cobweb Slingshot recoil). Do NOT grant huge instant stamina recovery for short breaks; Python's duration-based recovery roller calculates realistic recovery from `seconds_elapsed` / `time_update` and `medical_care`.
 - `is_resting_or_recovering`: Boolean (`true` if Ben is resting, sleeping, catching his breath, or receiving medical care in this scene; `false` otherwise).
 - `medical_care_present`: Boolean (`true` if Recovery Girl, a nurse, hospital, or proper first aid/medical treatment is actively treating Ben; `false` otherwise).
 - `stamina_status`: Short label summarizing current stamina/condition (e.g., "100% (Fresh)", "75% (Winded)", "40% (Cranial Pressure)").
-- `scenario_intensity`: Must match the active scene and the arc's `COMBAT/TRAINING INTENSITY PROFILE` (`"none"`, `"low"`, `"moderate"`, or `"intense"`):
-  - `"none"`: Routine dialogue, walking, written exams, normal classroom lectures, meals, or rest (0% bonus; builds +1.0% only if Spotlight Mode is active; does NOT roll D100).
-  - `"low"`: Light Quirk practice, baseline fitness evaluations, brief sensory scans/drills, or tense non-violent standoffs (+1.0% Awakening buildup if Spotlight Mode is active; does NOT roll D100 unless Ben is injured).
-  - `"moderate"`: Controlled combat or practical exam skirmishes (1P/2P/3P bots, Battle Trials, Cavalry Battle, rescue drills, standard patrols) with moderate injury risk (+2.5% Awakening buildup if Spotlight Mode is active; does NOT roll D100 unless Ben takes an injury).
-  - `"intense"`: Intense, high-stakes combat (real villain ambushes like U.S.J., Stain/Nomu, Vanguard Action Squad, Overhaul, War Arcs; life-or-death Zero-Pointer rescues; or all-out combat vs. Pro Heroes/top rivals) (+10.0% Awakening gain; triggers a D100 Awakening roll ONLY if ALL THREE are present: Spotlight Mode is explicitly active, the scene is intense combat, AND Ben is severely injured).
 - `villain_points_delta`: Integer villain points earned in this scene during practical exams/evaluations (0 if none).
 - `rescue_events_added`: For Entrance Exam rescues, list of dicts for each distinct rescue Ben performed in this scene (else null or `[]`). Each dict MUST use:
   - `"tier"`: `"MINOR"` (minor assist/warning), `"DEFENSE"` (blocked/deflected an attack on an examinee), `"CRITICAL"` (saved examinee from major/incapacitating hit or rubble), or `"APEX"` (Zero-Pointer / life-saving intervention).
@@ -1687,15 +1651,15 @@ JSON SCHEMA:
   "enrollment_status": "{gs['enrollment_status']}",
   "outfit": "{player['current_outfit']}",
   "sensory_mode": "{player.get('sensory_mode', SENSORY_MODE_OPTIONS[0])}",
-  "spotlight_activated_this_turn": false,
   "environment_noise_glare": "{player.get('environment_noise_glare', SENSORY_ENVIRONMENT_OPTIONS[1])}",
   "wearing_lenses": {str(player.get('wearing_lenses', True)).lower()},
   "sensory_strain_change": 0,
+  "quirk_training_gain": 0,
+  "reverse_cobweb_slingshot_unlocked": {str(player.get('reverse_cobweb_slingshot_unlocked', False)).lower()},
   "stamina_change": 0,
   "is_resting_or_recovering": false,
   "medical_care_present": false,
   "stamina_status": "{metrics.get('stamina_status', '100% (Fresh)')}",
-  "scenario_intensity": "none",
   "villain_points_delta": 0,
   "rescue_events_added": null,
   "rescue_points_delta": 0,
@@ -1778,7 +1742,7 @@ RULES:
   - 21–50 (and newly met strangers): Respectfully civil & guarded—polite, occasional dry one-liner or flat 'Nope', not personally open.
   - 51–80: Warm & observant—smiles at his own jokes, teases lightly, wraps advice in humor, still not 100% open on deep personal topics unless serious.
   - 81–100: Completely open & lively—full deadpan trickster mode, long-con jokes, effortless banter, and earnest depth when it counts.
-- Respect his Bio-Web sensory limits (50–100m Breathing Mode, 10–20m Spotlight Mode bypassing his -1.0 visual blur; zero headache on 1v1s or small groups within his Clean Target Tolerance—cranial pressure only when active bots/targets or chaos exceed that tolerance; or Threading + Bio-Electrical Arc-Step if awakened, where pre-awakening density caps no longer matter). Zero future knowledge. Do NOT write NPC reactions or narrate the outcome—only what Ben says or does right now.
+- Respect his Bio-Threading (Emitter) rules: no physical silk, no passive radar, and no random Quirk Awakening—only active electrostatic field lines cast from fingertips/extremities onto solid surfaces (~10–20m baseline, extendable toward ~50m with training): Webbing (single-use tripwires), Arc Step (Pull/Push propulsion, consumes thread, Newton's 3rd Law recoil), Grounding (surface vibration reading), Static Adhesion (learned pre-U.A., requires conductive contact), and Reverse Cobweb Slingshot (only if unlocked). Ordinary human strength/speed/durability when unthreaded. Zero future knowledge. Do NOT write NPC reactions or narrate the outcome—only what Ben says or does right now.
 """
     with st.spinner("Playing as Ben..."):
         return _chat_complete_text(
@@ -1852,32 +1816,35 @@ GM EXECUTION RULES (CRITICAL):
   - **Entrance Exam Rescue Points Lock:** Present Mic ONLY explains 1-, 2-, and 3-point faux villains and the 0-point obstacle trap. **NEVER** mention, hint at, or allude to Rescue Points before Ben opens his March 5 U.A. results hologram—and even then, **ONLY** reveal Rescue Points if Ben actually earned Rescue Points (`rescue_points > 0`). If he earned 0 Rescue Points, do not mention them at all.
 8. **Respect Track Mode & Enrollment Status:** If `Track Mode` indicates Ben is absent or non-participating in that canon event (`BACKGROUND`), keep him off-screen or in his daily U.A./Musutafu routine unless he actively intervenes. If `Track Mode` is `CONDITIONAL`, enforce the prerequisite condition in `Ben's Integration Track`. If `enrollment_status` indicates he did not qualify for the Integration Hero track, enforce the CRITICAL ENROLLMENT OVERRIDE without exceptions.
 9. **Preserve Off-Screen Canon:** Events under `Off-Screen Canon` proceed 100% identically to canon in the background unless Ben is explicitly present and directly intervenes.
-10. **Honor Queued D100 Rolls:** If the player's action includes a `[MECHANICAL CHECK — D100 Roll: ...]` or `[QUIRK AWAKENING CHECK — D100 Roll: ...]` directive, narrate the scene strictly honoring that outcome. Never overturn the roll.
+10. **Honor Queued D100 Rolls:** If the player's action includes a `[MECHANICAL CHECK — D100 Roll: ...]` directive, narrate the scene strictly honoring that outcome. Never overturn the roll.
 11. **Play Out Canon Briefings, Speeches & Continuity Beats Faithfully (Never Fast-Forward):**
   - Whenever Ben is present for a canon orientation, briefing, speech, classroom announcement, or continuity event (e.g., Present Mic's Entrance Exam briefing with the handout question about the 4th faux villain and the scolding of the muttering examinee, the U.A. gate reporters and cafeteria alarm, All Might's Battle Trial intro, Midnight's Sports Festival rules, or the Heights Alliance room tours), play the scene out beat-for-beat with canon-accurate rules, terminology, pacing, and each character's authentic voice—while obeying Fog of War by describing any canon students Ben has not met yet strictly by appearance rather than by name.
 12. **Prose Craft, Show-Don't-Label & Living World:**
-  - **Show, never label mechanics:** Never print system terms (`Breathing Mode`, `Spotlight Mode`, `Clean Target Tolerance`, `Single-Thread Focus`, relationship numbers, or D100 results) in the story. Render them physically—a faint static prickle along his forearms, distant neon softening without his lenses, a restless knee under a stiff desk, or ambient chatter dropping out when he locks onto a target.
+  - **Show, never label mechanics:** Never print system terms (`Unthreaded`, `Single-Thread Focus`, `Training Mastery`, relationship numbers, or D100 results) in the story. Render them physically—a faint electrostatic snap along his fingertips, distant neon softening without his lenses, a restless knee under a stiff desk, or ambient chatter dropping out when he locks onto a target.
   - **Bilingual Realism:** Render Japanese dialogue in natural English; reflect that Ben understands nuanced spoken Japanese and subtext well, while speaking sparingly and deliberately in short, plain-spoken sentences (contrasted with his effortless flow in English with Present Mic, Liam, or Hana).
   - **NPC Agency & Ambient Canon:** Let NPCs pursue their own agendas mid-scene—interrupting, misreading Ben's deadpan silence, or reacting naturally to Hound Dog's temper. Weave in light ambient canon overlap (distant blasts from another Ground Beta match, Bakugo yelling down a corridor, morning news playing at Ben's kitchen table) without pulling Ben out of his Integration lane.
 
 STRICT CHARACTER & QUIRK RULES FOR BENJAMIN "BEN" HANSON (SANCTUS):
 1. **Physical & Micro-Mutation Traits:**
   - Age 15 (Birthday June 24), 6'0" (183 cm), 170 lbs (77 kg), lean-athletic frame, dirty blonde hair, green eyes (`-1.0` prescription—slight distance blur without lenses), left-handed dominant.
-  - **Quirk Micro-Mutation:** Faintly geometric (**octagonal**) pupils surrounded by delicate concentric and radial hairline striations in his green irises, subtly tightening when shifting into active Bio-Web focus or Threading.
+  - **Quirk Micro-Mutation:** Faintly geometric (**octagonal**) pupils surrounded by delicate concentric and radial hairline striations in his green irises, subtly tightening when casting or reading active Bio-Threading lines.
   - Slightly poor peripheral circulation in his hands and feet (extremities tend to run cool).
-2. **Quirk — BIO-WEB (Emitter / Sensory) -> Awakening: THREADING & Unarmed Loadout:**
-  - **Passive Hardware (Unfiltered Afferent Nerves):** Minimal dampening; acutely sensitive to bright glare, loud noise, scents, internal posture/proprioception, and ambient static charges. Noticing static or sudden danger triggers an involuntary micro-pulse that pre-loads his muscles and aligns his posture before conscious thought finishes processing.
-  - **Pre-Awakening — Breathing Mode (50–100m Passive Perimeter):** An invisible, uninsulated 3D spherical network of hundreds of crisscrossing bio-electrical paths. Registers ambient static, movement, and electrical currents, but at 50–100m feedback is extremely loose and blurry—he cannot pinpoint targets and only gets a vague, general early-warning ping.
-  - **Pre-Awakening — Spotlight Mode (10–20m Selective Focus):** Bracing and focusing narrows awareness to the closer 10–20m web. Because lines overlap without insulation, feedback bleeds together like sensory static—he knows general locations of nearby targets, though the unfiltered deluge causes cranial pressure headaches and chest/heart tightness when crowded beyond his `Clean Target Tolerance`.
-  - **Electrostatic Surface Adhesion (Spider-Grip) & Unarmed Combat:** Concentrating localized bio-electrical energy through his palms and soles lets him scale walls, hang from ceilings, or anchor his footing. He fights **purely unarmed** using left-handed counter-striking, joint locks, leverage, and anatomical weak-point targeting, leveraging early-warning reaction timing before opponents finish moving.
-  - **Core Sensory Drawbacks (Overstimulation & Blind Spots):**
-    - *Sensory Overstimulation (Not Quirk Strain):* Headaches and chest tightness in Spotlight Mode stem from **unfiltered sensory overstimulation** across hundreds of uninsulated lines—NOT Quirk overexertion (density-based, not usage-triggered; within `Clean Target Tolerance` he has zero headache).
-    - *Insulative & Shielded Blind Spots:* Bio-Web cannot penetrate heavily insulated rooms, thick rubber/non-conductive barriers, or conductive shielding like a Faraday cage/blanket—leaving anything inside invisible to his web until spotted with eyes or ears.
-  - **Awakening — THREADING (The Spider-Web Mastered, via `quirk_awakened = true`):** Under high-stakes pressure and sensory chaos, his brain stops processing the whole unshielded web and learns to single out, insulate, and ride individual bio-electrical threads:
-    - *Sensory Isolation:* Mutes background static and severely mitigates overstimulation headaches and chest tightness so he can operate in chaotic fights without locking up.
-    - *Pinpoint Vector Tracking:* Traces and pinpoints the exact thread touched anywhere within his web (still subject to insulative/shielded blind spots, though he can detect the outer perimeter where threads terminate).
-    - *Bio-Electrical Arc-Step (Stamina-Driven, Scales to 50m):* Fires a controlled internal current along an isolated thread connected to an anchor point or target to launch his body along that exact straight-line strand for rapid mid-air snaps, heightened reaction speed, and high-velocity unarmed strikes. Draws directly from **physical stamina** (no neural pain); backed by high bio-electrical output, he can sustain repeated Arc-Steps and train single-jump range from 10–20m up to **50 meters**.
-  - **Hero Costume & Support Gear (Unarmed Loadout):** Low-profile, modest dark slate compression base layer under a fitted muted forest-green and charcoal tactical jacket and flexible dark pants with subtle geometric seam trim; photochromic `-1.0` prescription wrap-around visor (on a lanyard when off) + acoustic ear-cuffs to clip noise spikes; impact-reinforced insulated gloves & lightweight tactical boots (keeping cool extremities warm) with polymer knuckle/forearm plating for unarmed parries/strikes and micro-textured conductive palms/soles for Spider-Grip.
+2. **Quirk — BIO-THREADING (Emitter) & Unarmed Loadout:**
+  - **Core Mechanism:** Ben projects invisible, high-potential electrostatic field lines from his fingertips and sharp extremities onto solid surfaces within range (`~10–20m` baseline, extendable toward `~50m` with focused output and training). **There is NO physical silk, NO passive radar, and NO random "Quirk Awakening"**—every advancement comes strictly from training, control, and creative physical application.
+  - **The Three Base Moves:**
+    1. *Webbing (Sensory Tripwires & Geometric Triangulation):* Casts fragile, invisible electrostatic filaments across surfaces and junction points to form an interconnected spatial web. Every strand is a single-use tripwire; when a solid object crosses a strand, that line grounds out and breaks, sending an immediate electrical/capacitance ripple across the lattice (`1 -> 2 -> 4 -> 8`) for a real-time geometric readout of position, trajectory, and speed. *Drawback:* Maintaining too many uninsulated strands dumps competing feedback into his CNS, causing cranial pressure headaches and chest tightness; progression requires mental node-isolation.
+    2. *Arc Step (Single-Use Polarity Propulsion):* Dumps a bio-electrical charge surge down an intact thread to rapidly accelerate his body along that exact vector—**Pull (Attraction)** (opposite polarity toward an anchor/tagged target) or **Push (Repulsion)** (matching polarity at close range to kick backward off a wall or opponent, breaking grapples or aborting bad exchanges). *Drawback:* Consumes and discharges that thread on use; must re-establish before traveling that path again.
+    3. *Grounding (Surface-Anchored Vibration Reading):* Directs an active thread into floors, walls, or ground surfaces to sense mechanical micro-vibrations—reading an opponent's weight, gait, and mass through the surface. *Drawback:* Heavy ambient rumble accelerates headaches unless filtered through node-isolation.
+  - **Learned Hybrid Applications:**
+    - *Static Adhesion / Wall-Clinging (Learned Pre-U.A.):* Combines Grounding and Arc Step opposite-polarity attraction at zero distance through palms and soles to climb walls, hang from ceilings, or anchor his stance. *Limits:* Active stamina/focus drain, requires conductive contact points in gloves/boots, fails on heavily insulated surfaces.
+    - *Reverse Cobweb Slingshot (Must Be Trained Up To):* Multi-thread Arc Step anchoring 2+ high-tension threads to converging structural points and discharging simultaneously to launch into a high-momentum kinetic strike. *Limits:* Requires setup time, consumes all linked lines, demands strict recoil management.
+  - **Hard Limits & Counterplay:**
+    - *Baseline Vulnerability:* Outside active threads, Ben has ordinary human strength, speed, and durability.
+    - *Insulative & Shielded Blind Spots:* Threads cannot anchor to or penetrate heavy rubber, thick non-conductive barriers, or Faraday shielding.
+    - *Charge Dissipation:* Tags on moving targets bleed into the ground within seconds unless re-applied.
+    - *Newton's Third Law (Recoil):* Every Arc Step applies equal and opposite force to his own joints/body—improper landings risk fractures or sprains.
+  - **Combat Style (Unarmed):** Purely unarmed left-handed counter-striking, joint locks, leverage, and anatomical weak-point targeting.
+  - **Hero Costume & Support Gear (Unarmed Loadout):** Dark forest-green and charcoal tactical jacket over a compression base layer, reinforced dark tactical cargo pants, and an acoustic ear-cuff to help regulate auditory/sensory strain (paired with his `-1.0` prescription lenses); polymer-reinforced black tactical gloves, forearm plating, and heavy-duty boots engineered with conductive contact points (allowing electrostatic threads and wall-adhesion to pass through) and shock-absorbing padding to prevent bone fractures during high-velocity Arc Step impacts.
 3. **Psyche, Speech, Humor & Conflict Matrix:**
   - **Temperament & Big Five ("Old Soul" Melancholic-Phlegmatic):** Grounded, unhurried, stoic, calm and gentle on the outside with rigid internal moral convictions (Moderate-High Openness, High Conscientiousness, Low-Moderate Extraversion, High Agreeableness, Low-Moderate Neuroticism). Slow-burn introvert who observes first and warms gradually.
   - **Cognitive & Explanation Mechanics:**
@@ -1953,10 +1920,19 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
             audit = _run_state_auditor(client, provider, model_name, state, arc_index, last_user_action, narrative, hidden_rolls=hidden_rolls)
 
             if audit.get("sensory_mode") in SENSORY_MODE_OPTIONS:
-                if audit["sensory_mode"] == "Threading (Awakened)" and not player.get("quirk_awakened", False):
-                    player["sensory_mode"] = SENSORY_MODE_OPTIONS[1]
-                else:
-                    player["sensory_mode"] = audit["sensory_mode"]
+                player["sensory_mode"] = audit["sensory_mode"]
+
+            training_gain = max(0, min(5, _safe_int(audit.get("quirk_training_gain", 0))))
+            if training_gain > 0 and player["health_status"] != "Deceased":
+                old_m = int(player.get("quirk_training_mastery", 0))
+                new_m = min(100, old_m + training_gain)
+                player["quirk_training_mastery"] = new_m
+                if new_m > old_m:
+                    extra_blocks += f"\n\n> *[Bio-Threading Control +{new_m - old_m}% -> {new_m}%]*"
+
+            if audit.get("reverse_cobweb_slingshot_unlocked") is True and not player.get("reverse_cobweb_slingshot_unlocked", False):
+                player["reverse_cobweb_slingshot_unlocked"] = True
+                extra_blocks += "\n\n> **[TECHNIQUE UNLOCKED: REVERSE COBWEB SLINGSHOT]** Multi-thread converging Arc Step propulsion mastered!"
 
             if audit.get("environment_noise_glare") in SENSORY_ENVIRONMENT_OPTIONS:
                 player["environment_noise_glare"] = audit["environment_noise_glare"]
@@ -2072,80 +2048,10 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
             if audit.get("exam_or_loss_note"):
                 player.setdefault("exam_losses_log", []).append(str(audit["exam_or_loss_note"]))
 
-            # Quirk Awakening Progression:
-            # - Spotlight Mode (10–20m) stacks +1.0% per turn (plus any intensity/injury bonus) while active.
-            # - The moment Spotlight Mode turns off, awakening_chance resets to 1.0% (DEFAULT_AWAKENING_CHANCE).
-            # - D100 Awakening Roll ONLY triggers during intense combat, intense training, or when Ben takes an injury.
-            scenario_intensity = str(audit.get("scenario_intensity", "none")).lower().strip()
-            if scenario_intensity not in ("none", "low", "moderate", "intense"):
-                scenario_intensity = "intense" if audit.get("intense_event") else "none"
-
-            spotlight_active = (
-                bool(audit.get("spotlight_activated_this_turn", False))
-                or player.get("sensory_mode") == SENSORY_MODE_OPTIONS[1]
-            )
-            newly_severely_injured = (
-                player["health_status"] in ("Severely Injured", "Hospitalized")
-                and prev_health not in ("Severely Injured", "Hospitalized")
-            )
-            is_severely_injured = player["health_status"] in ("Severely Injured", "Hospitalized")
-            # Strict 3-Variable Awakening Roll Gate (ALL THREE REQUIRED):
-            # 1) Spotlight Mode MUST be explicitly active (no roll in Breathing Mode).
-            # 2) Scene MUST be intense combat (scenario_intensity == "intense").
-            # 3) Ben MUST be severely injured ("Severely Injured" or "Hospitalized").
-            can_roll_awakening = spotlight_active and (scenario_intensity == "intense") and is_severely_injured
-
-            if not player.get("quirk_awakened", False) and player["health_status"] != "Deceased":
-                cur_chance = round(float(player.get("awakening_chance", DEFAULT_AWAKENING_CHANCE)), 1)
-                intensity_boost = 0.0
-                reason_parts = []
-
-                if newly_severely_injured:
-                    intensity_boost = 20.0
-                    reason_parts.append("+20.0% intense injury")
-                elif scenario_intensity == "intense":
-                    intensity_boost = 10.0
-                    reason_parts.append("+10.0% intense combat")
-                elif scenario_intensity == "moderate":
-                    intensity_boost = 2.5
-                    reason_parts.append("+2.5% moderate scenario")
-                elif scenario_intensity == "low":
-                    intensity_boost = 1.0
-                    reason_parts.append("+1.0% low intensity")
-
-                if spotlight_active:
-                    total_boost = 1.0 + intensity_boost
-                    reason_parts.insert(0, "+1.0% Spotlight Mode")
-                    player["awakening_chance"] = round(min(100.0, cur_chance + total_boost), 1)
-                    if can_roll_awakening:
-                        aw_res = resolve_awakening_roll(player["awakening_chance"])
-                        if aw_res["awakened"]:
-                            player["quirk_awakened"] = True
-                            player["quirk_stage"] = "Awakened (Threading)"
-                            player["sensory_mode"] = "Threading (Awakened)"
-                            player["sensory_strain"] = 0
-                            extra_blocks += (
-                                f"\n\n> **[QUIRK AWAKENING: THREADING — D100: {aw_res['roll']:.1f} vs {aw_res['target']:.1f}%]** "
-                                "Under extreme pressure, Ben's Bio-Web stops broadcasting an unfiltered wave and weaves "
-                                "insulated bio-electrical filaments—filtering background noise/glare inside 10–20m, locking selectively "
-                                "onto chosen targets, and unlocking **Bio-Electrical Arc-Step**!"
-                            )
-                        else:
-                            extra_blocks += (
-                                f"\n\n> *[Quirk Awakening D100: {aw_res['roll']:.1f} vs {aw_res['target']:.1f}% "
-                                f"— No Awakening ({', '.join(reason_parts)})]*"
-                            )
-                else:
-                    # Spotlight Mode is off: NEVER roll D100; reset stacked chance back to 1.0%
-                    was_above_base = cur_chance > DEFAULT_AWAKENING_CHANCE
-                    player["awakening_chance"] = DEFAULT_AWAKENING_CHANCE
-                    if was_above_base:
-                        extra_blocks += "\n\n> *[Spotlight Mode turned off — Quirk Awakening chance reset to 1.0%.]*"
-
-            if not player.get("quirk_awakened", False) and player["sensory_strain"] >= 75:
+            if player["sensory_strain"] >= 75:
                 extra_blocks += (
                     f"\n\n> **[HIGH SENSORY STRAIN ({player['sensory_strain']}%)]** "
-                    "Heavy cranial pressure builds behind Ben's eyes and temples with sharp chest tightness from unshielded multi-target cross-talk."
+                    "Heavy cranial pressure builds behind Ben's eyes and temples with sharp chest tightness from uninsulated strand/vibration overload."
                 )
 
             if player["health_status"] == "Deceased":
@@ -2210,8 +2116,9 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
         if metrics.get("villain_points", 0) > 0:
             pts_str = f" · Pts `V:{metrics['villain_points']}`"
 
-        aw_display = round(float(player.get("awakening_chance", DEFAULT_AWAKENING_CHANCE)), 1)
-        awakening_str = " · `Threading Awakened`" if player.get("quirk_awakened") else f" · Awakening `{aw_display:.1f}%`"
+        mastery_pct = int(player.get("quirk_training_mastery", 0))
+        slingshot_str = " · `Slingshot`" if player.get("reverse_cobweb_slingshot_unlocked") else ""
+        mastery_str = f" · Mastery `{mastery_pct}%`{slingshot_str}"
         assistant_turns = sum(1 for m in st.session_state.messages if m["role"] == "assistant")
         quicksave_tag = " · `Auto Quick-Saved`" if (assistant_turns > 0 and assistant_turns % 10 == 0) else ""
 
@@ -2219,7 +2126,7 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
             f"\n\n---\n*`{cal['month']} {cal['day']} · {cal['time']} (Day {cal['day_counter']})` | "
             f"`{player['scene_location']}` | `{player['health_status']}` | Outfit: `{player['current_outfit']}` | "
             f"Status: `{gs['enrollment_status']}` | Mode: `{player['sensory_mode']}` · "
-            f"Stamina `{player['stamina']}%` · Sensory Strain `{player['sensory_strain']}%`{awakening_str}{pts_str}{quicksave_tag}*"
+            f"Stamina `{player['stamina']}%` · Sensory Strain `{player['sensory_strain']}%`{mastery_str}{pts_str}{quicksave_tag}*"
         )
         footer_markdown = extra_blocks + receipt
         st.markdown(footer_markdown)
@@ -2240,9 +2147,6 @@ if "active_slot" not in st.session_state:
 
 if "pending_roll_directive" not in st.session_state:
     st.session_state.pending_roll_directive = None
-
-if "last_awakening_roll" not in st.session_state:
-    st.session_state.last_awakening_roll = None
 
 state = _ensure_state_defaults(st.session_state.game_state)
 player = state["player"]
@@ -2457,67 +2361,31 @@ with st.sidebar:
             "Narrate the scene strictly honoring this outcome. Do not overturn the roll.]"
         )
 
-    st.subheader("Quirk Awakening D100")
-    aw_chance = round(float(player.get("awakening_chance", DEFAULT_AWAKENING_CHANCE)), 1)
-    if player.get("quirk_awakened", False):
-        st.success("Bio-Web Awakened: **Threading** unlocked!")
-    else:
-        st.progress(
-            max(0.0, min(100.0, aw_chance)) / 100.0,
-            text=f"Awakening: {aw_chance:.1f}% (Spot: +1% | Low: +1% | Mod: +2.5% | Intense: +10% | Injury: +20% · Resets to 1% off Spotlight)"
-        )
-        aw_r1_c1, aw_r1_c2, aw_r1_c3 = st.columns(3)
-        with aw_r1_c1:
-            if st.button("+1% Spot", use_container_width=True):
-                player["awakening_chance"] = round(min(100.0, aw_chance + 1.0), 1)
-                save_slot(st.session_state.active_slot, state, st.session_state.messages)
-                st.rerun()
-        with aw_r1_c2:
-            if st.button("+1% Low", use_container_width=True):
-                player["awakening_chance"] = round(min(100.0, aw_chance + 1.0), 1)
-                save_slot(st.session_state.active_slot, state, st.session_state.messages)
-                st.rerun()
-        with aw_r1_c3:
-            if st.button("+2.5% Mod", use_container_width=True):
-                player["awakening_chance"] = round(min(100.0, aw_chance + 2.5), 1)
-                save_slot(st.session_state.active_slot, state, st.session_state.messages)
-                st.rerun()
-
-        aw_r2_c1, aw_r2_c2, aw_r2_c3 = st.columns(3)
-        with aw_r2_c1:
-            if st.button("+10% Intense", use_container_width=True):
-                player["awakening_chance"] = round(min(100.0, aw_chance + 10.0), 1)
-                save_slot(st.session_state.active_slot, state, st.session_state.messages)
-                st.rerun()
-        with aw_r2_c2:
-            if st.button("+20% Injury", use_container_width=True):
-                player["awakening_chance"] = round(min(100.0, aw_chance + 20.0), 1)
-                save_slot(st.session_state.active_slot, state, st.session_state.messages)
-                st.rerun()
-        with aw_r2_c3:
-            if st.button("Reset 1%", use_container_width=True):
-                player["awakening_chance"] = DEFAULT_AWAKENING_CHANCE
-                save_slot(st.session_state.active_slot, state, st.session_state.messages)
-                st.rerun()
-
-        if st.button("Roll D100", use_container_width=True):
-            aw_res = resolve_awakening_roll(aw_chance)
-            st.session_state.last_awakening_roll = aw_res
-            if aw_res["awakened"]:
-                player["quirk_awakened"] = True
-                player["quirk_stage"] = "Awakened (Threading)"
-                player["sensory_mode"] = "Threading (Awakened)"
-                player["sensory_strain"] = 0
-                save_slot(st.session_state.active_slot, state, st.session_state.messages)
-                st.session_state.pending_roll_directive = (
-                    f"[QUIRK AWAKENING CHECK — D100 Roll: {aw_res['roll']:.1f} vs Target: {aw_res['target']:.1f}% -> AWAKENED! "
-                    "Narrate Ben's Bio-Web awakening into Threading right now, weaving insulated bio-electrical filaments, filtering sensory chaos, and unlocking Bio-Electrical Arc-Step.]"
-                )
-                st.rerun()
-
-        if st.session_state.get("last_awakening_roll") and not player.get("quirk_awakened", False):
-            lr = st.session_state.last_awakening_roll
-            st.info(f"Last Awakening Roll: **{lr['roll']:.1f}** vs **{lr['target']:.1f}%** — Not awakened yet.")
+    st.subheader("Bio-Threading Training")
+    mastery = max(0, min(100, int(player.get("quirk_training_mastery", 0))))
+    st.progress(
+        mastery / 100.0,
+        text=f"Control & Range Mastery: {mastery}% (10–20m -> ~50m via Training & Node Isolation)"
+    )
+    tr_c1, tr_c2 = st.columns(2)
+    with tr_c1:
+        if st.button("+2% Train", use_container_width=True):
+            player["quirk_training_mastery"] = min(100, mastery + 2)
+            save_slot(st.session_state.active_slot, state, st.session_state.messages)
+            st.rerun()
+    with tr_c2:
+        if st.button("+5% Intense", use_container_width=True):
+            player["quirk_training_mastery"] = min(100, mastery + 5)
+            save_slot(st.session_state.active_slot, state, st.session_state.messages)
+            st.rerun()
+    slingshot_checked = st.checkbox(
+        "Reverse Cobweb Slingshot (Trained)",
+        value=bool(player.get("reverse_cobweb_slingshot_unlocked", False))
+    )
+    if slingshot_checked != bool(player.get("reverse_cobweb_slingshot_unlocked", False)):
+        player["reverse_cobweb_slingshot_unlocked"] = slingshot_checked
+        save_slot(st.session_state.active_slot, state, st.session_state.messages)
+        st.rerun()
 
     if st.session_state.get("pending_roll_directive"):
         st.warning(f"**Queued for next action:**\n\n{st.session_state.pending_roll_directive}")
@@ -2570,9 +2438,9 @@ with st.sidebar:
     st.write(f"**Middle School:** Aldera Junior High (Separate Class)")
     st.write(f"**Quirk:** {player['quirk']}")
 
-    quirk_stage, capabilities, drawback_note, target_cap = get_biofield_progression(player, state)
+    quirk_stage, capabilities, drawback_note, range_cap = get_biofield_progression(player, state)
     st.write(f"**Stage:** {quirk_stage}")
-    st.write(f"**Clean Target Tolerance:** {target_cap}")
+    st.write(f"**Range & Control:** {range_cap}")
     st.caption("**Capabilities:** " + " | ".join(capabilities))
     st.caption(drawback_note)
 
@@ -2581,14 +2449,12 @@ with st.sidebar:
 
     curr_mode = player.get("sensory_mode", SENSORY_MODE_OPTIONS[0])
     selected_mode = st.selectbox(
-        "Bio-Web Mode",
+        "Bio-Threading Active Mode",
         SENSORY_MODE_OPTIONS,
         index=SENSORY_MODE_OPTIONS.index(curr_mode) if curr_mode in SENSORY_MODE_OPTIONS else 0
     )
     if selected_mode != player.get("sensory_mode"):
         player["sensory_mode"] = selected_mode
-        if selected_mode != SENSORY_MODE_OPTIONS[1] and not player.get("quirk_awakened", False):
-            player["awakening_chance"] = DEFAULT_AWAKENING_CHANCE
         save_slot(st.session_state.active_slot, state, st.session_state.messages)
         st.rerun()
 
