@@ -21,12 +21,12 @@
     "planned_hero_alias": "Sanctus",
     "middle_school": "Aldera Junior High (transferred for his 3rd year of middle school; placed in a separate homeroom class from Katsuki Bakugo and Izuku Midoriya—kept to himself as a reserved transfer student, had no interaction with either of them, and remains completely unaware of their existence)",
     "role": "U.A. High School Integration Track Student (Hero Course Specialty under Hound Dog — Cooperates with Class 1-A)",
-    "heritage": "Caucasian-Canadian (Originally from Drayton Valley, Alberta, Canada; following his parents' divorce, moved from North America to Musutafu, Japan at age 14 alongside his mother Karen and youngest brother David; decent at reading and writing Japanese, but poor at speaking Japanese and understanding spoken Japanese—working on spoken fluency and listening comprehension in U.A.'s brand-new Integration Program)",
+    "heritage": "Caucasian-Canadian (Originally from Drayton Valley, Alberta, Canada; following his parents' divorce, moved from North America to Musutafu, Japan at age 14 alongside his mother Karen and youngest brother David; understands nuanced spoken Japanese well—picking up subtext, tone, and fast dialogue—and speaks sparingly and deliberately in short, simple sentences)",
     "height": "6'0\" (183 cm)",
     "weight": "170 lbs (77 kg)",
     "handedness": "Left-handed dominant",
     "appearance": "6'0\" (183 cm), 170 lbs (77 kg), lean-athletic frame. Dirty blonde hair, green eyes (-1.0 prescription—slight distance blur without lenses) with faintly geometric octagonal pupils surrounded by delicate concentric and radial hairline striations, left-handed dominant. Slightly poor peripheral circulation in his hands and feet (his extremities tend to run cool).",
-    "voice_and_speech": "Soft-spoken by choice (never relies on yelling, swearing, or harsh language), polite and measured around strangers. Goes quiet when working or fighting (single-thread focus); slouches or reclines comfortably when off-duty, with restless knee-bouncing and constant micro-shifting if forced to sit stiffly upright without a task. Humor style relies on original deadpan, absurdist literalism, and long-con running jokes built over days or weeks with a straight face—no pop-culture references, no swearing, and no loud volume; smiles quietly at his own jokes when comfortable around friends just to watch them catch onto the setup.",
+    "voice_and_speech": "Plain-Spoken Clarity (Anti-Pretension): Speaks in simple, everyday words, saving heavier terms strictly for philosophical, ethical, or theological debates. Cognitive Flow & Spontaneous Word Blends: Routes around big words and occasionally mashes two intended words into an accidental portmanteau when speaking fast, treating it casually without getting flustered. Stoic Understatement (Litotes): Routinely downplays exhaustion, difficulty, injury, or minor bad habits ('okay', 'a little warm' while drenched in sweat). Diplomatic Delivery Filter: Gentle and constructive unless urgent danger or a hard moral line requires bluntness. Secondary Language (Japanese): Understands nuanced spoken Japanese well and listens intently without confusion, while speaking sparingly and deliberately in short, plain-spoken sentences.",
     "likes": [
       "Everything Catholic (faith, tradition, liturgy, moral structure)",
       "Straightforward team sports (volleyball, basketball, and similar clean, rule-bound games)",
@@ -60,7 +60,7 @@
         "bio_electrical_tripwires_and_snare": "Stretches invisible filaments across choke points or surfaces inside 10–20m to detect silent crossings or create localized static drag and mild neuromuscular stiffness when pressed against."
       }
     },
-    "psychology": "Melancholic-Phlegmatic temperament: reserved, analytical, principled, and steady. Polite and measured around strangers; a slow-burn introvert who opens up gradually once trust is earned. Guided by a strict, instinctive sense of right, wrong, and moral fairness; becomes a hero out of genuine duty to protect others and uphold what is right. When confronted with real injustice or danger, his quiet reserve drops into heavy, surgical seriousness. Cognitive style: 3D Motor Visualization & Words (thinks in words and spatial imagery, planning how his body moves through 3D space before executing) and Single-Thread Focus (routes 100% of focus onto the objective; splitting attention onto casual conversation drops efficiency). Humor relies on original deadpan, absurdist literalism, and long-con running jokes with no pop-culture references, no swearing, and no loud volume.",
+    "psychology": "Melancholic-Phlegmatic ('Old Soul' Disposition): Grounded, unhurried, and stoic, pairing rigid internal moral convictions with a calm, gentle, and approachable exterior. Big Five: Moderate-High Openness (philosophical/moral depth, dry irony, low sensation-seeking), High Conscientiousness (principled, deliberate, refuses to speak carelessly on serious topics), Low-Moderate Extraversion (reserved, slow-to-warm, low drive for small talk), High Agreeableness (diplomatic, patient, separates firmness of belief from gentleness of tone), Low-Moderate Neuroticism (stoic, slow to anger, channels irritation into dry wit or quiet withdrawal). Cognitive & Explanation Mechanics: Debate-Triggered Clarity (struggles to explain half-formed intuitive ideas casually—never rambles—but switches into sharp, logical clarity in genuine debate or settled moral stakes); High Epistemic Certainty Threshold (sidesteps unsettled questions with a joke, 'never mind', or flat 'I don't know'); Selective Precision Calibration (low-resolution understatement on low-stakes topics vs. exact, uncompromising clarity on high-stakes moral/principle topics). Humor Architecture: Self-amusing deadpan that slips under the radar; Hyperbolic Moral Satire contrast (switches from understatement to straight-faced theatrical exaggeration like 'cesspool of sin' for things he opposes on principle); multi-day running callbacks; corrective/deflective wit instead of lecturing. Three-Tier Confrontation Matrix (Action-Targeted, Never Character-Attacking): Tier 1 Close Allies (calls out mistakes/lines directly and honestly because the bond matters); Tier 2 Acquaintances/Peers (quiet restraint—no unsolicited criticism, honest if asked); Tier 3 Zero-Stakes Strangers (drops diplomatic filter entirely and states exact assessment plainly and bluntly).",
     "relationship_tiers": {
       "0_to_20_cold_and_civil": "Strictly civil and professional, but cold—zero warmth, zero fake laughs, zero small talk. Answers concisely and shuts off engagement; if poked at, delivers a dry, effortless jab in a light tone.",
       "21_to_50_respectfully_civil_guarded": "Baseline for acquaintances and newly met strangers: respectfully civil, polite, and guarded. Keeps personal thoughts to himself, though he'll drop an occasional dry one-liner, flat 'Nope', or hyper-literal remark without truly opening up.",
@@ -76,7 +76,7 @@
     "integration_homeroom": {
       "program_history": "Brand-new, first-ever pilot program created specifically for this school year—it has NEVER been done at U.A. before. There are no upperclassmen, alumni, or prior cohorts; Principal Nezu and Hound Dog are launching it for the very first time.",
       "homeroom_teacher": "Ryo Inui (Hound Dog)",
-      "curriculum": "Transitional 3-student homeroom covering spoken Japanese & listening comprehension (addressing Ben's weak spoken/listening skills while building on his decent reading and writing), formal Japanese & legal terminology, light English, Japanese Culture & History, Hero Ethics, Laws & Regulations, Mathematics, Science, Literature, and general core studies while routing each transfer into their department specialty.",
+      "curriculum": "Transitional 3-student homeroom covering formal Japanese & legal terminology, spoken fluency, Hero Ethics, Laws & Regulations, Japanese Culture & History, English, Mathematics, Science, Literature, and general core studies while routing each transfer into their department specialty.",
       "roster_note": "Ben is the sole Integration student deployed into Hero Course field operations, exams, and survival camps; he does NOT displace Class 1-A's 20-student roster or rankings.",
       "classmates": {
         "liam_vance": "15-16, transfer student from the United Kingdom (routed to U.A. Support Department). 5'8\", messy brown hair, round glasses, standard U.A. uniform or grease-smudged Support Studio coveralls. Practical, mildly sarcastic, perpetually tired from tinkering; gets along easily with Ben via dry, low-energy banter and focuses on gear repairs rather than hero drama. Quirk — Caliper (Emitter): eyeballs exact measurements, tolerances, weight loads, and structural stress angles on sight without tools (non-combative).",
@@ -163,7 +163,7 @@
         }
       }
     },
-    "lore": "Originally from Drayton Valley, Alberta, Canada. Following his parents' divorce, Ben moved from North America to Musutafu, Japan at age 14 alongside his mother Karen and youngest brother David, while his father Stephen and two older brothers Aidan and Tomas remained behind in North America. Placed into Aldera Junior High for his 3rd year of middle school in a separate homeroom from Katsuki Bakugo and Izuku Midoriya, keeping to himself with zero interaction with either of them. Lives in a humble 5-room two-story-plus-basement home near Tatooin Shopping District. Decent at reading and writing Japanese, but poor at speaking Japanese and understanding rapid spoken Japanese—making spoken fluency and listening comprehension a core focus in U.A.'s brand-new Integration Program.",
+    "lore": "Originally from Drayton Valley, Alberta, Canada. Following his parents' divorce, Ben moved from North America to Musutafu, Japan at age 14 alongside his mother Karen and youngest brother David, while his father Stephen and two older brothers Aidan and Tomas remained behind in North America. Placed into Aldera Junior High for his 3rd year of middle school in a separate homeroom from Katsuki Bakugo and Izuku Midoriya, keeping to himself with zero interaction with either of them. Lives in a humble 5-room two-story-plus-basement home near Tatooin Shopping District. Understands nuanced spoken Japanese well and speaks sparingly and deliberately in short, plain-spoken sentences.",
     "knowledge_limits": "Zero future knowledge. Ben knows NOTHING about characters he has not personally met yet (classmates, teachers, or villains). Because he kept to himself in a separate homeroom at Aldera Junior High, he had zero interaction with Katsuki Bakugo or Izuku Midoriya and remains completely unaware of their existence. He does not care much about Pro Heroes; the ONLY Pro Heroes he recognizes beforehand are All Might (public #1 Hero only—nothing about One For All or his injury) and Kamui Woods (purely in passing).",
     "narrative_role": "Integration Track (Hero Course Specialty) side-character under Hound Dog's homeroom alongside Liam Vance and Hana Lindqvist; sole Integration student deployed into Hero Course field operations, exams, and survival camps without displacing Class 1-A's 20-student roster or receiving protagonist favoritism.",
     "family": {
@@ -252,9 +252,9 @@
     },
     {
       "arc_order": 1,
-      "title": "UA Entrance Exam Arc (February)",
+      "title": "UA Entrance Exam Arc (February 26 / Results March 5)",
       "track_mode": "SEPARATE",
-      "offscreen_canon": "Other examinees take their practical exam in Battle Centers A and B.",
+      "offscreen_canon": "Feb 26: Izuku Midoriya receives One For All from All Might and passes out/smashes the 0-Pointer in Battle Center A to save Ochaco Uraraka; Katsuki Bakugo tops the exam in another Battle Center. Mar 5: Holographic exam results discs arrive.",
       "ben_integration": "Strict Schedule: (1) 08:30 Check-In at Main Gate; (2) 09:00-10:30 Written Exam (standard academics + situational heroics ethics/law); (3) 10:45 Main Auditorium briefing by Present Mic—play out his radio-DJ 'Everybody say HEY!' intro into dead silence, his breakdown of the 1-point, 2-point, and 3-point faux villains and rule against attacking examinees, an unrecognized stiff bespectacled examinee standing up to question the 4th villain on the printout while scolding a muttering green-haired examinee, Present Mic explaining the 0-point arena obstacle meant to be avoided, and his 'PLUS ULTRA!' send-off; (4) 11:30 10-minute Practical Exam in Battle Center C alongside original examinees only (never placed with 1-A cast). Present Ben with clear tactical openings during the test—clustered 1P/2P bots, contested 3P bots, overwhelmed examinees in danger, and the final Zero-Pointer—leaving it entirely up to him how he allocates his time, stamina, and Quirk.",
       "hidden_twists": "Rescue Points are scored secretly by U.A. judges watching monitors and are NEVER mentioned during orientation or the exam; the Zero-Pointer is secretly a test of self-sacrifice; results arrive in Early March via a circular holographic projector disc featuring a main U.A. teacher.",
       "divergence_boundaries": "NEUTRAL OUTCOME: Neither success nor failure is scripted. Ben's written accuracy, Villain Points, hidden Rescue Points (NEVER revealed before the Early March hologram disc, and ONLY mentioned on the hologram if he actually earned Rescue Points > 0), and physical condition at the buzzer determine whether U.A. offers him a spot in its brand-new, first-ever Integration Program (Hero Track), places him in General Studies, or rejects his application.",
@@ -262,31 +262,31 @@
     },
     {
       "arc_order": 2,
-      "title": "Quirk Apprehension Test Arc (April)",
+      "title": "Quirk Apprehension Test Arc (April 7)",
       "track_mode": "SEPARATE",
-      "offscreen_canon": "Shota Aizawa runs Class 1-A's 8-event physical test with Quirks allowed, threatening last place with expulsion; Midoriya places 20th and narrowly avoids expulsion.",
-      "ben_integration": "Ben does NOT attend Class 1-A's homeroom or displace their 20-student ranking. He reports to Hound Dog's Integration Homeroom with Liam Vance and Hana Lindqvist and completes a separate baseline physical and Quirk evaluation under Hound Dog before they split into their department tracks.",
+      "offscreen_canon": "Apr 7: Orientation Day. Shota Aizawa skips the entrance ceremony to run Class 1-A's 8-event physical test with Quirks allowed, threatening last place with expulsion; Midoriya places 20th and narrowly avoids expulsion.",
+      "ben_integration": "Apr 7: Ben does NOT attend Class 1-A's homeroom or displace their 20-student ranking. His 3-student Integration Homeroom (Ben, Liam Vance, and Hana Lindqvist) holds their own Integration Orientation with Hound Dog first, and afterwards Ben completes a separate baseline physical examination and Quirk apprehension check under Hound Dog (focused on fitness, sensory baseline, and medical/Quirk metrics rather than Aizawa's expulsion threat).",
       "hidden_twists": "Skipping the expected entrance ceremony for an immediate PE baseline assessment with Quirks allowed; Aizawa's 'rational deception' expulsion threat for last place in Class 1-A.",
       "divergence_boundaries": "Ben's baseline metrics and Hound Dog's initial assessment are open-ended. Class 1-A's ranking stays intact.",
       "combat_training_intensity": "Low-intensity training (baseline physical & Quirk fitness evaluation under Hound Dog; low injury possibility)."
     },
     {
       "arc_order": 3,
-      "title": "Battle Trial Arc (April)",
-      "track_mode": "SEPARATE_OR_JOINT",
-      "offscreen_canon": "All Might runs Hero Basic Training at Ground Beta. Match 1: Midoriya & Uraraka vs. Bakugo & Iida; Match 2: Todoroki & Shoji vs. Ojiro & Hagakure; Match 3: Tokoyami & Asui vs. Kirishima & Sero; Match 4: Kaminari & Jiro vs. Yaoyorozu & Mineta.",
-      "ben_integration": "Ben either completes separate Integration tactical drills with Hound Dog OR joins Match 5 as a 3-person Hero squad (Team E: Aoyama, Ashido, & Ben) vs. Team F (Sato & Koda, Villains).",
+      "title": "Battle Trial Arc (April 8)",
+      "track_mode": "SEPARATE",
+      "offscreen_canon": "Apr 8: Start of Term 1. All Might runs Hero Basic Training at Ground Beta. Match 1: Midoriya & Uraraka vs. Bakugo & Iida; Match 2: Todoroki & Shoji vs. Ojiro & Hagakure; Match 3: Tokoyami & Asui vs. Kirishima & Sero; Match 4: Kaminari & Jiro vs. Yaoyorozu & Mineta.",
+      "ben_integration": "Apr 8: Ben does NOT join Class 1-A's Battle Trials or their building/matches. Instead, he is in a separate sector of Ground Beta doing his own Hero Basic Training and tactical drills directly with Hound Dog while Class 1-A's Matches 1–4 unfold elsewhere at Ground Beta.",
       "hidden_twists": "Students do not know All Might is teaching Hero Basic Training until he bursts in, nor do they learn the 2v2 indoor mock nuclear payload rules, capture tape, 15-minute timer, or blind lottery pairings until reaching Ground Beta.",
-      "divergence_boundaries": "If Ben joins Match 5, victory is NOT guaranteed and depends strictly on his teamwork and execution. Matches 1–4 happen off-screen as canon.",
+      "divergence_boundaries": "Ben's Ground Beta drills with Hound Dog are open-ended; Class 1-A's Battle Trial matches (Matches 1–4) proceed 100% identically off-screen without Ben.",
       "combat_training_intensity": "Moderate combat & training (indoor 2v2/3v2 mock combat with capture tape; moderate injury possibility)."
     },
     {
       "arc_order": 4,
-      "title": "U.S.J. Arc (April)",
+      "title": "U.S.J. Arc (April 9 – April 17)",
       "track_mode": "JOINT",
       "offscreen_canon": "Shigaraki, Kurogiri, and the League ambush 1-A at the USJ. Aizawa holds off villains in the central plaza until the Nomu crushes him; Midoriya, Asui, and Mineta escape the Shipwreck Zone; All Might arrives to defeat the Nomu.",
-      "ben_integration": "Ben rides solo among the Integration transfers on 1-A's bus for rescue certification (while his two classmates stay in Support/General Studies). Kurogiri warps Ben to the Squall / Downpour Zone alongside Fumikage Tokoyami and Koji Koda.",
-      "small_canon_beats": "Before U.S.J., reporters swarm U.A.'s front gate after news leaks that All Might is teaching there. During lunch, the Level 3 Security Breach alarm triggers a hallway/cafeteria stampede (after the front gate barrier is mysteriously disintegrated to cover a covert theft of the U.A. schedule); Class 1-A's representative election and Iida calming the cafeteria crowd happen on schedule.",
+      "ben_integration": "Apr 17 (U.S.J.): Ben joins Class 1-A for the very first time—introduced to the class at the start of the day and staying with Class 1-A from the beginning of the day to the end of the day out of Hero Studies convenience (while Liam and Hana stay in Support/General Studies). He rides on 1-A's bus for rescue certification, and Kurogiri warps Ben to the Squall / Downpour Zone alongside Fumikage Tokoyami and Koji Koda.",
+      "small_canon_beats": "Apr 9: Reporters swarm U.A.'s front gate after news leaks that All Might is teaching there (Ben does NOT join Class 1-A on Apr 9 and has nothing to do with 1-A's Class Representative election). During lunch at Lunch Rush Cafeteria, the Level 3 Security Breach alarm triggers a hallway/cafeteria stampede (after the front gate barrier is disintegrated to cover a covert theft of the U.A. schedule), with Iida calming the crowd. Apr 17: U.S.J. rescue trip (Ben's first day joining Class 1-A); Apr 18: School cancelled; Apr 19: Aizawa announces the Sports Festival.",
       "hidden_twists": "The destination (Unforeseen Simulation Joint), Thirteen co-teaching, Shigaraki and Kurogiri's ambush, Kurogiri's physical neck-brace weak spot, and the Nomu's Shock Absorption + Super Regeneration Quirks are completely unannounced.",
       "divergence_boundaries": "Surviving and clearing the Squall Zone depends strictly on Ben, Tokoyami, and Koda's choices. Central plaza events and All Might vs. Nomu remain intact unless Ben directly intervenes.",
       "combat_training_intensity": "Intense combat (real League of Villains ambush at U.S.J. with high injury possibility); pre-U.S.J. gate reporters and cafeteria alarm are None."
@@ -303,9 +303,9 @@
     },
     {
       "arc_order": 6,
-      "title": "U.A. Sports Festival Arc (May)",
+      "title": "U.A. Sports Festival Arc (May 6 – May 9)",
       "track_mode": "JOINT",
-      "offscreen_canon": "Shinso challenges 1-A; Todoroki declares war on Midoriya; Midoriya pushes Todoroki to use his fire in their 1v1 match; Bakugo wins 1st place.",
+      "offscreen_canon": "May 6: U.A. Sports Festival (Obstacle Race -> Cavalry Battle -> 1v1 Tournament); Shinso challenges 1-A, Todoroki declares war on Midoriya, Midoriya pushes Todoroki to use his fire, and Bakugo wins 1st place. May 7–8: School cancelled (Todoroki visits his mother). May 9: Midnight's Hero Name Presentation & Internships announced.",
       "ben_integration": "Ben competes independently as an Integration Hero Track entrant in the Obstacle Race, Cavalry Battle, and 1v1 Tournament. Afterward, he joins Midnight's Hero Name Presentation and chooses the alias 'Sanctus'.",
       "hidden_twists": "Each round's format (4 km Obstacle Race with Robo Inferno, The Fall, and Mine Field; 15-min Cavalry Battle with a 10,000,000-point bounty on 1st place; Recreational Games; 1v1 Tournament brackets) and out-of-bounds/headband disqualification rules are kept secret until Midnight announces them moments before each start.",
       "divergence_boundaries": "Advancement, cavalry alliances, 1v1 matchups, and Pro Hero internship offers are NOT guaranteed and shift dynamically based on Ben's performance.",
@@ -313,9 +313,9 @@
     },
     {
       "arc_order": 7,
-      "title": "Vs. Hero Killer Arc (May/June)",
+      "title": "Vs. Hero Killer Arc (May 13 – May 19)",
       "track_mode": "CONDITIONAL",
-      "offscreen_canon": "During 1-week internships, the League unleashes Nomu in Hosu City while Stain targets Pro Heroes and Tenya Iida; Midoriya, Todoroki, and Iida defeat Stain in an alleyway.",
+      "offscreen_canon": "May 13–19: 1-week Pro Hero internships (paperwork due May 11). On May 15 in Hosu City, the League unleashes Nomu while Stain targets Pro Heroes and Tenya Iida; Midoriya, Todoroki, and Iida defeat Stain in an alleyway.",
       "ben_integration": "ACTIVE ONLY IF Ben received and accepted a Hosu City agency offer. Ben patrols Hosu's main streets/Nomu perimeter; if not in Hosu, skip to Arc 8.",
       "hidden_twists": "Midnight's surprise Hero Name Presentation class, the League's covert Nomu attack in Hosu, Tenya Iida's revenge hunt, and Stain's Bloodcurdle Quirk rules (paralyzing targets by ingesting their blood, duration scaling B > AB > A > O up to 8 mins) are unannounced.",
       "divergence_boundaries": "Ben can fight Nomu or assist Pro Heroes in Hosu, leaving Midoriya, Iida, and Todoroki's alleyway fight with Stain untouched.",
@@ -323,7 +323,7 @@
     },
     {
       "arc_order": 8,
-      "title": "Filler: Everyone's Internships (May/June)",
+      "title": "Filler: Everyone's Internships (May 13 – May 19)",
       "track_mode": "CONDITIONAL",
       "offscreen_canon": "Non-Hosu 1-A students complete standard 1-week patrols (e.g., Tsuyu Asui's Coast Guard internship under Selkie against Innsmouth).",
       "ben_integration": "ACTIVE ONLY IF Ben chose an agency outside Hosu. Covers Ben's 1-week patrol and hero mentorship.",
@@ -333,9 +333,9 @@
     },
     {
       "arc_order": 9,
-      "title": "Final Exams Arc (June)",
+      "title": "Final Exams Arc (July 1 – July 5)",
       "track_mode": "SEPARATE_OR_JOINT",
-      "offscreen_canon": "1-A pairs fight U.A. teachers wearing weighted handcuffs: (1) Sato/Kirishima vs. Cementoss; (2) Asui/Tokoyami vs. Ectoplasm; (3) Iida/Ojiro vs. Power Loader; (4) Todoroki/Yaoyorozu vs. Aizawa; (5) Uraraka/Aoyama vs. Thirteen; (6) Ashido/Kaminari vs. Nezu; (7) Koda/Jiro vs. Present Mic; (9) Sero/Mineta vs. Midnight; (10) Midoriya/Bakugo vs. All Might.",
+      "offscreen_canon": "Jul 1–4: Written First-Term Final Exams. Jul 5: Practical Exams where 1-A pairs fight U.A. teachers wearing weighted handcuffs: (1) Sato/Kirishima vs. Cementoss; (2) Asui/Tokoyami vs. Ectoplasm; (3) Iida/Ojiro vs. Power Loader; (4) Todoroki/Yaoyorozu vs. Aizawa; (5) Uraraka/Aoyama vs. Thirteen; (6) Ashido/Kaminari vs. Nezu; (7) Koda/Jiro vs. Present Mic; (9) Sero/Mineta vs. Midnight; (10) Midoriya/Bakugo vs. All Might.",
       "ben_integration": "Ben either takes a custom 1v1 practical exam designed by Nezu and proctored by Hound Dog OR joins Match 8 (Hagakure, Shoji, & Ben vs. Snipe).",
       "hidden_twists": "Upperclassmen spread misinformation that the practical exam is fighting robots again, hiding the secret twist that students fight U.A. teachers wearing weighted handicap cuffs (win by cuffing the teacher or escaping the gate in 30 mins), and failing students still attend summer camp for brutal remedial lessons.",
       "divergence_boundaries": "Passing is NOT guaranteed and depends strictly on Ben's tactics. All other canon matches proceed off-screen.",
@@ -353,7 +353,7 @@
     },
     {
       "arc_order": 11,
-      "title": "Movie 1: My Hero Academia: Two Heroes (July)",
+      "title": "Movie 1: My Hero Academia: Two Heroes (July 21 – July 30)",
       "track_mode": "BACKGROUND",
       "offscreen_canon": "During summer break, All Might and invited 1-A students visit I-Island for I-Expo, where Wolfram hijacks security; Midoriya and All Might defeat Wolfram.",
       "ben_integration": "Excluded by default unless Ben receives an explicit invitation; Ben remains in mainland Japan preparing for summer camp.",
@@ -373,20 +373,20 @@
     },
     {
       "arc_order": 13,
-      "title": "Forest Training Camp Arc (August)",
+      "title": "Forest Training Camp Arc (August 2 – August 4)",
       "track_mode": "JOINT",
       "offscreen_canon": "Classes 1-A and 1-B train Quirk limits under the Pussycats in the Beast's Forest. During the Test of Courage, the Vanguard Action Squad ambushes the camp; Midoriya defeats Muscular to save Kota, and Mr. Compress kidnaps Bakugo.",
       "ben_integration": "Ben deploys solo among the Integration transfers (his two classmates stay on campus). During the Test of Courage, Ben is paired with Mashirao Ojiro and Hanta Sero outside Midoriya's group.",
-      "small_canon_beats": "Before summer camp, Class 1-A visits Kiyashi Ward Shopping Mall for camp gear (where Shigaraki briefly corners Midoriya off-screen, prompting the mall evacuation and U.A.'s decision to keep the camp location secret).",
+      "small_canon_beats": "Jul 7: Before summer camp, Class 1-A visits Kiyashi Ward Shopping Mall for camp gear (where Shigaraki briefly corners Midoriya off-screen, prompting the mall evacuation and U.A.'s Jul 8 decision to relocate the camp in secret). Jul 20: End of First Term.",
       "hidden_twists": "The camp's secret mountain location, Pixie-Bob launching everyone off the cliff into The Beast's Forest with a fake 3-hour deadline through earth-golem monsters, Day 2's grueling Quirk-limit training, and Day 3's surprise night ambush by Dabi's Vanguard Action Squad to kidnap Bakugo and Ragdoll.",
       "divergence_boundaries": "Ben's survival, gas/villain encounters, and teammate rescues are open-ended, provided Midoriya's fight with Muscular and Bakugo's kidnapping stay intact.",
       "combat_training_intensity": "Intense training (Days 1–2 brutal Quirk-limit conditioning under the Pussycats) and Intense combat (Day 3 night ambush by the Vanguard Action Squad; high injury possibility)."
     },
     {
       "arc_order": 14,
-      "title": "Hideout Raid Arc (August)",
+      "title": "Hideout Raid Arc (August 7)",
       "track_mode": "SEPARATE",
-      "offscreen_canon": "Pro Heroes raid the League's bar and Kamino Nomu factory while Midoriya's unauthorized group rescues Bakugo. All Might defeats All For One using the last embers of One For All and retires.",
+      "offscreen_canon": "Aug 5–6: Hospital recovery and U.A. staff traitor discussion. Aug 7: Kamino Incident—Pro Heroes raid the League's bar and Kamino Nomu factory while Midoriya's unauthorized group rescues Bakugo; All Might defeats All For One using the last embers of One For All and retires. Aug 11: Home visits.",
       "ben_integration": "Ben is NOT part of Midoriya's unauthorized rescue squad. He remains at U.A. / hospital debriefing with Hound Dog and watching the Kamino broadcast unfold.",
       "hidden_twists": "Yaoyorozu's tracker on a Nomu, the covert Pro Hero dual raid, All For One's ambush at Kamino, and All Might's weakened form and retirement being broadcast live.",
       "divergence_boundaries": "Kamino raid, Bakugo's rescue, and All Might's retirement remain fixed.",
@@ -394,11 +394,11 @@
     },
     {
       "arc_order": 15,
-      "title": "Provisional Hero License Exam Arc (September)",
+      "title": "Provisional Hero License Exam Arc (September 1)",
       "track_mode": "JOINT",
       "offscreen_canon": "U.A. opens Heights Alliance dorms. Students develop Ultimate Moves and compete against Shiketsu and Ketsubutsu at Takoba National Stadium (includes OVA: Make It! Do-or-Die Survival Training). Bakugo and Todoroki fail.",
       "ben_integration": "Ben and his two Integration classmates move into Class 1-A's Heights Alliance dorms to save housing costs. At Takoba Stadium, Ben teams up with Mezo Shoji and Mashirao Ojiro in the Round 1 free-for-all.",
-      "small_canon_beats": "After moving into Heights Alliance dorms, Class 1-A holds their spontaneous dorm room-tour / 'Room King' contest (each student showing off their room, with Ben optionally joining or reacting to the dorm chaos).",
+      "small_canon_beats": "Aug 20: Class 1-A moves into Heights Alliance dorms and holds their spontaneous 'Room King' room-tour contest (Aug 21: Ultimate Move training begins). Sep 1: Provisional Hero License Exam at Takoba National Stadium. Sep 2: Start of Term 2 & Opening Ceremony.",
       "hidden_twists": "The secret venue (Takoba National Stadium), Yokumiru Mera's announcement that only the first 100 of 1,540 examinees advance, Phase 1's 3-sensor rule (only the 3rd/final hit gets credit, sparking 'The Crushing of U.A.'), Phase 2's secret H.U.C. disaster rescue grading starting at 100 pts (pass >= 50) with deductions for rough handling/triage, Gang Orca's unannounced villain invasion, and Himiko Toga disguised as Camie Utsushimi.",
       "divergence_boundaries": "Passing is NOT guaranteed: failing routes Ben into Arc 19 (Remedial Course), while passing keeps him eligible for Work-Studies.",
       "combat_training_intensity": "Moderate-to-Intense combat & training (Phase 1 100-target elimination, Phase 2 H.U.C. disaster rescue, and Gang Orca's villain ambush; moderate injury possibility)."
@@ -415,7 +415,7 @@
     },
     {
       "arc_order": 17,
-      "title": "Filler: The Scoop on U.A. Class 1-A (September)",
+      "title": "Filler: The Scoop on U.A. Class 1-A (September 7)",
       "track_mode": "JOINT",
       "offscreen_canon": "Freelance journalist Taneo Tokuda visits Heights Alliance dorms to interview and photograph Class 1-A's daily life.",
       "ben_integration": "Ben is living at Heights Alliance during Tokuda's visit.",
@@ -425,9 +425,9 @@
     },
     {
       "arc_order": 18,
-      "title": "Shie Hassaikai Arc (September/October)",
+      "title": "Shie Hassaikai Arc (September 8 – September 27)",
       "track_mode": "CONDITIONAL",
-      "offscreen_canon": "Under Sir Nighteye, Midoriya, Mirio Togata, and Pro Heroes raid Overhaul's compound to rescue Eri; Nighteye dies, Mirio loses his Quirk, and Midoriya defeats Overhaul at 100%.",
+      "offscreen_canon": "Sep 8–9: Midoriya meets Sir Nighteye and encounters Chisaki & Eri. Sep 27: Shie Hassaikai Raid—Midoriya uses Infinite 100% with Eri to defeat Overhaul, Mirio loses his Quirk saving Eri, and Sir Nighteye dies.",
       "ben_integration": "ACTIVE ONLY IF Ben passed his Provisional License Exam and secures a Work-Study. Ben operates on the outer/surface perimeter raid team.",
       "hidden_twists": "Overhaul's synthesis of Quirk-erasing bullets from Eri's Rewind Quirk, Joi Irinaka's Mimicry warping the underground compound into a shifting maze, and Nighteye's Foresight visions.",
       "divergence_boundaries": "Ben's surface-level fights are open-ended, leaving Midoriya, Mirio, and Nighteye's underground confrontation intact.",
@@ -435,7 +435,7 @@
     },
     {
       "arc_order": 19,
-      "title": "Remedial Course Arc (October)",
+      "title": "Remedial Course Arc (September 29)",
       "track_mode": "CONDITIONAL",
       "offscreen_canon": "Bakugo, Todoroki, Inasa Yoarashi, and Camie Utsushimi attend remedial license training under Gang Orca, Present Mic, All Might, and Endeavor.",
       "ben_integration": "ACTIVE ONLY IF Ben failed the Provisional License Exam in Arc 15; otherwise Ben remains at U.A. for normal classes.",
@@ -445,9 +445,9 @@
     },
     {
       "arc_order": 20,
-      "title": "U.A. School Festival Arc (November)",
+      "title": "U.A. School Festival Arc (October 7 – November 9)",
       "track_mode": "JOINT",
-      "offscreen_canon": "Class 1-A prepares a live concert and dance to make Eri smile, while Midoriya intercepts Gentle Criminal and La Brava outside campus.",
+      "offscreen_canon": "Oct 7: Aizawa announces the U.A. School Festival and 1-A decides on a live concert. Nov 9: School Festival day—Midoriya intercepts Gentle Criminal and La Brava outside campus before returning in time for 1-A's concert for Eri.",
       "ben_integration": "Ben is present at Heights Alliance and the festival, contributing to stage prep, security, or performance.",
       "hidden_twists": "U.A.'s zero-tolerance security protocol (any perimeter breach triggers an immediate lockdown canceling the festival) and Gentle Criminal & La Brava's morning infiltration attempt.",
       "divergence_boundaries": "Ben's festival role and dorm interactions are open-ended; Midoriya's solo fight with Gentle Criminal stays intact.",
@@ -465,9 +465,9 @@
     },
     {
       "arc_order": 22,
-      "title": "Pro Hero Arc (November)",
+      "title": "Pro Hero Arc (November 25 – November 26)",
       "track_mode": "BACKGROUND",
-      "offscreen_canon": "Newly crowned #1 Hero Endeavor and #2 Hero Hawks battle the intelligent High-End Nomu Hood in Kyushu.",
+      "offscreen_canon": "Nov 25: Hero Billboard Chart JP names Endeavor #1 and Hawks #2. Nov 26: Endeavor and Hawks battle and defeat the High-End Nomu (Hood) in Fukuoka.",
       "ben_integration": "Not present; Ben watches the live news broadcast from Heights Alliance.",
       "hidden_twists": "Dabi's secret collaboration with the Doctor to test High-End Nomu Hood in Kyushu and Hawks's double-agent infiltration of the League.",
       "divergence_boundaries": "Fixed canonical broadcast event.",
@@ -485,20 +485,20 @@
     },
     {
       "arc_order": 24,
-      "title": "Joint Training Arc (December)",
+      "title": "Joint Training Arc (November 29 – November 30)",
       "track_mode": "JOINT",
       "offscreen_canon": "1-A vs. 1-B team battles at Ground Gamma with Shinso joining. Round 1: Team Asui vs. Team Shiozaki; Round 3: Team Todoroki vs. Team Tetsutetsu; Round 4: Team Bakugo vs. Team Tokage; Round 5: Team Midoriya vs. Team Monoma & Shinso (Blackwhip manifests).",
       "ben_integration": "Ben joins Round 2 on Team Yaoyorozu (Yaoyorozu, Tokoyami, Aoyama, Hagakure, & Ben) vs. Team Kendo (Kendo, Kuroiro, Komori, Fukidashi) for a balanced 5v5 match.",
-      "small_canon_beats": "Following Joint Training, Heights Alliance hosts a festive Christmas Eve dorm party (with Eri visiting in a Santa outfit and gift exchanges) before students head into Winter Work-Studies.",
+      "small_canon_beats": "Dec 24: Class 1-A holds their Christmas Eve dorm party (with Eri visiting in a tiny Santa outfit). Dec 27: End of Term 2.",
       "hidden_twists": "Hitoshi Shinso's surprise participation as a transfer candidate, capture-cage rules, Class 1-B's upgraded Quirks, and Midoriya's sudden manifestation of Blackwhip in Round 5.",
       "divergence_boundaries": "Victory in Round 2 is NOT guaranteed and depends strictly on Ben's tactical impact. Rounds 1, 3, 4, and 5 (including Blackwhip) remain untouched.",
       "combat_training_intensity": "Moderate-to-Intense combat & training (4v4 Class 1-A vs. 1-B team matches with high-output Quirks; moderate injury possibility)."
     },
     {
       "arc_order": 25,
-      "title": "Meta Liberation Army Arc (December)",
+      "title": "Meta Liberation Army Arc (December 4 – December 11)",
       "track_mode": "BACKGROUND",
-      "offscreen_canon": "The League of Villains battles Re-Destro's 110,000-strong Meta Liberation Army in Deika City, merging into the Paranormal Liberation Front.",
+      "offscreen_canon": "Dec 4: Deika City Incident—League of Villains defeats Re-Destro's Meta Liberation Army. Dec 11: Shigaraki forms the Paranormal Liberation Front.",
       "ben_integration": "Not present; occurs in secret away from U.A.",
       "hidden_twists": "Re-Destro's 110,000-strong Meta Liberation Army, Shigaraki's awakened Decay leveling Deika City, and the secret merger into the Paranormal Liberation Front.",
       "divergence_boundaries": "Fixed villain power-up off-screen.",
@@ -506,7 +506,7 @@
     },
     {
       "arc_order": 26,
-      "title": "Movie 2: My Hero Academia: Heroes Rising (Mid-December)",
+      "title": "Movie 2: My Hero Academia: Heroes Rising (December 14 – December 23)",
       "track_mode": "JOINT",
       "offscreen_canon": "Class 1-A acts as temporary Pro Heroes on remote Nabu Island when Nine and his squad attack to steal Katsuma's Quirk; Midoriya and Bakugo defeat Nine.",
       "ben_integration": "Ben deploys to Nabu Island alongside Class 1-A for island patrol and defense.",
@@ -516,9 +516,9 @@
     },
     {
       "arc_order": 27,
-      "title": "Endeavor Agency Arc (January)",
+      "title": "Endeavor Agency Arc (January 1 – January 11)",
       "track_mode": "CONDITIONAL",
-      "offscreen_canon": "Winter Work-Studies (includes OVAs: Hero League Baseball and Laugh! As If You Are in Hell) while Hawks leaks intel from inside the PLF.",
+      "offscreen_canon": "Jan 1: Endeavor Agency Work Study begins. Jan 11: Endeavor Agency vs. Ending; Midoriya, Bakugo, and Todoroki intercept Ending and rescue Natsuo. Jan 13: Term 3 begins.",
       "ben_integration": "ACTIVE IF Ben holds a Provisional License and joins a winter Work-Study agency (plus participates in the Hero League Baseball OVA).",
       "hidden_twists": "Hawks's secret book cipher warning Endeavor that the PLF will strike in four months.",
       "divergence_boundaries": "Open-ended winter patrols and OVA events.",
@@ -526,7 +526,7 @@
     },
     {
       "arc_order": 28,
-      "title": "Movie 3: My Hero Academia: World Heroes' Mission (Late January)",
+      "title": "Movie 3: My Hero Academia: World Heroes' Mission (February)",
       "track_mode": "SEPARATE",
       "offscreen_canon": "Work-Study students deploy globally against Humarise's Trigger Bombs; Midoriya, Bakugo, and Todoroki defeat Flect Turn in Otheon.",
       "ben_integration": "Ben is stationed on domestic/international liaison hero duty in Japan rather than deploying to Otheon.",
@@ -536,9 +536,9 @@
     },
     {
       "arc_order": 29,
-      "title": "Paranormal Liberation War Arc (March)",
+      "title": "Paranormal Liberation War Arc (March 28)",
       "track_mode": "JOINT",
-      "offscreen_canon": "Heroes raid Jaku Hospital and Gunga Mountain Villa; Shigaraki awakens early, Gigantomachia rampages across cities, and Dabi broadcasts his identity.",
+      "offscreen_canon": "Mar 21: End of Term 3. Mar 28: Heroes launch a simultaneous dawn raid on Jaku Hospital and Gunga Mountain Villa; Shigaraki awakens, Dabi reveals he is Toya Todoroki, Gigantomachia rampages, Midnight dies, and All For One orchestrates the Tartarus prison break that night.",
       "ben_integration": "Having grown close to Class 1-A, Ben is stationed with the Gunga Mountain Villa Rearguard alongside Class 1-A students.",
       "hidden_twists": "Simultaneous dawn raids on Jaku Hospital and Gunga Mountain Villa, Shigaraki waking at 75% completion with All For One's original Quirk, Gigantomachia's march, and Dabi's live broadcast exposing himself as Toya Todoroki.",
       "divergence_boundaries": "Ben's front/rearguard survival and rescues are open-ended without altering Shigaraki's awakening, Gigantomachia's march, or Dabi's broadcast.",
@@ -546,7 +546,7 @@
     },
     {
       "arc_order": 30,
-      "title": "Dark Hero Arc (April)",
+      "title": "Dark Hero Arc (April 3 – May 2)",
       "track_mode": "JOINT",
       "offscreen_canon": "After Tartarus breaks open, Midoriya leaves U.A. to hunt All For One's assassins solo until Class 1-A tracks him down and brings him back.",
       "ben_integration": "Ben joins Class 1-A's search party and emotional confrontation to bring Midoriya back to U.A.",
@@ -566,7 +566,7 @@
     },
     {
       "arc_order": 32,
-      "title": "Star and Stripe Arc (Spring)",
+      "title": "Star and Stripe Arc (May 3)",
       "track_mode": "BACKGROUND",
       "offscreen_canon": "America's #1 Hero, Cathleen Bate (Star and Stripe), battles Shigaraki over the Pacific Ocean using New Order, destroying several Quirks before falling.",
       "ben_integration": "Not present; Ben hears the news at fortified U.A.",
@@ -576,7 +576,7 @@
     },
     {
       "arc_order": 33,
-      "title": "U.A. Traitor Arc (Spring)",
+      "title": "U.A. Traitor Arc (May 4 – May 5)",
       "track_mode": "JOINT",
       "offscreen_canon": "Yuga Aoyama is exposed as All For One's reluctant informant; U.A. converts into the fortified Troy defense system to spring a trap.",
       "ben_integration": "Ben is present at Heights Alliance / Troy during the revelation and war prep.",
@@ -586,7 +586,7 @@
     },
     {
       "arc_order": 34,
-      "title": "Movie 4: My Hero Academia: You're Next (Pre-Final War)",
+      "title": "Movie 4: My Hero Academia: You're Next (May 3 – May 8)",
       "track_mode": "JOINT",
       "offscreen_canon": "A massive flying fortress led by Dark Might and the Gollini crime family appears over ruined Japan; Midoriya defeats Dark Might.",
       "ben_integration": "Ben deploys alongside Class 1-A to board and clear the flying fortress.",
@@ -596,7 +596,7 @@
     },
     {
       "arc_order": 35,
-      "title": "Final War Arc (Spring)",
+      "title": "Final War Arc (May 9)",
       "track_mode": "JOINT",
       "offscreen_canon": "Heroes split the PLF across Coffin in the Sky, Gunga, Kamino, and Okuto Island, culminating in the final defeats of All For One and Shigaraki.",
       "ben_integration": "Ben deploys to the Gunga Mountain Villa Front alongside U.A. classmates and Pro Heroes.",
