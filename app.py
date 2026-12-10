@@ -1377,9 +1377,6 @@ def _advance_calendar(cal, minutes_elapsed):
 def get_biofield_progression(player, state: dict | None = None):
     mastery = max(0, min(100, int(player.get("quirk_training_mastery", 0))))
     slingshot_unlocked = bool(player.get("reverse_cobweb_slingshot_unlocked", False))
-    passive_cap = 300 if mastery >= 75 else (150 if mastery >= 35 else 60)
-    passive_active = max(0, int(player.get("passive_strands_active", 0)))
-    active_used = max(0, int(player.get("active_kinetic_strands_used", 0)))
 
     if mastery >= 75:
         player["quirk_stage"] = "Mastery Control (Bio-Threading: ~35–50m | ~250–300 Passive Strands)"
@@ -1472,6 +1469,9 @@ def _build_live_constraints(state, last_user_action: str = ""):
     stamina = player.get("stamina", 100)
     mastery = max(0, min(100, int(player.get("quirk_training_mastery", 0))))
     slingshot_unlocked = bool(player.get("reverse_cobweb_slingshot_unlocked", False))
+    passive_cap = 300 if mastery >= 75 else (150 if mastery >= 35 else 60)
+    passive_active = max(0, int(player.get("passive_strands_active", 0)))
+    active_used = max(0, int(player.get("active_kinetic_strands_used", 0)))
     lenses_str = "Wearing -1.0 lenses" if player.get("wearing_lenses", True) else "NO lenses (slight distance blur—no passive radar to compensate)"
     injuries = ", ".join(player.get("injuries", [])) or "None"
     npcs = ", ".join(str(x) for x in ledger.get("npcs_present", [])) or "None listed"
