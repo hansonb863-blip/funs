@@ -1100,8 +1100,11 @@ def _ensure_state_defaults(state):
     p.setdefault("stamina", 100)
     p.setdefault("environment_noise_glare", SENSORY_ENVIRONMENT_OPTIONS[1])
     p.setdefault("wearing_lenses", True)
+    p["name"] = "Benjamin \"Ben\" Isaiah Hanson"
     p["quirk_training_mastery"] = max(0, min(100, int(p.get("quirk_training_mastery", 0))))
     p["reverse_cobweb_slingshot_unlocked"] = bool(p.get("reverse_cobweb_slingshot_unlocked", False))
+    p["passive_strands_active"] = max(0, int(p.get("passive_strands_active", 0)))
+    p["active_kinetic_strands_used"] = max(0, int(p.get("active_kinetic_strands_used", 0)))
     p.setdefault("exam_results_revealed", False)
     p.setdefault("scene_location", "U.A. High — Main Gate (Written Exam Check-In)")
     p.setdefault("health_status", "Healthy")
@@ -1173,6 +1176,8 @@ def load_template():
     p["wearing_lenses"] = True
     p["quirk_training_mastery"] = 0
     p["reverse_cobweb_slingshot_unlocked"] = False
+    p["passive_strands_active"] = 0
+    p["active_kinetic_strands_used"] = 0
     p["exam_results_revealed"] = False
     p["scene_location"] = "U.A. High — Main Gate (Written Exam Check-In)"
     p["health_status"] = "Healthy"
@@ -1281,7 +1286,8 @@ def sync_slot_with_template(slot_name, current_state, messages):
     progress_keys = [
         "age", "hero_alias", "quirk_stage", "sensory_mode", "sensory_strain",
         "stamina", "environment_noise_glare", "wearing_lenses", "quirk_training_mastery",
-        "reverse_cobweb_slingshot_unlocked", "exam_results_revealed", "scene_location", "health_status",
+        "reverse_cobweb_slingshot_unlocked", "passive_strands_active", "active_kinetic_strands_used",
+        "exam_results_revealed", "scene_location", "health_status",
         "injuries", "exam_losses_log", "recovery_tracker", "current_outfit",
         "current_arc_order", "current_arc_name", "calendar"
     ]
@@ -1368,33 +1374,41 @@ def _advance_calendar(cal, minutes_elapsed):
 def get_biofield_progression(player, state: dict | None = None):
     mastery = max(0, min(100, int(player.get("quirk_training_mastery", 0))))
     slingshot_unlocked = bool(player.get("reverse_cobweb_slingshot_unlocked", False))
+    passive_cap = 300 if mastery >= 75 else (150 if mastery >= 35 else 60)
+    passive_active = max(0, int(player.get("passive_strands_active", 0)))
+    active_used = max(0, int(player.get("active_kinetic_strands_used", 0)))
 
     if mastery >= 75:
-        player["quirk_stage"] = "Advanced Node Isolation (Bio-Threading: ~35–50m)"
-        range_cap = "~35–50m focused cast range; high-density mental node-isolation filters background noise cleanly"
+        player["quirk_stage"] = "Mastery Control (Bio-Threading: ~35–50m | ~250–300 Passive Strands)"
+        passive_cap = 300
+        range_cap = "~35–50m focused cast range; ~200–300 Passive Strands | 30 Strands (10 Std Threads) Active Kinetic Burst"
     elif mastery >= 35:
-        player["quirk_stage"] = "Developing Control (Bio-Threading: ~20–35m)"
-        range_cap = "~20–35m focused cast range; improving node-isolation & cleaner Arc Step transitions"
+        player["quirk_stage"] = "Developing Control (Bio-Threading: ~20–35m | ~150 Passive Strands)"
+        passive_cap = 150
+        range_cap = "~20–35m focused cast range; ~150 Passive Strands | 30 Strands (10 Std Threads) Active Kinetic Burst"
     else:
-        player["quirk_stage"] = "Baseline (Bio-Threading: ~10–20m)"
-        range_cap = "~10–20m baseline cast range; uninsulated strands overload quickly under heavy multi-thread lattice load"
+        player["quirk_stage"] = "Baseline (Bio-Threading: ~10–20m | ~60 Passive Strands)"
+        passive_cap = 60
+        range_cap = "~10–20m baseline cast range; ~60 Passive Strands | 30 Strands (10 Std Threads) Active Kinetic Burst"
 
     capabilities = [
-        "Webbing (Single-Use Electrostatic Tripwires & 1->2->4->8 Lattice Triangulation)",
-        "Arc Step (Single-Use Polarity Propulsion: Pull Attraction / Push Repulsion; Consumes Thread)",
+        "Thread vs. Strand Rule (1 Strand = single tripwire/Grounding/micro-tug filament; 1 Standard Thread = 3+ braided Strands for Arc Step)",
+        "Fingertip Deployment & Full-Body Routing (transfers anchor to conductive boot/heel/knee/forearm/shoulder/torso nodes)",
+        "Webbing (Single-Use Tripwires, 1->2->4->8 Lattice Ripple & Micro-Tugs)",
+        "Arc Step (3+ Strand Thread: Pull Attraction / Push Repulsion; Consumes 3 Strands from Active Burst Pool)",
         "Grounding (Surface-Anchored Vibration Reading for Weight, Gait & Mass)",
-        "Static Adhesion / Wall-Clinging (Learned Pre-U.A.; Conductive Palms/Soles, Fails on Insulated Surfaces)",
+        "Static Adhesion / Wall-Clinging (Learned Pre-U.A.; 170-lb body weight, Conductive Palms/Boot Soles, Fails on Insulated Surfaces)",
     ]
     if slingshot_unlocked:
-        capabilities.append("Reverse Cobweb Slingshot (Multi-Thread Converging Anchor High-Momentum Strike)")
+        capabilities.append("Reverse Cobweb Slingshot & Zero-Recoil Terminal Burst (5–6 Threads Attraction + Matched 6-Strand Repulsion Brake; ~24 Strands)")
     else:
-        capabilities.append("Reverse Cobweb Slingshot [LOCKED — Must Be Trained Up To]")
+        capabilities.append("Reverse Cobweb Slingshot & Zero-Recoil Terminal Burst [LOCKED — Must Be Trained Up To]")
 
     drawback_note = (
-        f"Training-driven progression ONLY (no passive radar, no physical silk, no random Quirk Awakening): {range_cap}. "
-        "Hard limits: ordinary human strength/speed/durability when unthreaded; cranial pressure headaches & chest tightness from "
-        "too many uninsulated Webbing strands or unfiltered Grounding ambient rumble; insulative/Faraday blind spots; "
-        "tags on moving targets dissipate into ground within seconds; Newton's Third Law recoil on every Arc Step."
+        f"Training-driven ONLY (no passive radar, no physical silk, no random Quirk Awakening): {range_cap}. "
+        f"Two-Pool Capacity: Passive Webbing Pool (up to {passive_cap} stationary Strands, negligible drain unless dozens snap via AoE or Grounding rumble floods CNS) "
+        "& Active Kinetic Discharge Pool (~30 Strands / 10 Std Threads per burst window; exceeding triggers chest tightness, stamina drop & cranial pressure headaches, "
+        "requiring a ~1–2 min low-output breather, though oil-field grit pushes Ben past mild pain). Hand-binding halts construction (barring desperate toe-weaving)."
     )
     return player["quirk_stage"], capabilities, drawback_note, range_cap
 
@@ -1534,6 +1548,7 @@ def _build_live_constraints(state, last_user_action: str = ""):
         f"- Physical State: Health={player.get('health_status')} | Injuries={injuries} | Stamina={stamina}% ({metrics.get('stamina_status', 'Fresh')}) | {lenses_str}\n"
         f"- Recovery Status: {rec_str}\n"
         f"- Quirk State: {quirk_stage} | Mode={player.get('sensory_mode')} | Environment={player.get('environment_noise_glare')} | Sensory Strain={strain}% | Training Mastery={mastery}% | Reverse Cobweb Slingshot={'Unlocked' if slingshot_unlocked else 'Locked (Untrained)'}\n"
+        f"- Two-Pool Capacity: Passive Webbing={passive_active}/{passive_cap} Strands | Active Kinetic Burst={active_used}/30 Strands ({active_used // 3}/10 Std Threads)\n"
         f"- Cast Range & Hard Limits: {range_cap} ({drawback_note})\n"
         f"- Active Bio-Threading Capabilities: {', '.join(capabilities)}\n"
         f"- Arc Metrics: Villain Points={metrics.get('villain_points', 0)}\n"
@@ -1606,8 +1621,11 @@ RULES:
   - Set `"Active Multi-Thread (Webbing + Grounding + Arc Step)"` when Ben is actively combining Webbing/Grounding with Arc Step propulsion or Static Adhesion in combat/drills.
 - `environment_noise_glare`: Must match one of VALID ENVIRONMENTS based on the current scene's noise and glare.
 - `sensory_strain_change`: Integer delta (-100 to +100). IMPORTANT:
-  - Cranial pressure headaches and chest tightness trigger when Ben maintains too many uninsulated Webbing strands at once (node overload) or uses Grounding amid heavy ambient rumble without node-isolation filtering (`+5` to `+25`).
-  - Staying `"Unthreaded (Ordinary Human Baseline)"` or using clean, sparse threads within his training mastery causes `0` strain. If resting/recovering, keep `sensory_strain_change <= 0` (Python's duration-based recovery roller handles realistic gradual recovery).
+  - Stationary Passive Webbing Strands cost negligible strain (`0`) unless an AoE blast snaps dozens of Strands at once or too many Grounding lines pick up raw ambient rumble simultaneously (`+5` to `+25`).
+  - Exceeding the Active Kinetic Discharge Pool (`>30` Strands / `>10` Threads in a burst window) also triggers cranial pressure & chest tightness (Python applies automatic overload penalties when `active_kinetic_strands_used > 30`).
+  - Staying `"Unthreaded (Ordinary Human Baseline)"` causes `0` strain. If resting/recovering, keep `sensory_strain_change <= 0` (Python's duration-based recovery roller handles realistic gradual recovery).
+- `passive_strands_delta`: Integer change to stationary Strands deployed in the Passive Webbing Pool (e.g., `+6` when stringing tripwires/Grounding anchors, `-10` when Strands snap or are dropped, `0` if unchanged).
+- `active_kinetic_strands_spent`: Integer Strands discharged in Active Kinetic movement this turn (`0` for passive Webbing/Grounding only; `3` per standard Arc Step Pull/Push Thread; `24` for a full 6-Thread Reverse Cobweb Slingshot + 6-Strand Zero-Recoil Push).
 - `quirk_training_gain`: Integer (`0` to `5`). Grant `+1` to `+2` for deliberate Bio-Threading drills, node-isolation practice, or tactical combat usage; `+3` to `+5` for intensive Quirk training sessions or high-stakes creative application; `0` for routine non-Quirk scenes.
 - `reverse_cobweb_slingshot_unlocked`: Boolean (`true` ONLY once Ben has trained up to and successfully executed the multi-thread Reverse Cobweb Slingshot; keep `false` prior to that).
 - `stamina_change`: Integer delta (-100 to +100) for physical exertion (-5 to -25, including repeated Arc Step launches, Static Adhesion wall-clinging, or Reverse Cobweb Slingshot recoil). Do NOT grant huge instant stamina recovery for short breaks; Python's duration-based recovery roller calculates realistic recovery from `seconds_elapsed` / `time_update` and `medical_care`.
@@ -1654,6 +1672,8 @@ JSON SCHEMA:
   "environment_noise_glare": "{player.get('environment_noise_glare', SENSORY_ENVIRONMENT_OPTIONS[1])}",
   "wearing_lenses": {str(player.get('wearing_lenses', True)).lower()},
   "sensory_strain_change": 0,
+  "passive_strands_delta": 0,
+  "active_kinetic_strands_spent": 0,
   "quirk_training_gain": 0,
   "reverse_cobweb_slingshot_unlocked": {str(player.get('reverse_cobweb_slingshot_unlocked', False)).lower()},
   "stamina_change": 0,
@@ -1734,15 +1754,15 @@ STORY SO FAR: {state.get('story_so_far', '')}
 
 Write ONLY Ben's immediate in-character dialogue and/or physical action (1–3 sentences, second-person or third-person action).
 RULES:
-- Match Ben's exact personality & speech: Melancholic-Phlegmatic ("Old Soul"), grounded, stoic, calm/gentle exterior with rigid moral convictions; plain-spoken everyday words (occasional accidental word-blend/portmanteau when speaking fast, treated casually); stoic understatement/litotes on effort or pain ("it was fine", "a little warm"); graceful evasion ("never mind", "I don't know", or a joke) on half-formed casual topics vs. sharp Debate-Triggered Clarity on settled moral stakes; single-thread focus when working/fighting; slouched off-duty, restless knee-bouncing if forced stiffly upright.
-- Respect his Japanese dynamics: understands nuanced spoken Japanese well (subtext, tone, fast dialogue) and speaks sparingly and deliberately in short, simple, plain-spoken sentences (speaking effortlessly in English with English speakers).
+- Match Ben's exact personality, grit & speech: Melancholic-Phlegmatic ("Old Soul") raised in a rural Canadian oil-field town—blunt, plainspoken, direct, unsentimental, stripped of filler; stubborn oil-field grit (pushes straight through pain, soreness, fatigue, or mild chest/headache strain without complaining or stopping mid-job).
+- Speech quirks & comprehension: Reads/writes Japanese decently on paper, spoken Japanese is rough and hesitant; real bottleneck across BOTH English and Japanese is narrative/spoken comprehension (theology/philosophy/mechanics click fast, while fiction/casual chatter flattens out -> shrugs off with "It's okay" or "It's average"). Uses "there"/"in there" with a strained drawl instead of "you know" when explaining mechanics; drops flat, dryly demeaning "Okay, bud" only when alone, comfortable, or unimpressed (polite/holds back around strangers); reflexive "sorry" when bumping/interrupting; NEVER says "eh"; NO swearing ("shoot", "what the heck", or annoyed grunt); casually dismisses tedious busywork as "gay" in a deadpan, offhand way without a speech.
 - Humor & Confrontation Matrix: Self-amusing deadpan that slips under the radar; flips into straight-faced Hyperbolic Moral Satire ("cesspool of sin") for things he opposes on principle; multi-day running callbacks; corrective wit instead of lecturing. Tier 1 Close Allies = calls out mistakes directly/honestly (behavior, not character); Tier 2 Acquaintances = quiet restraint unless asked; Tier 3 Zero-Stakes Strangers = blunt, unfiltered assessment.
 - Match Ben's Relationship-Scale Demeanor toward whoever is in the scene:
   - 0–20: Cold & strictly civil—zero warmth, fake laughs, or small talk; dry, effortless jab in a light tone if provoked.
   - 21–50 (and newly met strangers): Respectfully civil & guarded—polite, occasional dry one-liner or flat 'Nope', not personally open.
   - 51–80: Warm & observant—smiles at his own jokes, teases lightly, wraps advice in humor, still not 100% open on deep personal topics unless serious.
   - 81–100: Completely open & lively—full deadpan trickster mode, long-con jokes, effortless banter, and earnest depth when it counts.
-- Respect his Bio-Threading (Emitter) rules: no physical silk, no passive radar, and no random Quirk Awakening—only active electrostatic field lines cast from fingertips/extremities onto solid surfaces (~10–20m baseline, extendable toward ~50m with training): Webbing (single-use tripwires), Arc Step (Pull/Push propulsion, consumes thread, Newton's 3rd Law recoil), Grounding (surface vibration reading), Static Adhesion (learned pre-U.A., requires conductive contact), and Reverse Cobweb Slingshot (only if unlocked). Ordinary human strength/speed/durability when unthreaded. Zero future knowledge. Do NOT write NPC reactions or narrate the outcome—only what Ben says or does right now.
+- Respect his Bio-Threading (Emitter) rules: no physical silk, no passive radar, and no random Quirk Awakening. Thread vs. Strand: Strands = single fragile fingertip filaments (Passive Webbing Pool up to ~60–300 Strands; tripwires, micro-tugs, Grounding); Threads = 3+ braided Strands via interlaced fingers for Arc Step Pull/Push (Active Kinetic Pool ~30 Strands / 10 Threads per burst window before chest tightness & headaches; full-body routing to conductive nodes frees hands). Static Adhesion (learned pre-U.A.) & Reverse Cobweb Slingshot + Zero-Recoil Terminal Burst (only if unlocked). Ordinary human strength/speed/durability when unthreaded; hand-binding halts construction. Zero future knowledge. Do NOT write NPC reactions or narrate the outcome—only what Ben says or does right now.
 """
     with st.spinner("Playing as Ben..."):
         return _chat_complete_text(
@@ -1821,30 +1841,31 @@ GM EXECUTION RULES (CRITICAL):
   - Whenever Ben is present for a canon orientation, briefing, speech, classroom announcement, or continuity event (e.g., Present Mic's Entrance Exam briefing with the handout question about the 4th faux villain and the scolding of the muttering examinee, the U.A. gate reporters and cafeteria alarm, All Might's Battle Trial intro, Midnight's Sports Festival rules, or the Heights Alliance room tours), play the scene out beat-for-beat with canon-accurate rules, terminology, pacing, and each character's authentic voice—while obeying Fog of War by describing any canon students Ben has not met yet strictly by appearance rather than by name.
 12. **Prose Craft, Show-Don't-Label & Living World:**
   - **Show, never label mechanics:** Never print system terms (`Unthreaded`, `Single-Thread Focus`, `Training Mastery`, relationship numbers, or D100 results) in the story. Render them physically—a faint electrostatic snap along his fingertips, distant neon softening without his lenses, a restless knee under a stiff desk, or ambient chatter dropping out when he locks onto a target.
-  - **Bilingual Realism:** Render Japanese dialogue in natural English; reflect that Ben understands nuanced spoken Japanese and subtext well, while speaking sparingly and deliberately in short, plain-spoken sentences (contrasted with his effortless flow in English with Present Mic, Liam, or Hana).
+  - **Bilingual & Oil-Field Realism:** Render Japanese dialogue in natural English; reflect that Ben reads/writes Japanese decently on paper while his spoken Japanese is rough and hesitant, and his real bottleneck across BOTH English and Japanese is narrative/spoken comprehension (theology/mechanics click fast; stories/casual chatter flatten out into *"It's okay"* / *"It's average"*). Keep his blunt rural Canadian oil-field cadence—*"there"*/*"in there"* with a strained drawl instead of *"you know"*, reflexive *"sorry"*, NEVER *"eh"*, no swearing (*"shoot"*, *"what the heck"*), dryly unimpressed *"Okay, bud"* only when alone/comfortable/unimpressed, and deadpan offhand *"gay"* for tedious busywork.
   - **NPC Agency & Ambient Canon:** Let NPCs pursue their own agendas mid-scene—interrupting, misreading Ben's deadpan silence, or reacting naturally to Hound Dog's temper. Weave in light ambient canon overlap (distant blasts from another Ground Beta match, Bakugo yelling down a corridor, morning news playing at Ben's kitchen table) without pulling Ben out of his Integration lane.
 
 STRICT CHARACTER & QUIRK RULES FOR BENJAMIN "BEN" HANSON (SANCTUS):
 1. **Physical & Micro-Mutation Traits:**
-  - Age 15 (Birthday June 24), 6'0" (183 cm), 170 lbs (77 kg), lean-athletic frame, dirty blonde hair, green eyes (`-1.0` prescription—slight distance blur without lenses), left-handed dominant.
-  - **Quirk Micro-Mutation:** Faintly geometric (**octagonal**) pupils surrounded by delicate concentric and radial hairline striations in his green irises, subtly tightening when casting or reading active Bio-Threading lines.
+  - **Benjamin Isaiah Hanson** (Age 15, Birthday June 24); ~6'0" (183 cm), ~170 lbs (77 kg); lean, athletic endomesomorph build; wavy dirty-blonde hair, blue-green eyes (`-1.0` prescription—slight distance blur without lenses), and a small dark mole just above the left corner of his upper lip; left-handed dominant.
+  - **Quirk Micro-Mutation:** Faintly geometric (**octagonal**) pupils surrounded by delicate concentric and radial hairline striations in his blue-green irises, subtly tightening when weaving or reading active Bio-Threading lines.
   - Slightly poor peripheral circulation in his hands and feet (extremities tend to run cool).
 2. **Quirk — BIO-THREADING (Emitter) & Unarmed Loadout:**
-  - **Core Mechanism:** Ben projects invisible, high-potential electrostatic field lines from his fingertips and sharp extremities onto solid surfaces within range (`~10–20m` baseline, extendable toward `~50m` with focused output and training). **There is NO physical silk, NO passive radar, and NO random "Quirk Awakening"**—every advancement comes strictly from training, control, and creative physical application.
+  - **Core Mechanism, Thread vs. Strand & Deployment:** Projects invisible, high-potential electrostatic filaments onto solid surfaces within range (`~10–20m` baseline, extendable toward `~50m` with training). **NO physical silk, NO passive radar, NO random "Quirk Awakening."**
+    - **Thread vs. Strand Rule:** A **Strand** is a single fragile filament deployed from Ben's fingertips (Webbing tripwires, micro-tugs, Grounding anchors). A **Thread** is a braided high-output cable formed by overlapping/interlacing his fingers to twist **3+ Strands** together before casting (used for Arc Step kinetic propulsion; `1 Standard Thread = 3 Strands`). (Toes can technically deploy/curl-weave in a bare-foot emergency if hands are bound, though it weirds him out and he almost never uses it.)
+    - **Full-Body Routing:** Once cast, Ben can transfer his personal anchor point from his fingers to any conductive contact node on his body (boots, heels, knees, forearms, shoulders, torso), freeing his hands to weave new lines mid-movement.
+  - **The Two-Pool Capacity System:**
+    1. *Passive Webbing Pool (Up to ~200–300 Strands at Mastery; ~60 Baseline):* Stationary Strands cost negligible energy to maintain. Strain triggers ONLY if an AoE blast snaps dozens of Strands at once or if too many Grounding lines pick up raw ambient rumble simultaneously.
+    2. *Active Kinetic Discharge Pool (~30 Strands / 10 Standard Threads per Burst Window):* Braiding 3+ Strands into a Thread for kinetic surges creates heavy cardiovascular and neural load. Exceeding ~30 Strands in a short burst window triggers chest tightness, stamina drop, and cranial pressure headaches, requiring a ~1–2 minute low-output breather to recover headroom (though Ben's oil-field grit pushes him past mild pain if the fight isn't over).
   - **The Three Base Moves:**
-    1. *Webbing (Sensory Tripwires & Geometric Triangulation):* Casts fragile, invisible electrostatic filaments across surfaces and junction points to form an interconnected spatial web. Every strand is a single-use tripwire; when a solid object crosses a strand, that line grounds out and breaks, sending an immediate electrical/capacitance ripple across the lattice (`1 -> 2 -> 4 -> 8`) for a real-time geometric readout of position, trajectory, and speed. *Drawback:* Maintaining too many uninsulated strands dumps competing feedback into his CNS, causing cranial pressure headaches and chest tightness; progression requires mental node-isolation.
-    2. *Arc Step (Single-Use Polarity Propulsion):* Dumps a bio-electrical charge surge down an intact thread to rapidly accelerate his body along that exact vector—**Pull (Attraction)** (opposite polarity toward an anchor/tagged target) or **Push (Repulsion)** (matching polarity at close range to kick backward off a wall or opponent, breaking grapples or aborting bad exchanges). *Drawback:* Consumes and discharges that thread on use; must re-establish before traveling that path again.
-    3. *Grounding (Surface-Anchored Vibration Reading):* Directs an active thread into floors, walls, or ground surfaces to sense mechanical micro-vibrations—reading an opponent's weight, gait, and mass through the surface. *Drawback:* Heavy ambient rumble accelerates headaches unless filtered through node-isolation.
+    1. *Webbing (Sensory Tripwires & Triangulation):* Single Strands across surfaces/junctions act as single-use tripwires (`1 -> 2 -> 4 -> 8` lattice ripple for position, trajectory, speed) and quick external micro-tugs (e.g., pulling collar/ankle sideways).
+    2. *Arc Step (Single-Use Polarity Propulsion):* Weaves 3+ Strands into a Thread, routes it to body/target, and dumps a surge to accelerate his 170-lb frame—**Pull (Attraction)** or **Push (Repulsion)**. Consumes that Thread (`3 Strands` against active surge budget).
+    3. *Grounding (Surface-Anchored Vibration Reading):* Anchors Strands into floors/ground at choke points to read weight, gait, and mass; too many open Grounding lines flood his CNS with ambient rumble.
   - **Learned Hybrid Applications:**
-    - *Static Adhesion / Wall-Clinging (Learned Pre-U.A.):* Combines Grounding and Arc Step opposite-polarity attraction at zero distance through palms and soles to climb walls, hang from ceilings, or anchor his stance. *Limits:* Active stamina/focus drain, requires conductive contact points in gloves/boots, fails on heavily insulated surfaces.
-    - *Reverse Cobweb Slingshot (Must Be Trained Up To):* Multi-thread Arc Step anchoring 2+ high-tension threads to converging structural points and discharging simultaneously to launch into a high-momentum kinetic strike. *Limits:* Requires setup time, consumes all linked lines, demands strict recoil management.
-  - **Hard Limits & Counterplay:**
-    - *Baseline Vulnerability:* Outside active threads, Ben has ordinary human strength, speed, and durability.
-    - *Insulative & Shielded Blind Spots:* Threads cannot anchor to or penetrate heavy rubber, thick non-conductive barriers, or Faraday shielding.
-    - *Charge Dissipation:* Tags on moving targets bleed into the ground within seconds unless re-applied.
-    - *Newton's Third Law (Recoil):* Every Arc Step applies equal and opposite force to his own joints/body—improper landings risk fractures or sprains.
-  - **Combat Style (Unarmed):** Purely unarmed left-handed counter-striking, joint locks, leverage, and anatomical weak-point targeting.
-  - **Hero Costume & Support Gear (Unarmed Loadout):** Dark forest-green and charcoal tactical jacket over a compression base layer, reinforced dark tactical cargo pants, and an acoustic ear-cuff to help regulate auditory/sensory strain (paired with his `-1.0` prescription lenses); polymer-reinforced black tactical gloves, forearm plating, and heavy-duty boots engineered with conductive contact points (allowing electrostatic threads and wall-adhesion to pass through) and shock-absorbing padding to prevent bone fractures during high-velocity Arc Step impacts.
+    - *Static Adhesion / Wall-Clinging (Learned Pre-U.A.):* Grounding + Arc Step opposite-polarity attraction at zero distance through palms and conductive boot soles across his 170-lb body weight; active energy drain, fails on heavily insulated surfaces.
+    - *Reverse Cobweb Slingshot & Zero-Recoil Terminal Burst (Must Be Trained Up To):* Stacks multiple Threads (e.g., 5–6 Threads / 15–18 Strands) onto converging structures or an opponent, fires attraction simultaneously, then fires a matched center Repulsion Push bundle (e.g., 6 woven Strands) routed through his boot or forearm a split-second before impact—braking his 170-lb mass cleanly and dumping deceleration momentum as a point-blank concussive shockwave without shattering his own limbs. Consumes all stacked lines (e.g., 24 Strands total) and demands split-second timing.
+  - **Hard Limits & Counterplay:** Baseline Vulnerability (ordinary human stats off his lines), Hand-Binding Counter (binding hands halts new web construction), Insulative & Shielded Blind Spots (rubber, non-conductors, Faraday shielding), Charge Dissipation (tags on moving targets bleed into ground within seconds).
+  - **Combat Style (Unarmed):** Purely unarmed martial arts (left-handed parries, joint deflections, anatomical counters), spatial trajectory intuition, terrain improvisation, and pre-set battlefield geometry.
+  - **Hero Costume & Support Gear (Unarmed Loadout):** Dark forest-green and charcoal tactical jacket over a compression base layer, reinforced dark tactical cargo pants, and an acoustic ear-cuff to help regulate auditory/sensory strain (paired with `-1.0` prescription lenses); polymer-reinforced black tactical gloves with exposed or conductive fingertips (for clean Strand deployment and weaving), paired with forearm plating, knee guards, and shock-absorbing tactical boots fitted with conductive contact nodes for full-body Thread routing and wall-adhesion.
 3. **Psyche, Speech, Humor & Conflict Matrix:**
   - **Temperament & Big Five ("Old Soul" Melancholic-Phlegmatic):** Grounded, unhurried, stoic, calm and gentle on the outside with rigid internal moral convictions (Moderate-High Openness, High Conscientiousness, Low-Moderate Extraversion, High Agreeableness, Low-Moderate Neuroticism). Slow-burn introvert who observes first and warms gradually.
   - **Cognitive & Explanation Mechanics:**
@@ -1952,6 +1973,14 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
             player["sensory_strain"] = max(0, min(100, player.get("sensory_strain", 0) + strain_delta))
             player["stamina"] = max(0, min(100, player.get("stamina", 100) + stamina_delta))
 
+            mastery_now = int(player.get("quirk_training_mastery", 0))
+            passive_cap = 300 if mastery_now >= 75 else (150 if mastery_now >= 35 else 60)
+            p_delta = _safe_int(audit.get("passive_strands_delta", 0))
+            player["passive_strands_active"] = max(0, min(passive_cap, int(player.get("passive_strands_active", 0)) + p_delta))
+
+            kinetic_spent = max(0, _safe_int(audit.get("active_kinetic_strands_spent", 0)))
+            player["active_kinetic_strands_used"] = int(player.get("active_kinetic_strands_used", 0)) + kinetic_spent
+
             if audit.get("health_status") in ("Healthy", "Minor Injuries", "Severely Injured", "Hospitalized", "Deceased"):
                 player["health_status"] = audit["health_status"]
             if isinstance(audit.get("injuries_update"), list):
@@ -1980,6 +2009,22 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                     elapsed_secs = 120
                 if elapsed_secs >= 60:
                     _advance_calendar(player["calendar"], elapsed_secs // 60)
+
+            # Active Kinetic Burst Pool recovery (~1-2 min low-output breather) & overload check
+            if kinetic_spent == 0 and (elapsed_secs >= 120 or bool(audit.get("is_resting_or_recovering", False))):
+                if player["active_kinetic_strands_used"] > 0:
+                    player["active_kinetic_strands_used"] = 0
+            elif kinetic_spent == 0 and elapsed_secs >= 60:
+                player["active_kinetic_strands_used"] = max(0, player["active_kinetic_strands_used"] - 15)
+
+            if player["active_kinetic_strands_used"] > 30 and player["health_status"] != "Deceased":
+                over_amt = player["active_kinetic_strands_used"] - 30
+                player["stamina"] = max(0, player["stamina"] - 10)
+                player["sensory_strain"] = min(100, player["sensory_strain"] + 15)
+                extra_blocks += (
+                    f"\n\n> **[ACTIVE KINETIC BURST OVERLOAD ({player['active_kinetic_strands_used']}/30 Strands, +{over_amt} over)]** "
+                    "Chest tightness, stamina drop (-10%), and cranial pressure (+15% Strain) spike—needs a 1–2 minute low-output breather."
+                )
 
             # 3-Stage D100 Recovery System (Severity -> Duration -> Duration-Scaled Amount Recovered)
             is_recovering = bool(audit.get("is_resting_or_recovering", False)) or elapsed_secs >= 3600
@@ -2117,8 +2162,11 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
             pts_str = f" · Pts `V:{metrics['villain_points']}`"
 
         mastery_pct = int(player.get("quirk_training_mastery", 0))
+        p_cap = 300 if mastery_pct >= 75 else (150 if mastery_pct >= 35 else 60)
+        p_act = int(player.get("passive_strands_active", 0))
+        k_act = int(player.get("active_kinetic_strands_used", 0))
         slingshot_str = " · `Slingshot`" if player.get("reverse_cobweb_slingshot_unlocked") else ""
-        mastery_str = f" · Mastery `{mastery_pct}%`{slingshot_str}"
+        mastery_str = f" · Passive `{p_act}/{p_cap}s` · Kinetic `{k_act}/30s` · Mastery `{mastery_pct}%`{slingshot_str}"
         assistant_turns = sum(1 for m in st.session_state.messages if m["role"] == "assistant")
         quicksave_tag = " · `Auto Quick-Saved`" if (assistant_turns > 0 and assistant_turns % 10 == 0) else ""
 
@@ -2446,6 +2494,17 @@ with st.sidebar:
 
     st.progress(max(0, min(100, player["stamina"])) / 100, text=f"Physical Stamina: {player['stamina']}%")
     st.progress(max(0, min(100, player["sensory_strain"])) / 100, text=f"Sensory Strain (Headache / Chest Tightness): {player['sensory_strain']}%")
+
+    m_now = int(player.get("quirk_training_mastery", 0))
+    p_cap = 300 if m_now >= 75 else (150 if m_now >= 35 else 60)
+    p_act = max(0, int(player.get("passive_strands_active", 0)))
+    k_act = max(0, int(player.get("active_kinetic_strands_used", 0)))
+    st.progress(min(1.0, p_act / max(1, p_cap)), text=f"Passive Webbing Pool: {p_act} / {p_cap} Strands")
+    st.progress(min(1.0, k_act / 30.0), text=f"Active Kinetic Burst Pool: {k_act} / 30 Strands ({k_act // 3}/10 Std Threads)")
+    if k_act > 0 and st.button("1–2m Breather (Reset Kinetic Burst)", use_container_width=True):
+        player["active_kinetic_strands_used"] = 0
+        save_slot(st.session_state.active_slot, state, st.session_state.messages)
+        st.rerun()
 
     curr_mode = player.get("sensory_mode", SENSORY_MODE_OPTIONS[0])
     selected_mode = st.selectbox(
