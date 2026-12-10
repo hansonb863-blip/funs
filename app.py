@@ -116,8 +116,8 @@ ARC_SYSTEM_PROFILES = {
     },
     "quirk_apprehension": {
         "key": "quirk_apprehension",
-        "canon_anchors": "Apr 7 Integration Orientation first, then baseline physical examination & Quirk check under Hound Dog (while Class 1-A does Aizawa's Quirk Apprehension Test).",
-        "improv_rules": "Allow clever Bio-Threading applications (Webbing, Arc Step, Grounding, Static Adhesion) in non-combat tests (dash, ball throw, grip); instructor impression shifts with effort and restraint.",
+        "canon_anchors": "Apr 7 Integration Orientation first, then Hound Dog runs Ben through the same 8-event Quirk Apprehension Test structure as Class 1-A (50m dash, grip strength, standing long jump, repeated side steps, ball throw, seated toe-touch, sit-ups, long-distance run—Quirks allowed), run in Hound Dog's own distinct gruff, counseling/guidance-oriented style (no expulsion threat; while Class 1-A does Aizawa's test separately).",
+        "improv_rules": "Allow clever Bio-Threading applications (Webbing, Arc Step, Grounding, Static Adhesion) across the 8 events (dash, ball throw, jump, grip); Hound Dog's impression shifts with effort, pacing, and restraint.",
         "default_data": {"test_scores": [], "quirk_creativity_bonus": 0, "instructor_impression": 0},
     },
     "battle_trial": {
@@ -738,9 +738,12 @@ def calculate_arc_outcome(arc_order: int, metrics: dict, arc: dict | None = None
         scores = bucket.get("test_scores", [])
         avg = round(sum(scores) / len(scores), 1) if scores else 0.0
         imp = int(bucket.get("instructor_impression", bucket.get("aizawa_impression", 0)))
-        effective = avg + int(bucket.get("quirk_creativity_bonus", 0)) + (imp * 1.5)
-        rank = max(1, min(21, round(21 - (effective / 100.0) * 20)))
-        return {"average_test_score": avg, "estimated_rank": rank}
+        return {
+            "average_test_score": avg,
+            "hound_dog_impression": imp,
+            "quirk_creativity_bonus": int(bucket.get("quirk_creativity_bonus", 0)),
+            "evaluation_note": "8-event baseline evaluated separately by Hound Dog (does not displace Class 1-A's 20-student ranking)"
+        }
     if arc_key == "battle_trial":
         score = (
             (35 if bucket.get("objective_secured") else 0)
