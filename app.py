@@ -30,16 +30,8 @@ def _get_template_path() -> str:
     return "world.json"
 
 
-SLOT_FILES = {
-    "Slot 1": "save_slot_1.json",
-    "Slot 2": "save_slot_2.json",
-    "Slot 3": "save_slot_3.json",
-}
-QUICKSAVE_FILES = {
-    "Slot 1": "quicksave_slot_1.json",
-    "Slot 2": "quicksave_slot_2.json",
-    "Slot 3": "quicksave_slot_3.json",
-}
+SAVE_FILE = "save_slot_1.json"
+QUICKSAVE_FILE = "quicksave_slot_1.json"
 
 MONTHS = [
     "January", "February", "March", "April", "May", "June",
@@ -474,6 +466,7 @@ def _get_auditor_model(model_name: str, provider: str = "Anthropic (Claude)") ->
     return clean
 
 
+@st.cache_resource(show_spinner=False)
 def _make_client(provider: str, api_key: str):
     key = api_key.strip()
     if provider == "Anthropic (Claude)":
@@ -722,9 +715,9 @@ def calculate_arc_outcome(arc_order: int, metrics: dict, arc: dict | None = None
             "logged_divergences": len(bucket.get("divergence_notes", [])),
         }
     if arc_key == "entrance_exam":
-        vp = int(metrics.get("villain_points", 0))
-        rp = calculate_rescue_points(metrics.get("rescue_events", []), vp) if metrics.get("rescue_events") else int(metrics.get("rescue_points", 0))
-        written = int(bucket.get("written_score", 0))
+        vp = max(0, _safe_int(metrics.get("villain_points", 0)))
+        rp = calculate_rescue_points(metrics.get("rescue_events", []), vp) if metrics.get("rescue_events") else max(0, _safe_int(metrics.get("rescue_points", 0)))
+        written = max(0, min(100, _safe_int(bucket.get("written_score", 0))))
         total_practical = vp + rp
         passed = total_practical >= 45 or (total_practical >= 30 and written >= 70)
         grade = "S" if total_practical >= 75 else "A" if total_practical >= 55 else "B" if passed else "C"
@@ -737,94 +730,99 @@ def calculate_arc_outcome(arc_order: int, metrics: dict, arc: dict | None = None
             "grade": grade,
         }
     if arc_key == "quirk_apprehension":
-        scores = bucket.get("test_scores", [])
+        raw_scores = bucket.get("test_scores", [])
+        scores = [_safe_float(s, 0.0) for s in raw_scores] if isinstance(raw_scores, list) else []
         avg = round(sum(scores) / len(scores), 1) if scores else 0.0
-        imp = int(bucket.get("instructor_impression", bucket.get("aizawa_impression", 0)))
+        imp = max(0, min(100, _safe_int(bucket.get("instructor_impression", bucket.get("aizawa_impression", 0)))))
         return {
             "average_test_score": avg,
             "hound_dog_impression": imp,
-            "quirk_creativity_bonus": int(bucket.get("quirk_creativity_bonus", 0)),
+            "quirk_creativity_bonus": max(0, _safe_int(bucket.get("quirk_creativity_bonus", 0))),
             "evaluation_note": "8-event baseline evaluated separately by Hound Dog (does not displace Class 1-A's 20-student ranking)"
         }
     if arc_key == "battle_trial":
         score = (
             (35 if bucket.get("objective_secured") else 0)
-            + int(bucket.get("teammate_coordination", 0)) * 2.5
-            + int(bucket.get("combat_efficiency", 0)) * 2
-            + int(bucket.get("tactical_improvisation", 0)) * 2
-            - int(bucket.get("collateral_damage", 0)) * 2.5
+            + _safe_float(bucket.get("teammate_coordination", 0)) * 2.5
+            + _safe_float(bucket.get("combat_efficiency", 0)) * 2
+            + _safe_float(bucket.get("tactical_improvisation", 0)) * 2
+            - _safe_float(bucket.get("collateral_damage", 0)) * 2.5
         )
         score = max(0, min(100, round(score)))
         grade = "S" if score >= 85 else "A" if score >= 70 else "B" if score >= 55 else "C" if score >= 40 else "D"
         return {"battle_score": score, "mvp_grade": grade}
     if arc_key == "usj":
         impact = (
-            int(bucket.get("allies_protected", 0)) * 12
-            + int(bucket.get("villains_neutralized", 0)) * 8
-            + int(bucket.get("boss_interference", 0)) * 4
+            _safe_int(bucket.get("allies_protected", 0)) * 12
+            + _safe_int(bucket.get("villains_neutralized", 0)) * 8
+            + _safe_int(bucket.get("boss_interference", 0)) * 4
             + (15 if bucket.get("comms_or_backup_assist") else 0)
-            - int(bucket.get("injury_severity", 0)) * 3
+            - _safe_int(bucket.get("injury_severity", 0)) * 3
         )
         impact = max(0, min(100, impact))
         return {"tactical_impact": impact, "commendation": "High" if impact >= 70 else "Standard" if impact >= 40 else "Survival Only"}
     if arc_key == "sports_festival":
-        obs_rank = int(bucket.get("obstacle_race_rank", 42))
-        round_reached = bucket.get("tournament_round_reached", "None")
+        obs_rank = max(1, _safe_int(bucket.get("obstacle_race_rank", 42), 42))
+        round_reached = str(bucket.get("tournament_round_reached", "None"))
         round_pts = {"None": 0, "Round 1": 20, "Quarterfinals": 40, "Semifinals": 60, "Finals": 80, "Winner": 100}.get(round_reached, 0)
-        scout = int(bucket.get("pro_hero_scout_interest", 0))
-        draft_offers = max(0, round((round_pts * 0.6 + max(0, 43 - obs_rank) * 0.8 + scout * 0.5) * 25))
+        scout = max(0, _safe_int(bucket.get("pro_hero_scout_interest", 0)))
+        if round_pts == 0 and scout == 0 and obs_rank >= 42:
+            draft_offers = 0
+        else:
+            rank_bonus = max(0, 42 - obs_rank) * 0.8
+            draft_offers = max(0, round((round_pts * 0.6 + rank_bonus + scout * 0.5) * 25))
         return {"obstacle_rank": obs_rank, "tournament_stage": round_reached, "estimated_draft_offers": draft_offers}
     if arc_key == "internship_hosu":
         eval_score = (
-            int(bucket.get("patrol_efficiency", 0)) * 3
-            + int(bucket.get("mentor_trust", 0)) * 0.4
-            + int(bucket.get("civilian_evacuations", 0)) * 6
-            + int(bucket.get("stain_encounter_contribution", 0)) * 3
+            _safe_float(bucket.get("patrol_efficiency", 0)) * 3
+            + _safe_float(bucket.get("mentor_trust", 0)) * 0.4
+            + _safe_float(bucket.get("civilian_evacuations", 0)) * 6
+            + _safe_float(bucket.get("stain_encounter_contribution", 0)) * 3
         )
-        return {"evaluation_score": min(100, round(eval_score)), "official_credit": int(bucket.get("rule_compliance", 0)) >= 0}
+        return {"evaluation_score": max(0, min(100, round(eval_score))), "official_credit": _safe_int(bucket.get("rule_compliance", 0)) >= 0}
     if arc_key == "general_internship":
         eval_score = (
-            int(bucket.get("patrol_efficiency", 0)) * 3
-            + int(bucket.get("mentor_trust", 0)) * 0.5
-            + int(bucket.get("civilian_evacuations", 0)) * 6
+            _safe_float(bucket.get("patrol_efficiency", 0)) * 3
+            + _safe_float(bucket.get("mentor_trust", 0)) * 0.5
+            + _safe_float(bucket.get("civilian_evacuations", 0)) * 6
         )
-        return {"evaluation_score": min(100, round(eval_score))}
+        return {"evaluation_score": max(0, min(100, round(eval_score)))}
     if arc_key == "final_exams":
-        written = int(bucket.get("written_score", 0))
-        prac = min(100, (40 if bucket.get("practical_passed") else 0) + int(bucket.get("teacher_counterplay", 0)) * 3 + int(bucket.get("partner_synergy", 0)) * 3)
+        written = max(0, min(100, _safe_int(bucket.get("written_score", 0))))
+        prac = max(0, min(100, (40 if bucket.get("practical_passed") else 0) + _safe_int(bucket.get("teacher_counterplay", 0)) * 3 + _safe_int(bucket.get("partner_synergy", 0)) * 3))
         return {"written_score": written, "practical_score": prac, "passed_both": written >= 50 and prac >= 50}
     if arc_key == "forest_kamino":
-        rating = min(100, int(bucket.get("quirk_training_gains", 0)) * 0.5 + int(bucket.get("students_rescued", 0)) * 10 + int(bucket.get("villains_repelled", 0)) * 12 + int(bucket.get("kamino_impact", 0)) * 3)
+        rating = max(0, min(100, _safe_float(bucket.get("quirk_training_gains", 0)) * 0.5 + _safe_float(bucket.get("students_rescued", 0)) * 10 + _safe_float(bucket.get("villains_repelled", 0)) * 12 + _safe_float(bucket.get("kamino_impact", 0)) * 3))
         return {"camp_and_kamino_rating": round(rating)}
     if arc_key == "provisional_license":
-        p1_passed = int(bucket.get("phase1_targets_eliminated", 0)) >= 2 and not bucket.get("phase1_eliminated_early")
-        p2_score = max(0, min(100, 100 - int(bucket.get("phase2_deductions", 0)) + int(bucket.get("phase2_bonuses", 0))))
+        p1_passed = _safe_int(bucket.get("phase1_targets_eliminated", 0)) >= 2 and not bucket.get("phase1_eliminated_early")
+        p2_score = max(0, min(100, 100 - _safe_int(bucket.get("phase2_deductions", 0)) + _safe_int(bucket.get("phase2_bonuses", 0))))
         return {"phase1_passed": p1_passed, "phase2_score": p2_score, "license_earned": p1_passed and p2_score >= 50}
     if arc_key == "remedial_course":
         return {
-            "remedial_sessions_passed": int(bucket.get("remedial_sessions_passed", 0)),
-            "cooperation_score": int(bucket.get("cooperation_score", 0)),
+            "remedial_sessions_passed": max(0, _safe_int(bucket.get("remedial_sessions_passed", 0))),
+            "cooperation_score": max(0, min(100, _safe_int(bucket.get("cooperation_score", 0)))),
             "license_retest_passed": bool(bucket.get("license_retest_passed", False)),
         }
     if arc_key == "shie_hassaikai":
-        raid = min(100, int(bucket.get("intel_gathered", 0)) * 3 + int(bucket.get("eri_protection_score", 0)) * 4 + int(bucket.get("combat_support_impact", 0)) * 3)
+        raid = max(0, min(100, _safe_int(bucket.get("intel_gathered", 0)) * 3 + _safe_int(bucket.get("eri_protection_score", 0)) * 4 + _safe_int(bucket.get("combat_support_impact", 0)) * 3))
         return {"raid_contribution": raid}
     if arc_key == "school_festival":
-        score = min(100, int(bucket.get("morale_contribution", 0)) * 4 + int(bucket.get("performance_or_logistics_score", 0)) * 4 + (20 if bucket.get("disruption_prevented") else 0))
+        score = max(0, min(100, _safe_int(bucket.get("morale_contribution", 0)) * 4 + _safe_int(bucket.get("performance_or_logistics_score", 0)) * 4 + (20 if bucket.get("disruption_prevented") else 0)))
         return {"festival_success_score": score}
     if arc_key == "joint_training":
         won = bool(bucket.get("match_won"))
-        margin = int(bucket.get("opponents_captured", 0)) - int(bucket.get("teammates_lost", 0))
-        score = max(0, min(100, (50 if won else 20) + margin * 8 + int(bucket.get("adaptation_bonus", 0)) * 3))
+        margin = _safe_int(bucket.get("opponents_captured", 0)) - _safe_int(bucket.get("teammates_lost", 0))
+        score = max(0, min(100, (50 if won else 20) + margin * 8 + _safe_int(bucket.get("adaptation_bonus", 0)) * 3))
         return {"match_won": won, "tactical_score": score}
     if arc_key == "endeavor_agency":
-        tempo = min(100, int(bucket.get("response_speed_score", 0)) * 4 + int(bucket.get("parallel_processing_mastery", 0)) * 0.4 + int(bucket.get("civilian_saves", 0)) * 5)
+        tempo = max(0, min(100, _safe_float(bucket.get("response_speed_score", 0)) * 4 + _safe_float(bucket.get("parallel_processing_mastery", 0)) * 0.4 + _safe_float(bucket.get("civilian_saves", 0)) * 5))
         return {"field_tempo_rating": round(tempo)}
     if arc_key == "war_arc":
-        impact = max(0, min(100, int(bucket.get("evacuation_count", 0)) * 2 + int(bucket.get("frontline_hold_score", 0)) * 4 + int(bucket.get("plf_neutralized", 0)) * 8 + int(bucket.get("ally_saves", 0)) * 10 - int(bucket.get("exhaustion_strain", 0)) * 2))
+        impact = max(0, min(100, _safe_int(bucket.get("evacuation_count", 0)) * 2 + _safe_int(bucket.get("frontline_hold_score", 0)) * 4 + _safe_int(bucket.get("plf_neutralized", 0)) * 8 + _safe_int(bucket.get("ally_saves", 0)) * 10 - _safe_int(bucket.get("exhaustion_strain", 0)) * 2))
         return {"war_impact_score": impact}
     if arc_key == "final_war":
-        peak = min(100, int(bucket.get("alliance_coordination", 0)) * 3 + int(bucket.get("civilian_shelter_morale", 0)) * 2 + int(bucket.get("key_villain_disruption", 0)) * 3 + int(bucket.get("quirk_mastery_peak", 0)) * 0.2)
+        peak = max(0, min(100, _safe_float(bucket.get("alliance_coordination", 0)) * 3 + _safe_float(bucket.get("civilian_shelter_morale", 0)) * 2 + _safe_float(bucket.get("key_villain_disruption", 0)) * 3 + _safe_float(bucket.get("quirk_mastery_peak", 0)) * 0.2))
         return {"final_war_impact": round(peak)}
     return {"track_status": "Active Integration / Narrative Progression", "milestones_logged": len(bucket.get("milestones", []))}
 
@@ -949,16 +947,30 @@ def resolve_recovery_roll(player: dict, elapsed_minutes: float = 0.0, medical_ca
             "fully_recovered": False,
         }
 
-    # Stage 1: Severity D100
+    # Stage 1: Severity D100 (lock existing severity while active unless condition worsened)
     sev_roll = random.randint(1, 100)
+    sev_rank = {
+        "None": 0,
+        "Minor (Fatigue / Strain)": 1,
+        "Minor (Surface)": 2,
+        "Moderate (Lingering)": 3,
+        "Severe (Deep)": 4,
+        "Critical (Hospital-Grade)": 5,
+    }
     if health == "Hospitalized":
-        severity = "Critical (Hospital-Grade)" if sev_roll <= 70 else "Severe (Deep)"
+        rolled_severity = "Critical (Hospital-Grade)" if sev_roll <= 70 else "Severe (Deep)"
     elif health == "Severely Injured":
-        severity = "Severe (Deep)" if sev_roll <= 75 else "Critical (Hospital-Grade)" if sev_roll > 90 else "Moderate (Lingering)"
+        rolled_severity = "Severe (Deep)" if sev_roll <= 75 else "Critical (Hospital-Grade)" if sev_roll > 90 else "Moderate (Lingering)"
     elif health == "Minor Injuries" or injuries:
-        severity = "Moderate (Lingering)" if sev_roll <= 60 else "Minor (Surface)"
+        rolled_severity = "Moderate (Lingering)" if sev_roll <= 60 else "Minor (Surface)"
     else:
-        severity = "Minor (Fatigue / Strain)" if sev_roll <= 80 else "Moderate (Lingering)"
+        rolled_severity = "Minor (Fatigue / Strain)" if sev_roll <= 80 else "Moderate (Lingering)"
+
+    if tracker.get("active") and tracker.get("severity") in sev_rank:
+        existing_sev = tracker["severity"]
+        severity = rolled_severity if sev_rank[rolled_severity] > sev_rank[existing_sev] else existing_sev
+    else:
+        severity = rolled_severity
 
     # Stage 2: Duration D100 (preserve existing progress fraction if medical care starts mid-recovery)
     dur_roll = random.randint(1, 100)
@@ -988,20 +1000,29 @@ def resolve_recovery_roll(player: dict, elapsed_minutes: float = 0.0, medical_ca
         tracker["elapsed_hours"] = round(prev_fraction * base_hours, 2)
         tracker["medical_care"] = medical_care
 
-    # Stage 3: Amount Recovered (strictly scaled to elapsed time vs. required duration + D100 quality)
+    # Stage 3: Amount Recovered (scaled against remaining duration + D100 quality, full restore at 100%)
     added_hours = max(0.0, float(elapsed_minutes) / 60.0)
-    tracker["elapsed_hours"] = round(float(tracker.get("elapsed_hours", 0.0)) + added_hours, 2)
+    prev_elapsed = float(tracker.get("elapsed_hours", 0.0))
     req_hours = max(0.5, float(tracker.get("required_hours", 1.0)))
+    remaining_hours = max(0.25, req_hours - prev_elapsed)
+    tracker["elapsed_hours"] = round(prev_elapsed + added_hours, 2)
 
     amt_roll = random.randint(1, 100)
     quality_mult = 0.8 + (amt_roll / 100.0) * 0.4  # 0.8x to 1.2x based on D100 recovery quality
-    time_fraction = min(1.0, (added_hours / req_hours) * quality_mult)
     total_progress_fraction = min(1.0, float(tracker["elapsed_hours"]) / req_hours)
+    fully_recovered = total_progress_fraction >= 1.0
 
     stamina_missing = max(0, 100 - stamina)
-    stamina_gain = round(stamina_missing * time_fraction) if added_hours > 0 else 0
-    strain_relief = round(strain * time_fraction) if added_hours > 0 else 0
-    fully_recovered = total_progress_fraction >= 1.0
+    if fully_recovered:
+        stamina_gain = stamina_missing
+        strain_relief = strain
+    elif added_hours > 0:
+        step_fraction = min(1.0, (added_hours / remaining_hours) * quality_mult)
+        stamina_gain = round(stamina_missing * step_fraction)
+        strain_relief = round(strain * step_fraction)
+    else:
+        stamina_gain = 0
+        strain_relief = 0
     final_elapsed = tracker["elapsed_hours"]
 
     note = (
@@ -1058,7 +1079,7 @@ def resolve_action_roll(
     if roll <= target - 25:
         outcome = "DECISIVE_SUCCESS (Clean finish, ring-out, or full objective completion)"
     elif roll <= target:
-        outcome = "PARTIAL_SUCCESS (Landed the hit or created an opening, but opponent is still standing / took recoil)"
+        outcome = "PARTIAL_SUCCESS (Landed the hit or created an opening, pushing target back but opponent is still standing)"
     elif roll <= target + 20:
         outcome = "CONTESTED_FAIL (Blocked, dodged, or traded blow; stamina drains)"
     else:
@@ -1151,9 +1172,14 @@ def _ensure_state_defaults(state):
     return state
 
 
+@st.cache_data(show_spinner=False)
+def _read_template_json(path: str) -> dict:
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
 def load_template():
-    with open(_get_template_path(), "r", encoding="utf-8") as f:
-        state = json.load(f)
+    state = copy.deepcopy(_read_template_json(_get_template_path()))
     state["game_state"] = copy.deepcopy(DEFAULT_GAME_STATE)
     state["arc_metrics"] = copy.deepcopy(DEFAULT_ARC_METRICS)
     state["relationships"] = {}
@@ -1217,10 +1243,9 @@ def opening_message(state):
     }
 
 
-def load_slot(slot_name):
-    path = SLOT_FILES[slot_name]
-    if os.path.exists(path):
-        with open(path, "r", encoding="utf-8") as f:
+def load_slot(slot_name="Main"):
+    if os.path.exists(SAVE_FILE):
+        with open(SAVE_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
         if "state" in data and "messages" in data:
             return _ensure_state_defaults(data["state"]), data["messages"]
@@ -1249,48 +1274,44 @@ def _atomic_write_json(path: str, payload: dict):
 
 def save_slot(slot_name, state, messages):
     _prune_old_snapshots(messages, keep_last=20)
-    _atomic_write_json(SLOT_FILES[slot_name], {"state": state, "messages": messages})
+    _atomic_write_json(SAVE_FILE, {"state": state, "messages": messages})
 
 
 def save_quicksave(slot_name, state, messages):
     _prune_old_snapshots(messages, keep_last=20)
-    _atomic_write_json(QUICKSAVE_FILES[slot_name], {"state": state, "messages": messages})
+    _atomic_write_json(QUICKSAVE_FILE, {"state": state, "messages": messages})
 
 
-def load_quicksave(slot_name):
-    path = QUICKSAVE_FILES[slot_name]
-    if os.path.exists(path):
-        with open(path, "r", encoding="utf-8") as f:
+def load_quicksave(slot_name="Main"):
+    if os.path.exists(QUICKSAVE_FILE):
+        with open(QUICKSAVE_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
         if "state" in data and "messages" in data:
             return _ensure_state_defaults(data["state"]), data["messages"]
     return None, None
 
 
-def activate_slot(slot_name):
+def activate_slot(slot_name="Main"):
     loaded_state, loaded_msgs = load_slot(slot_name)
-    st.session_state.active_slot = slot_name
+    st.session_state.active_slot = "Main"
     st.session_state.game_state = loaded_state
     st.session_state.messages = loaded_msgs
-    st.session_state.slot_snapshot = copy.deepcopy({"state": loaded_state, "messages": loaded_msgs})
     st.session_state.editing_idx = None
     st.session_state.pending_generation = False
     st.session_state.pending_continue = False
     st.session_state.pending_play_for_me = False
-    st.session_state.pending_slot = None
     st.session_state.pending_update = False
     st.session_state.pending_roll_directive = None
     st.session_state.undo_history = []
     st.session_state.redo_history = []
 
 
-def reset_slot(slot_name):
+def reset_slot(slot_name="Main"):
     state = load_template()
     messages = [opening_message(state)]
     save_slot(slot_name, state, messages)
     st.session_state.game_state = state
     st.session_state.messages = messages
-    st.session_state.slot_snapshot = copy.deepcopy({"state": state, "messages": messages})
     st.session_state.editing_idx = None
     st.session_state.pending_generation = False
     st.session_state.pending_continue = False
@@ -1340,7 +1361,6 @@ def sync_slot_with_template(slot_name, current_state, messages):
     fresh = _ensure_state_defaults(fresh)
     save_slot(slot_name, fresh, messages)
     st.session_state.game_state = fresh
-    st.session_state.slot_snapshot = copy.deepcopy({"state": fresh, "messages": messages})
     st.session_state.pending_update = False
 
 
@@ -1366,12 +1386,15 @@ def clean_message_for_llm(msg):
 
 
 def _safe_float(val, default=0.0):
-    if isinstance(val, (int, float)):
-        return float(val)
+    import math
+    if isinstance(val, (int, float)) and not isinstance(val, bool):
+        f = float(val)
+        return f if math.isfinite(f) else default
     if isinstance(val, str):
         m = re.search(r"-?\d+(?:\.\d+)?", val)
         if m:
-            return float(m.group(0))
+            f = float(m.group(0))
+            return f if math.isfinite(f) else default
     return default
 
 
@@ -1463,6 +1486,25 @@ def _academic_sort_key(arc_order: int, month: str, day: int, time_str: str):
     return (seq_m, int(day), hh * 60 + mm)
 
 
+def _calendar_days_between(cur_arc: int, m1: str, d1: int, tgt_arc: int, m2: str, d2: int) -> int:
+    """Exact day difference across the academic calendar using MONTH_DAYS."""
+    k1 = _academic_sort_key(cur_arc, m1, d1, "00:00")
+    k2 = _academic_sort_key(tgt_arc, m2, d2, "00:00")
+    if k2 <= k1:
+        return 0
+    seq1, day1, _ = k1
+    seq2, day2, _ = k2
+    if seq1 == seq2:
+        return max(0, day2 - day1)
+    # Sum remaining days in start month + full intermediate months + target day
+    m_start = MONTHS[seq1 % 12]
+    total = MONTH_DAYS.get(m_start, 30) - day1
+    for s in range(seq1 + 1, seq2):
+        total += MONTH_DAYS.get(MONTHS[s % 12], 30)
+    total += day2
+    return max(0, total)
+
+
 NAMED_MILESTONE_KEYWORDS = [
     ("first day of ua", "April", 7, "08:25"),
     ("first day of u.a.", "April", 7, "08:25"),
@@ -1531,7 +1573,7 @@ NAMED_MILESTONE_KEYWORDS = [
 def _apply_skip_command(state: dict, raw_cmd: str):
     """Parse and execute /skip [to <target>|block|day|N days|event|arc] [in-between notes]. Returns (ok, message, directive)."""
     stripped = raw_cmd.strip()
-    after_cmd = re.sub(r"^/skip", "", stripped, flags=re.IGNORECASE).strip()
+    after_cmd = re.sub(r"^/skip\b", "", stripped, flags=re.IGNORECASE).strip()
     if not after_cmd or after_cmd.lower() in ("help", "?"):
         return False, (
             "**Skip Commands:** `/skip block`, `/skip day` (or `/skip 3 days`), `/skip event`, `/skip arc`, "
@@ -1581,9 +1623,7 @@ def _apply_skip_command(state: dict, raw_cmd: str):
 
     if matched_milestone:
         target_arc, t_month, t_day, t_time, t_label, t_loc = matched_milestone
-        cur_key = _academic_sort_key(cur_arc, cal.get("month", "February"), int(cal.get("day", 26)), cal.get("time", "08:30"))
-        tgt_k = _academic_sort_key(target_arc, t_month, t_day, t_time)
-        day_diff = max(0, (tgt_k[0] - cur_key[0]) * 30 + (tgt_k[1] - cur_key[1]))
+        day_diff = _calendar_days_between(cur_arc, cal.get("month", "February"), int(cal.get("day", 26)), target_arc, t_month, t_day)
         elapsed_hours = max(1.0, day_diff * 24.0)
         cal["month"] = t_month
         cal["day"] = t_day
@@ -1604,8 +1644,8 @@ def _apply_skip_command(state: dict, raw_cmd: str):
         label = t_label
     else:
         # 2. Structured `/skip block|day|N days|event|arc [in-between notes]`
-        m_days = re.match(r"^(\d+)\s*days?(.*)$", after_cmd, flags=re.IGNORECASE)
-        m_kw = re.match(r"^(block|period|day|days|event|arc)(.*)$", after_cmd, flags=re.IGNORECASE)
+        m_days = re.match(r"^(\d+)\s*days?\b(.*)$", after_cmd, flags=re.IGNORECASE)
+        m_kw = re.match(r"^(block|period|day|days|event|arc)\b(.*)$", after_cmd, flags=re.IGNORECASE)
         if m_days:
             n_days = max(1, min(30, int(m_days.group(1))))
             sub = "day"
@@ -1683,8 +1723,7 @@ def _apply_skip_command(state: dict, raw_cmd: str):
             if not nxt_m:
                 return False, "Already at or past the final milestone in the timeline.", None
             target_arc, t_month, t_day, t_time, t_label, t_loc = nxt_m
-            tgt_k = _academic_sort_key(target_arc, t_month, t_day, t_time)
-            day_diff = max(0, (tgt_k[0] - cur_key[0]) * 30 + (tgt_k[1] - cur_key[1]))
+            day_diff = _calendar_days_between(cur_arc, cal.get("month", "February"), int(cal.get("day", 26)), target_arc, t_month, t_day)
             elapsed_hours = max(1.0, day_diff * 24.0)
             cal["month"] = t_month
             cal["day"] = t_day
@@ -1717,9 +1756,7 @@ def _apply_skip_command(state: dict, raw_cmd: str):
                 t_month, t_day, t_time = cal.get("month", "February"), int(cal.get("day", 26)), "08:25"
                 t_label = arc_entry.get("title", f"Arc {next_order}")
                 t_loc = player.get("scene_location", "U.A. High")
-            cur_k = _academic_sort_key(cur_arc, cal.get("month", "February"), int(cal.get("day", 26)), cal.get("time", "08:30"))
-            tgt_k = _academic_sort_key(target_arc, t_month, t_day, t_time)
-            day_diff = max(1, (tgt_k[0] - cur_k[0]) * 30 + (tgt_k[1] - cur_k[1]))
+            day_diff = max(1, _calendar_days_between(cur_arc, cal.get("month", "February"), int(cal.get("day", 26)), target_arc, t_month, t_day))
             elapsed_hours = float(day_diff * 24)
             cal["month"] = t_month
             cal["day"] = t_day
@@ -1750,6 +1787,21 @@ def _apply_skip_command(state: dict, raw_cmd: str):
             player["health_status"] = "Healthy"
             player["injuries"] = []
 
+    target_arc_now = int(gs.get("current_arc_order", cur_arc))
+    if target_arc_now != cur_arc and not any(
+        s.get("arc_order") == cur_arc for s in state.get("arc_summaries", [])
+    ):
+        prev_arc_entry = get_active_arc(state, cur_arc) or {}
+        prev_title = prev_arc_entry.get("title", f"Arc {cur_arc}")
+        recent_mem = state.get("memory_log", [])[-4:]
+        summary_text = " ".join(recent_mem) if recent_mem else f"Progressed through {prev_title}."
+        if in_between_notes:
+            summary_text = f"{summary_text} Transition note: {in_between_notes}".strip()
+        state.setdefault("arc_summaries", []).append({
+            "arc_order": cur_arc,
+            "title": prev_title,
+            "summary": summary_text,
+        })
     ledger["exact_time"] = f"{cal['month']} {cal['day']} · {cal['time']}"
     ledger["location"] = player.get("scene_location", ledger.get("location", ""))
     between_clause = (
@@ -1762,6 +1814,32 @@ def _apply_skip_command(state: dict, raw_cmd: str):
         "Open this new moment immediately with Ben arriving/present at the exact updated date, time, and location.]"
     )
     return True, label, directive
+
+def calculate_arc_thread_physics(threads: int, target_mass_lbs: float = 170.0, distance_m: float = 12.0) -> dict:
+    """
+    Calculate Arc Threads Pull & Push physics:
+    - 1 Arc Thread = 3 Strands = 1/3 Ben's body weight (~56.7 lbs)
+    - 3 Threads = 170 lbs = 1g (~25 mph across ~10-15m); v scales with sqrt(N)
+    - Pull: two-body relative-mass acceleration (Ben vs target)
+    - Push: always pushes outward away from Ben with minimal recoil on him
+    """
+    n = max(1, int(threads))
+    ben_mass = 170.0
+    force_lbs = round(n * (ben_mass / 3.0), 1)
+    g_force_on_ben = round(force_lbs / ben_mass, 2)
+    speed_mph = round(25.0 * (n / 3.0) ** 0.5, 1)
+    t_mass = max(1.0, float(target_mass_lbs))
+    target_g = round(force_lbs / t_mass, 2)
+    return {
+        "arc_threads": n,
+        "strands": n * 3,
+        "force_lbs": force_lbs,
+        "ben_pull_g": g_force_on_ben,
+        "target_g": target_g,
+        "approx_pull_speed_mph": speed_mph,
+        "push_recoil_on_ben": "Minimal (suit/stance grounding absorbs counter-impulse; force projects away from Ben)",
+    }
+
 
 def get_biofield_progression(player, state: dict | None = None):
     mastery = max(0, min(100, int(player.get("quirk_training_mastery", 0))))
@@ -1827,10 +1905,27 @@ def _compact_player_for_llm(player: dict) -> dict:
     sched = player.get("first_year_ua_schedule", {})
     if isinstance(sched, dict) and sched:
         cal = player.get("calendar", {})
-        day_counter = int(cal.get("day_counter", 1) or 1)
-        # Anchor Feb 26 (day_counter 1) as Wednesday -> weekday index
         weekdays = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
-        wd = weekdays[(2 + day_counter - 1) % 7]
+        # Compute exact calendar-anchored weekday from (month, day), anchored to Feb 26 = Wednesday (index 2)
+        m_name = cal.get("month", "February")
+        d_num = max(1, _safe_int(cal.get("day", 26), 26))
+        if m_name in MONTHS:
+            m_idx = MONTHS.index(m_name)
+            # Academic year starts February (index 1, day 26)
+            days_from_feb26 = -26 + d_num
+            if m_idx == 1:
+                pass
+            elif m_idx > 1:
+                for mi in range(1, m_idx):
+                    days_from_feb26 += MONTH_DAYS[MONTHS[mi]]
+            else:
+                # January of following year (after December)
+                for mi in range(1, 12):
+                    days_from_feb26 += MONTH_DAYS[MONTHS[mi]]
+            wd = weekdays[(2 + days_from_feb26) % 7]
+        else:
+            day_counter = max(1, _safe_int(cal.get("day_counter", 1), 1))
+            wd = weekdays[(2 + day_counter - 1) % 7]
         compact["current_weekday"] = wd
         if wd in sched:
             compact["todays_ua_schedule"] = sched[wd]
@@ -1880,7 +1975,27 @@ def _build_live_constraints(state, last_user_action: str = ""):
     threads_used = max(0, int(player.get("arc_threads_used", 0)))
     lenses_str = "Wearing -1.0 lenses" if player.get("wearing_lenses", False) else "NO glasses (-1.00 myopia: fine details like facial expressions blur slightly at 20+ ft / ~6m+)"
     injuries = ", ".join(player.get("injuries", [])) or "None"
-    npcs = ", ".join(str(x) for x in ledger.get("npcs_present", [])) or "None listed"
+    rels = state.get("relationships", {})
+    npc_items = []
+    for x in ledger.get("npcs_present", []):
+        name = str(x)
+        score = None
+        for r_name, r_val in rels.items():
+            if r_name.lower() == name.lower() or name.lower() in r_name.lower() or r_name.lower() in name.lower():
+                if isinstance(r_val, (int, float)):
+                    score = int(r_val)
+                    break
+        if score is None:
+            npc_items.append(name)
+        else:
+            tier_lbl = (
+                "Cold/Civil" if score <= 20 else
+                "Guarded" if score <= 50 else
+                "Warm" if score <= 80 else
+                "Open/Lively"
+            )
+            npc_items.append(f"{name} ({score}/100: {tier_lbl})")
+    npcs = ", ".join(npc_items) or "None listed"
 
     rec_str = (
         f"ACTIVE ({rec.get('severity')}, {rec.get('elapsed_hours', 0)}/{rec.get('required_hours', 0)}h elapsed, Medical Care={rec.get('medical_care', False)})"
@@ -1959,6 +2074,7 @@ def _build_live_constraints(state, last_user_action: str = ""):
         f"- Quirk State: {quirk_stage} | Mode={player.get('sensory_mode')} | Environment={player.get('environment_noise_glare')} | Sensory Strain={strain}% | Training Mastery={mastery}% | Supersonic Slingshot={'Unlocked' if slingshot_unlocked else 'Locked (Untrained)'}\n"
         f"- Arc Thread Usage & Strain: {threads_used} Arc Threads used ({threads_used * 3} Strands; strain starts at 30–35 Arc Threads, chest pains & headaches at 40–50+ Arc Threads; 5–15 min break recovers 75% unless injured)\n"
         f"- Scaling & Hard Limits: {range_cap} ({drawback_note})\n"
+        f"- Pull & Push Physics: F = N * 56.7 lbs (3 Threads = 170 lbs = 1g / ~25 mph). Pull: anchored/heavier targets pull Ben toward them; lighter/unbraced targets yank toward Ben; two unbraced/mid-air bodies meet inversely proportional to mass. Push: ALWAYS pushes outward AWAY from Ben with very little recoil on him (suit/stance grounding absorbs counter-impulse; can still Push off fixed walls/floors to launch himself).\n"
         f"- Active Arc Threads Capabilities: {', '.join(capabilities)}\n"
         f"- Arc Metrics: Villain Points={metrics.get('villain_points', 0)}\n"
         f"- Active Scene Ledger: NPCs Present=[{npcs}] | Threats/Goals={ledger.get('immediate_threats_or_goals', 'None')}{exam_lock}{school_schedule_note}"
@@ -2062,7 +2178,7 @@ RULES:
 - `arc_threads_spent`: Integer number of **Arc Threads** (each = 3 Strands weaved together) actively used/discharged this turn (e.g., `0` when unthreaded, `1`–`3` for a light Pull/Push or stealth tag, `3`–`6` for standard Arc Step combat exchanges, `30`–`40` for heavy bundles).
 - `quirk_training_gain`: Integer (`0` to `5`). Grant `+1` to `+2` for deliberate Arc Threads drills or tactical combat usage; `+3` to `+5` for intensive Quirk training sessions or high-stakes creative application; `0` for routine non-Quirk scenes.
 - `supersonic_slingshot_unlocked`: Boolean (`true` ONLY once Ben has trained up to and successfully executed the ~150–200 thread Supersonic Slingshot & Cushion Shock; keep `false` prior to that).
-- `stamina_change`: Integer delta (-100 to +100) for physical exertion (-5 to -25, including repeated Arc Step launches, Static Adhesion wall-clinging, or Reverse Cobweb Slingshot recoil). Do NOT grant huge instant stamina recovery for short breaks; Python's duration-based recovery roller calculates realistic recovery from `seconds_elapsed` / `time_update` and `medical_care`.
+- `stamina_change`: Integer delta (-100 to +100) for physical exertion (-5 to -25, including repeated Arc Step launches, wall-clinging, or Supersonic Slingshot / Cushion Shock exertion; remember Arc Push pushes away from Ben with minimal recoil on him). Do NOT grant huge instant stamina recovery for short breaks; Python's duration-based recovery roller calculates realistic recovery from `seconds_elapsed` / `time_update` and `medical_care`.
 - `is_resting_or_recovering`: Boolean (`true` if Ben is resting, sleeping, catching his breath, or receiving medical care in this scene; `false` otherwise).
 - `medical_care_present`: Boolean (`true` if Recovery Girl, a nurse, hospital, or proper first aid/medical treatment is actively treating Ben; `false` otherwise).
 - `stamina_status`: Short label summarizing current stamina/condition (e.g., "100% (Fresh)", "75% (Winded)", "40% (Cranial Pressure)").
@@ -2194,7 +2310,7 @@ Write ONLY Ben's immediate in-character dialogue and/or physical action (1–3 s
 RULES:
 - Match Ben's exact worldview, grit & speech: Devout Catholic (hero work as practical sainthood & active charity like St. Joan of Arc); oil-field work ethic (never worked a rig, raised inside its blue-collar grit—never stops a job until finished); smiling deadpan humor & harmless "menace" streak (sub-4-thread invisible tugs to make friends laugh).
 - Speech quirks & comprehension: Reads/writes Japanese decently on paper, spoken Japanese is rough and hesitant; real bottleneck across BOTH English and Japanese is narrative/spoken comprehension (theology/mechanics click fast; stories/casual chatter flatten out -> "It's okay" / "It's average"). Uses "there"/"in there" with a strained drawl ONLY with strangers or acquaintances (disappears completely with close friends); drops flat "Okay, bud" only when alone, comfortable, or unimpressed; reflexive "sorry"; NEVER says "eh"; NO swearing ("shoot", "what the heck", or grunt); casually dismisses tedious busywork as "gay". Dislikes wearing glasses and goes without them (-1.00 myopia: fine details blur at 20+ ft).
-- Respect his Arc Threads (Emitter) rules: 1 Arc Thread = 3 Strands weaved together (~56.7 lbs = 1/3 body weight; 3 Threads = 1g / ~25 mph); Pull (attraction) & Push (repulsion) only, zero thermal/electrocution damage; 1–3 unactivated threads = unnoticed, 4+ = static prickle, blue-white flash on activation; 30–40 baseline conditioning (strain starts at 30–35 Arc Threads, chest pains & headaches at 40–50+). Ordinary human strength/speed/durability off his threads. Zero future knowledge. Do NOT write NPC reactions or narrate the outcome—only what Ben says or does right now.
+- Respect his Arc Threads (Emitter) rules: 1 Arc Thread = 3 Strands weaved together (~56.7 lbs = 1/3 body weight; 3 Threads = 1g / ~25 mph); Pull (two-body relative-mass attraction) & Push (always pushes outward away from Ben with minimal recoil), zero thermal/electrocution damage; 1–3 unactivated threads = unnoticed, 4+ = static prickle, blue-white flash on activation; 30–40 baseline conditioning (strain starts at 30–35 Arc Threads, chest pains & headaches at 40–50+). Ordinary human strength/speed/durability off his threads. Zero future knowledge. Do NOT write NPC reactions or narrate the outcome—only what Ben says or does right now.
 """
     with st.spinner("Playing as Ben..."):
         return _chat_complete_text(
@@ -2287,7 +2403,9 @@ STRICT CHARACTER & QUIRK RULES FOR BENJAMIN "BEN" HANSON (SANCTUS):
   - **Core Engine & Functions:** Large, narrow bio-electrical "battery" used strictly to project and weave **Arc Threads**—bio-electromagnetic tethers with **ZERO thermal or electrocution damage**. Every thread performs only **two functions**: **Pull (attraction)** and **Push (repulsion)**. **1 Arc Thread = 3 Strands weaved together.**
   - **Deployment & Full-Body Routing:** Originates from fingertips (reluctantly toes in a bare-foot emergency if hands are bound). Routes personal anchor through his conductive suit to any body node (hips, boots, heels, knees, forearms, shoulders) to keep hands free or generate off-axis rotational torque (e.g., corkscrew kicks).
   - **Entrance Exam Baseline Conditioning:** Already conditioned for **30 to 40 standard Arc Steps** baseline, with full mastery of **wall-clinging / surface adhesion** (zero-distance continuous attraction) and **Push repulsion** maneuvers.
-  - **Continuous Scaling (1/3 Body-Weight Rule):** `1 Arc Thread = 1/3 body weight (~56.7 lbs)`; `F = N * 56.7 lbs`. `3 Threads (170 lbs = 1.0x)` = `1g`, pulling horizontally across `~10–15m` at `~25 mph (~40 km/h)` (and vertical hold threshold); `<3` threads = slower half-paces (`~14–20 mph`); higher counts scale continuously (`v ∝ sqrt(N)`). *Relative Mass:* lighter/unbraced targets yank toward Ben; heavier/braced targets pull Ben toward them. Push = pure repulsion with no innate forward velocity (blast off surfaces, deflect strikes, arrest momentum, or form a repulsive buffer).
+  - **Continuous Scaling & Pull/Push Physics (1/3 Body-Weight Rule):** `1 Arc Thread = 1/3 body weight (~56.7 lbs)`; `F = N * 56.7 lbs`. `3 Threads (170 lbs = 1.0x)` = `1g`, pulling horizontally across `~10–15m` at `~25 mph (~40 km/h)` (and vertical hold threshold); `<3` threads = slower half-paces (`~14–20 mph`); higher counts scale continuously (`v ∝ sqrt(N)`).
+    - **Pull Physics (Two-Body Relative Mass):** Anchored, braced, or much heavier targets (walls, buildings, heavy machinery) pull Ben toward them (`a_ben = F / 170 lbs`). Lighter or unbraced targets are yanked toward Ben (`a_target = F / m_target`). If both Ben and a comparable-mass target are unbraced or mid-air, both pull toward each other inversely proportional to mass (meeting near their center of mass).
+    - **Push Physics (Outward Repulsion, Minimal Recoil):** Arc Push **ALWAYS** pushes outward **away from Ben** along the thread vector, while his conductive suit/stance grounding dampens the counter-impulse so **Ben experiences very little recoil** (at most a minor brace/shift on massive surges). Opponents, strikes, and projectiles are shoved or deflected cleanly away from him, and Cushion Shock forms an outward repulsive buffer—while still allowing Ben to intentionally Push off a fixed wall or floor when launching himself.
   - **Stealth & Visibility:** Invisible until activation; brief faint blue-white electrostatic flash on kinetic discharge. `1–3 Threads` = virtually zero sensation (completely unnoticed—stealth setups or harmless menace pranks); `4+ Threads` = noticeable prickly, hair-raising static sensation.
   - **Strain & Recovery Rules:** No artificial cap (`30–40` threads feasible in regular combat; `~200` threads = extreme suit/physical limit). **Strain starts after 30–35 Arc Threads used; chest pains & cranial pressure headaches set in after 40–50+ Arc Threads used.** A **5–15 minute break recovers 75% (three-quarters) of his energy/strain headroom** unless situations are worse than just exhaustion (active injuries follow full recovery rules).
   - **Signature Mastery Technique — Supersonic Slingshot & Cushion Shock (Must Be Trained Up To):** Weaving `~150–200` threads into a massive Pull (near-supersonic speed), then triggering an equally dense multi-thread Push just before impact as a progressive magnetic buffer—preventing whiplash/self-injury while dumping redirected kinetic shockwave energy directly into the opponent.
@@ -2298,7 +2416,7 @@ STRICT CHARACTER & QUIRK RULES FOR BENJAMIN "BEN" HANSON (SANCTUS):
   - **Cognitive & Explanation Mechanics:**
     - **Debate-Triggered Clarity & Graceful Evasion:** Struggles to explain half-formed ideas casually (never rambles or thinks out loud; sidesteps with a joke, *"never mind"*, or a flat *"I don't know"*), but switches into sharp, logical clarity in genuine debate or settled moral stakes.
     - **Selective Precision & Operational Focus:** Understates low-stakes effort/pain (*"it was fine"*, *"a little warm"* while drenched in sweat) vs. exact clarity on moral lines. Thinks in words and 3D motor visualization; goes quiet in Single-Thread Focus when working/fighting; slouches off-duty, bounces knee if forced stiffly upright.
-  - **Speech Flow & Secondary Language (Japanese):** Speaks in plain, everyday words (saving heavier terms for philosophical/theological debates), occasionally blending two words into a casual portmanteau when speaking fast without getting flustered. Understands nuanced spoken Japanese well (subtext, tone, fast dialogue) and speaks sparingly and deliberately in short, simple sentences (speaking effortlessly in English with Present Mic, Liam, or Hana).
+  - **Speech Flow & Secondary Language (Japanese):** Speaks in plain, everyday words (saving heavier terms for philosophical/theological debates), occasionally blending two words into a casual portmanteau when speaking fast without getting flustered. Reads and writes Japanese decently on paper while spoken Japanese is rough and hesitant (effortless in English with Present Mic, Liam, or Hana); his real bottleneck across BOTH English and Japanese is narrative and spoken comprehension (theology/mechanics click fast; stories/casual chatter flatten into 'It's okay' / 'It's average').
   - **Humor Architecture:** Self-amusing deadpan that slips under the radar; **Hyperbolic Moral Satire** contrast (flips understatement into straight-faced theatrical exaggeration like *"cesspool of sin"* for things he opposes on principle); multi-day running callbacks; corrective/deflective wit instead of lecturing (no pop-culture references, swearing, or yelling). Likes everything Catholic, clean team sports (volleyball, basketball), family/close friends, dry British satire; dislikes villains, immoral behavior, **immodest dress** (dislikes the immodesty, not the person), loud/glaring chaos, and pickles.
   - **Three-Tier Confrontation Matrix (Action-Targeted, Never Character-Attacking):** **Tier 1 (Close Allies):** calls out mistakes/lines directly and honestly; **Tier 2 (Acquaintances/Peers):** quiet restraint unless asked; **Tier 3 (Zero-Stakes Strangers):** drops the diplomatic filter and states his exact assessment plainly and bluntly.
   - **Relationship-Scale Behavior (STRICTLY OBEY `RELATIONSHIPS` SCORES):**
@@ -2439,18 +2557,19 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
 
             # Arc Threads Exhaustion Recovery (5-15 min break recovers 75% unless worse than exhaustion)
             is_only_exhaustion = (player.get("health_status", "Healthy") == "Healthy") and (not player.get("injuries"))
-            if is_only_exhaustion and threads_spent == 0 and (elapsed_secs >= 300 or bool(audit.get("is_resting_or_recovering", False))):
-                if elapsed_secs >= 300:
-                    old_threads = player["arc_threads_used"]
-                    player["arc_threads_used"] = int(old_threads * 0.25)
-                    stamina_missing = 100 - player["stamina"]
-                    player["stamina"] = min(100, player["stamina"] + round(stamina_missing * 0.75))
-                    player["sensory_strain"] = max(0, round(player["sensory_strain"] * 0.25))
-                    if old_threads > 0 or stamina_missing > 0:
-                        extra_blocks += (
-                            f"\n\n> *[5–15m Breather — Recovered 75% battery & strain headroom "
-                            f"(Stamina `{player['stamina']}%`, Strain `{player['sensory_strain']}%`, Arc Threads `{player['arc_threads_used']}`).]*"
-                        )
+            breather_applied = False
+            if is_only_exhaustion and threads_spent == 0 and elapsed_secs >= 300:
+                old_threads = player["arc_threads_used"]
+                player["arc_threads_used"] = int(old_threads * 0.25)
+                stamina_missing = 100 - player["stamina"]
+                player["stamina"] = min(100, player["stamina"] + round(stamina_missing * 0.75))
+                player["sensory_strain"] = max(0, round(player["sensory_strain"] * 0.25))
+                breather_applied = True
+                if old_threads > 0 or stamina_missing > 0:
+                    extra_blocks += (
+                        f"\n\n> *[5–15m Breather — Recovered 75% battery & strain headroom "
+                        f"(Stamina `{player['stamina']}%`, Strain `{player['sensory_strain']}%`, Arc Threads `{player['arc_threads_used']}`).]*"
+                    )
 
             # Arc Threads Strain Thresholds (starts at 30-35 Arc Threads; chest pains & headaches after 40-50+)
             t_used = player["arc_threads_used"]
@@ -2471,7 +2590,7 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
             # 3-Stage D100 Recovery System (Severity -> Duration -> Duration-Scaled Amount Recovered)
             is_recovering = bool(audit.get("is_resting_or_recovering", False)) or elapsed_secs >= 3600
             med_care = bool(audit.get("medical_care_present", False))
-            if is_recovering and player["health_status"] != "Deceased":
+            if is_recovering and not breather_applied and player["health_status"] != "Deceased":
                 rec_res = resolve_recovery_roll(player, elapsed_minutes=elapsed_secs / 60.0, medical_care=med_care)
                 if rec_res.get("stamina_gain", 0) > 0:
                     player["stamina"] = min(100, player["stamina"] + rec_res["stamina_gain"])
@@ -2598,12 +2717,14 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
             if player["calendar"]["month"] == "June" and player["calendar"]["day"] >= 24 and player["age"] < 16:
                 player["age"] = 16
 
+            ledger = state.setdefault("active_scene_ledger", copy.deepcopy(DEFAULT_SCENE_LEDGER))
+            ledger["location"] = player["scene_location"]
+            ledger["exact_time"] = f"{player['calendar']['month']} {player['calendar']['day']} · {player['calendar']['time']}"
+            ledger["outfit_worn"] = player["current_outfit"]
             if isinstance(audit.get("active_scene_ledger"), dict):
                 asl = audit["active_scene_ledger"]
-                ledger = state.setdefault("active_scene_ledger", copy.deepcopy(DEFAULT_SCENE_LEDGER))
-                ledger["location"] = str(asl.get("location") or player["scene_location"])
-                ledger["exact_time"] = f"{player['calendar']['month']} {player['calendar']['day']} · {player['calendar']['time']}"
-                ledger["outfit_worn"] = player["current_outfit"]
+                if asl.get("location"):
+                    ledger["location"] = str(asl["location"])
                 if isinstance(asl.get("npcs_present"), list):
                     ledger["npcs_present"] = [str(x) for x in asl["npcs_present"]]
                 if asl.get("immediate_threats_or_goals"):
@@ -2642,7 +2763,7 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
 
 
 if "active_slot" not in st.session_state:
-    activate_slot("Slot 1")
+    activate_slot("Main")
 
 if "pending_roll_directive" not in st.session_state:
     st.session_state.pending_roll_directive = None
@@ -2661,34 +2782,7 @@ st.caption(
 )
 
 with st.sidebar:
-    st.header("Save Slots & Setup")
-    slot_names = list(SLOT_FILES.keys())
-    selected_slot = st.selectbox(
-        "Playthrough Slot",
-        slot_names,
-        index=slot_names.index(st.session_state.active_slot)
-    )
-    if selected_slot != st.session_state.active_slot:
-        st.session_state.pending_slot = selected_slot
-
-    if st.session_state.get("pending_slot"):
-        target = st.session_state.pending_slot
-        st.warning(f"Save progress in **{st.session_state.active_slot}** before switching to **{target}**?")
-        c1, c2 = st.columns(2)
-        with c1:
-            if st.button("Save & Switch", use_container_width=True):
-                save_slot(st.session_state.active_slot, state, st.session_state.messages)
-                activate_slot(target)
-                st.rerun()
-        with c2:
-            if st.button("Discard & Switch", use_container_width=True):
-                snap = st.session_state.slot_snapshot
-                save_slot(st.session_state.active_slot, snap["state"], snap["messages"])
-                activate_slot(target)
-                st.rerun()
-        if st.button("Cancel Switch", use_container_width=True):
-            st.session_state.pending_slot = None
-            st.rerun()
+    st.header("Save & Setup")
 
     provider = st.selectbox("AI Provider", PROVIDERS, index=0)
     if st.session_state.get("last_provider") != provider:
@@ -2721,16 +2815,16 @@ with st.sidebar:
         if st.button("Update", use_container_width=True):
             st.session_state.pending_update = True
     with col_dl:
-        save_payload = json.dumps({"state": state, "messages": st.session_state.messages}, indent=2)
+        save_payload = json.dumps({"state": state, "messages": st.session_state.messages}, ensure_ascii=False, separators=(",", ":"))
         st.download_button(
             "Save File",
             data=save_payload,
-            file_name=SLOT_FILES[st.session_state.active_slot],
+            file_name=SAVE_FILE,
             mime="application/json",
             use_container_width=True
         )
 
-    if os.path.exists(QUICKSAVE_FILES[st.session_state.active_slot]):
+    if os.path.exists(QUICKSAVE_FILE):
         if st.button("Load Quick-Save (Auto Every 10 Turns)", use_container_width=True):
             qs_state, qs_msgs = load_quicksave(st.session_state.active_slot)
             if qs_state and qs_msgs:
@@ -2738,17 +2832,16 @@ with st.sidebar:
                 st.session_state.game_state = qs_state
                 st.session_state.messages = qs_msgs
                 save_slot(st.session_state.active_slot, qs_state, qs_msgs)
-                st.session_state.slot_snapshot = copy.deepcopy({"state": qs_state, "messages": qs_msgs})
-                st.success(f"Restored {st.session_state.active_slot} from background Quick-Save!")
+                st.success("Restored playthrough from background Quick-Save!")
                 st.rerun()
 
     if st.session_state.get("pending_update"):
-        st.warning(f"Save current progress in **{st.session_state.active_slot}** and merge the latest `{_get_template_path()}` updates?")
+        st.warning(f"Save current progress and merge the latest `{_get_template_path()}` updates?")
         u1, u2 = st.columns(2)
         with u1:
             if st.button("Save & Update", use_container_width=True):
                 sync_slot_with_template(st.session_state.active_slot, state, st.session_state.messages)
-                st.success("Slot updated with latest code while keeping your progress!")
+                st.success("Save updated with latest code while keeping your progress!")
                 st.rerun()
         with u2:
             if st.button("Cancel Update", use_container_width=True):
@@ -2765,10 +2858,9 @@ with st.sidebar:
                 st.session_state.game_state = restored_state
                 st.session_state.messages = restored["messages"]
                 save_slot(st.session_state.active_slot, restored_state, restored["messages"])
-                st.session_state.slot_snapshot = copy.deepcopy({"state": restored_state, "messages": restored["messages"]})
                 st.session_state.undo_history = []
                 st.session_state.redo_history = []
-                st.success(f"Loaded into {st.session_state.active_slot}!")
+                st.success("Save file loaded!")
                 st.rerun()
             else:
                 st.error("Invalid save file format.")
@@ -3022,6 +3114,10 @@ with st.sidebar:
                 st.write(f"- {loss}")
 
     with st.expander("Scene Memory & Story So Far"):
+        if state.get("arc_summaries"):
+            st.markdown("**Completed Arc Milestones:**")
+            for a_sum in state["arc_summaries"]:
+                st.write(f"- **[{a_sum.get('arc_order')}] {a_sum.get('title')}:** {a_sum.get('summary')}")
         if state.get("story_so_far"):
             st.markdown("**Story So Far:**")
             st.caption(state["story_so_far"])
@@ -3114,7 +3210,7 @@ for i, msg in enumerate(st.session_state.messages):
                             st.session_state.messages = nxt["messages"]
                             save_slot(st.session_state.active_slot, nxt["state"], nxt["messages"])
                             st.rerun()
-            else:
+            elif msg.get("state_snapshot"):
                 if st.button("Rewind to Here", key=f"rewind_{i}"):
                     push_undo(state, st.session_state.messages)
                     snap = msg.get("state_snapshot")

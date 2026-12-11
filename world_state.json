@@ -27,7 +27,24 @@
     "weight": "170 lbs (77 kg)",
     "handedness": "Left-handed dominant",
     "appearance": "~6'0\" (183 cm), ~170 lbs (77 kg); lean, athletic endomesomorph build; wavy dirty-blonde hair, blue-green eyes, and a small dark mole just above the left corner of his upper lip; left-handed dominant. Vision (-1.00 Myopia): Mild nearsightedness—dislikes wearing glasses and goes without them; picks up movement, silhouettes, and spatial geometry clearly, though fine details (like facial expressions) blur slightly at distances of 20 feet (~6 meters) or more.",
-    "voice_and_speech": "Rural Canadian Oil-Field Cadence & Accent: Blunt, plainspoken, direct, unsentimental, and stripped of wasted words. Reading/Writing vs. Comprehension: Reads and writes Japanese decently on paper; spoken Japanese is rough and hesitant; real bottleneck across both English and Japanese is narrative and spoken comprehension. Domain-Specific Click: Theology, philosophy, mechanics, or abstract systems click almost immediately. Narrative Flatness: Fiction, stories, or casual spoken chatter lag and flatten out—shrugs it off with a blunt 'It's okay' or 'It's average.' Verbal Rules: 'There' / 'In there' (STRANGER & ACQUAINTANCE FILLER ONLY—replaces 'you know' with a distinct strained drawl on 'there' when talking to strangers or acquaintances to gauge if they follow; disappears completely with people he's genuinely comfortable with or doesn't care about); 'Bud' (situational/dryly demeaning, never warm or friendly; holds back around strangers, drops a flat 'Okay, bud' when alone, comfortable, or unimpressed); reflexive polite Canadian 'sorry' when bumping/interrupting; NEVER says 'eh'; NO swearing ('shoot', 'what the heck', or an annoyed grunt); casually dismisses tedious, frustrating, or pointless busywork as 'gay' in a deadpan, offhand way without making a speech.",
+    "voice_and_speech": {
+      "cadence_and_accent": "Rural Canadian oil-field cadence (Drayton Valley, Alberta)—blunt, plainspoken, direct, unsentimental, stripped of filler.",
+      "language_and_comprehension": {
+        "japanese_reading_writing": "Decent on paper.",
+        "japanese_spoken": "Rough and hesitant (effortless in English with Present Mic, Liam, or Hana).",
+        "core_bottleneck": "Narrative and spoken comprehension lags across BOTH English and Japanese.",
+        "domain_click": "Theology, philosophy, mechanics, and abstract systems click almost immediately.",
+        "narrative_flatness": "Stories, fiction, or casual spoken chatter flatten out—usually shrugs it off with 'It's okay' or 'It's average.'"
+      },
+      "verbal_rules": {
+        "there_in_there_filler": "STRANGER & ACQUAINTANCE ONLY—replaces 'you know' with a strained drawl on 'there' ('...and happens there') when checking if listeners follow; disappears completely with close friends.",
+        "bud": "Situational, dryly demeaning ('Okay, bud')—never warm; holds back around strangers, uses when alone, comfortable, or unimpressed.",
+        "apologies": "Reflexive polite Canadian 'sorry' when bumping into someone or interrupting.",
+        "never_says": "NEVER says 'eh'.",
+        "profanity": "ZERO swearing—substitutes 'shoot', 'what the heck', or an annoyed grunt.",
+        "deadpan_gay": "Casually dismisses tedious, frustrating, or pointless busywork as 'gay' in a deadpan, offhand way without making a speech."
+      }
+    },
     "likes": [
       "Everything Catholic (faith, tradition, liturgy, moral structure)",
       "Straightforward team sports (volleyball, basketball, and similar clean, rule-bound games)",
@@ -53,7 +70,7 @@
       "continuous_scaling_one_third_rule": {
         "force_per_thread": "1 Arc Thread = 1/3 of Ben's body weight (~56.7 lbs). Weaving N threads together multiplies the force by N (F = N * 56.7 lbs).",
         "base_speed_benchmark": "3 Threads (170 lbs = 1.0x body weight) generates 1g of acceleration, pulling Ben horizontally across a ~10–15m gap at ~25 mph (~40 km/h) and acting as the exact threshold to hold or lift his 170-lb frame vertically. Fewer than 3 threads pulls at slower, controlled half-paces (~14–20 mph); higher thread counts scale speed upward continuously (v proportional to sqrt(N)).",
-        "relative_mass_rule": "On a Pull, anything unable to anchor against the applied force is yanked toward Ben (or meets him mid-air); anything heavier or braced pulls Ben toward it. On a Push, the thread generates pure repulsion with no innate forward kinetic velocity of its own—used to blast off surfaces, deflect strikes, arrest incoming momentum, or form a repulsive buffer."
+        "relative_mass_rule": "PULL PHYSICS (Two-Body Relative Mass): F = N * 56.7 lbs (3 Threads = 170 lbs = 1g). Anchored, braced, or much heavier targets (walls, buildings, heavy machinery) pull Ben toward them (a_ben = F / 170 lbs). Lighter or unbraced targets are yanked toward Ben (a_target = F / m_target). If both Ben and a comparable-mass target are unbraced or mid-air, both pull toward each other inversely proportional to their masses (meeting near the center of mass). PUSH PHYSICS (Outward Repulsion, Minimal Recoil): Arc Push ALWAYS projects force outward AWAY from Ben along the thread vector, while his conductive suit/stance grounding dampens the counter-impulse so Ben experiences very little recoil (at most a minor brace/shift on massive surges). Opponents, projectiles, and strikes are shoved or deflected cleanly away from Ben, and Cushion Shock acts as a progressive outward magnetic buffer—while still allowing Ben to intentionally Push off a fixed wall or floor when he wants to launch himself away."
       },
       "stealth_and_visibility_thresholds": {
         "visibility": "Unactivated threads are completely invisible to the naked eye. Upon kinetic discharge (Pull or Push), they emit a brief, faint blue-white electrostatic flash.",
@@ -75,7 +92,16 @@
         "charge_dissipation": "Tags placed on moving targets bleed into the ground within seconds unless actively maintained."
       }
     },
-    "psychology": "Catholic Faith & Heroic Vocation: Devout Catholicism directly shapes how he views hero work—not as celebrity or glory, but as a practical form of sainthood on earth and active charity, inspired by figures like St. Joan of Arc. Oil-Field Work Ethic (Cultural, Not Occupational): Never worked the oil fields himself, but growing up in an oil-patch town instilled a blunt blue-collar mentality—you work hard to earn your keep, and never stop a job until it is finished; in a fight or rescue, he pushes straight through soreness, fatigue, and minor injury without complaint until the job is done. Warmth, Dry Humor & 'Menace' Streak: Smiling Deadpan (often smiling when cracking jokes with acquaintances and people he's comfortable around—genuinely amused, never theatrical); Action-Driven Empathy (enjoys putting a smile on people's faces and lifting the mood; has no problem acting like a harmless 'menace to society' via benign pranks or sub-4-thread invisible tugs to get someone laughing). Combat Philosophy: Off his threads, Ben has zero superhuman physical attributes. Relies entirely on unarmed martial arts (left-handed parries, joint deflections, anatomical counters), spatial trajectory intuition, and momentum control rather than raw strength.",
+    "psychology": {
+      "catholic_faith_and_vocation": "Devout Catholic; views hero work not as celebrity or glory, but as practical sainthood on earth and active charity, inspired by St. Joan of Arc.",
+      "oil_field_work_ethic": "Cultural, not occupational—never worked a rig, but raised in an oil-patch town: earn your keep and never stop a job until finished (pushes through soreness, fatigue, and minor injury without complaint).",
+      "humor_and_warmth": {
+        "smiling_deadpan": "Dry, understated humor; often smiles when cracking jokes with acquaintances and comfortable company—genuinely amused, never theatrical.",
+        "action_driven_empathy": "Shows care through actions; enjoys getting people smiling; harmless 'menace to society' streak (benign pranks, sub-4-thread invisible tugs).",
+        "moral_satire": "Flips understatement into straight-faced theatrical exaggeration ('cesspool of sin') for things he opposes on principle."
+      },
+      "combat_philosophy": "Off his threads, zero superhuman physical attributes. Relies on left-handed unarmed martial arts (parries, joint deflections, anatomical counters), spatial trajectory intuition, and momentum control."
+    },
     "relationship_tiers": {
       "0_to_20_cold_and_civil": "Strictly civil and professional, but cold—zero warmth, zero fake laughs, zero small talk. Answers concisely and shuts off engagement; if poked at, delivers a dry, effortless jab in a light tone.",
       "21_to_50_respectfully_civil_guarded": "Baseline for acquaintances and newly met strangers: respectfully civil, polite, and guarded. Keeps personal thoughts to himself, though he'll drop an occasional dry one-liner, flat 'Nope', or hyper-literal remark without truly opening up.",
@@ -178,8 +204,15 @@
         }
       }
     },
-    "lore": "Originally from Drayton Valley, Alberta, Canada. Following his parents' divorce, Ben moved from North America to Musutafu, Japan at age 14 alongside his mother Karen and youngest brother David, while his father Stephen and two older brothers Aidan and Tomas remained behind in North America. Placed into Aldera Junior High for his 3rd year of middle school in a separate homeroom from Katsuki Bakugo and Izuku Midoriya, keeping to himself with zero interaction with either of them. Lives in a humble 5-room two-story-plus-basement home near Tatooin Shopping District. Understands nuanced spoken Japanese well and speaks sparingly and deliberately in short, plain-spoken sentences.",
-    "knowledge_limits": "Zero future knowledge. Ben knows NOTHING about characters he has not personally met yet (classmates, teachers, or villains). Because he kept to himself in a separate homeroom at Aldera Junior High, he had zero interaction with Katsuki Bakugo or Izuku Midoriya and remains completely unaware of their existence. He does not care much about Pro Heroes; the ONLY Pro Heroes he recognizes beforehand are All Might (public #1 Hero only—nothing about One For All or his injury) and Kamui Woods (purely in passing).",
+    "lore": "Originally from Drayton Valley, Alberta, Canada. Following his parents' divorce, Ben moved from North America to Musutafu, Japan at age 14 with his mother Karen and youngest brother David, while his father Stephen and older brothers Aidan and Tomas remained in North America. Placed into Aldera Junior High for 3rd year in a separate homeroom from Katsuki Bakugo and Izuku Midoriya with zero interaction. Lives in a humble 5-room two-story-plus-basement home near Tatooin Shopping District.",
+    "knowledge_limits": {
+      "future_knowledge": "ZERO future knowledge.",
+      "unmet_characters": "Knows NOTHING about characters he has not personally met yet (teachers, villains, or Class 1-A—including Bakugo and Midoriya).",
+      "pro_heroes_known": [
+        "All Might (public #1 Hero only; zero knowledge of One For All or his injury)",
+        "Kamui Woods (in passing only)"
+      ]
+    },
     "narrative_role": "Integration Track (Hero Course Specialty) side-character under Hound Dog's homeroom alongside Liam Vance and Hana Lindqvist; sole Integration student deployed into Hero Course field operations, exams, and survival camps without displacing Class 1-A's 20-student roster or receiving protagonist favoritism.",
     "family": {
       "mother": "Karen Hanson (Divorced from Stephen; relocated to Musutafu, Japan with Ben and David) — Works in healthcare and carries the acute sensory/diagnostic nerve genetics.",
@@ -234,6 +267,7 @@
   "relationships": {},
   "memory_log": [],
   "story_so_far": "",
+  "arc_summaries": [],
   "active_scene_ledger": {
     "location": "U.A. High — Main Gate (Written Exam Check-In)",
     "exact_time": "February 26 · 08:30",
@@ -254,7 +288,8 @@
       "ben_integration": "Not born yet / not present. Treat strictly as historical lore.",
       "hidden_twists": "One For All's transferable nature, Nana Shimura's legacy, and All For One's survival are completely secret to the public and to Ben.",
       "divergence_boundaries": "Fixed historical background.",
-      "combat_training_intensity": "None (Background prequel; Ben not present)."
+      "combat_training_intensity": "None (Background prequel; Ben not present).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": -1,
@@ -264,7 +299,8 @@
       "ben_integration": "Not present. Treat as background world history.",
       "hidden_twists": "Trigger trafficking, Number 6, and Oboro Shirakumo's death/conversion into Kurogiri are classified.",
       "divergence_boundaries": "Fixed historical background.",
-      "combat_training_intensity": "None (Background prequel; Ben not present)."
+      "combat_training_intensity": "None (Background prequel; Ben not present).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 1,
@@ -274,7 +310,8 @@
       "ben_integration": "Strict Schedule: (1) 08:30 Check-In at Main Gate; (2) 09:00-10:30 Written Exam (standard academics + situational heroics ethics/law); (3) 10:45 Main Auditorium briefing by Present Mic—play out his radio-DJ 'Everybody say HEY!' intro into dead silence, his breakdown of the 1-point, 2-point, and 3-point faux villains and rule against attacking examinees, an unrecognized stiff bespectacled examinee standing up to question the 4th villain on the printout while scolding a muttering green-haired examinee, Present Mic explaining the 0-point arena obstacle meant to be avoided, and his 'PLUS ULTRA!' send-off; (4) 11:30 10-minute Practical Exam in Battle Center C alongside original examinees only (never placed with 1-A cast). Present Ben with clear tactical openings during the test—clustered 1P/2P bots, contested 3P bots, overwhelmed examinees in danger, and the final Zero-Pointer—leaving it entirely up to him how he allocates his time, stamina, and Quirk.",
       "hidden_twists": "Rescue Points are scored secretly by U.A. judges watching monitors and are NEVER mentioned during orientation or the exam; the Zero-Pointer is secretly a test of self-sacrifice; results arrive in March 5 via a circular holographic projector disc featuring a main U.A. teacher.",
       "divergence_boundaries": "NEUTRAL OUTCOME: Neither success nor failure is scripted. Ben's written accuracy, Villain Points, hidden Rescue Points (NEVER revealed before the March 5 hologram disc, and ONLY mentioned on the hologram if he actually earned Rescue Points > 0), and physical condition at the buzzer determine whether U.A. offers him a spot in its brand-new, first-ever Integration Program (Hero Track), places him in General Studies, or rejects his application.",
-      "combat_training_intensity": "Moderate combat (1P/2P/3P faux-villain bots with moderate injury possibility); escalates to Intense combat only if directly engaging or rescuing someone from the 0-Pointer."
+      "combat_training_intensity": "Moderate combat (1P/2P/3P faux-villain bots with moderate injury possibility); escalates to Intense combat only if directly engaging or rescuing someone from the 0-Pointer.",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 2,
@@ -284,7 +321,8 @@
       "ben_integration": "Apr 7: Ben does NOT attend Class 1-A's homeroom or displace their 20-student ranking. His 3-student Integration Homeroom (Ben, Liam Vance, and Hana Lindqvist) holds their own Integration Orientation with Hound Dog first. Afterwards, Hound Dog puts Ben through a separate Quirk Apprehension Test following the exact same 8-event physical structure as Class 1-A (50-meter dash, grip strength, standing long jump, repeated side steps, ball throw, seated toe-touch, sit-ups, and long-distance run—Quirks allowed), but run in Hound Dog's own distinct, gruff, guidance-counselor style—barking brisk instructions, gauging stress, pacing, and Bio-Threading limits rather than using Aizawa's expulsion threat.",
       "hidden_twists": "Skipping the expected entrance ceremony for an immediate PE baseline assessment with Quirks allowed; Aizawa's 'rational deception' expulsion threat for last place in Class 1-A.",
       "divergence_boundaries": "Ben's 8-event scores and Hound Dog's assessment are open-ended. Class 1-A's 20-student ranking stays intact.",
-      "combat_training_intensity": "Low-intensity training (baseline physical & Quirk fitness evaluation under Hound Dog; low injury possibility)."
+      "combat_training_intensity": "Low-intensity training (baseline physical & Quirk fitness evaluation under Hound Dog; low injury possibility).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 3,
@@ -294,7 +332,8 @@
       "ben_integration": "Apr 8: Ben does NOT join Class 1-A's Battle Trials or their building/matches. Instead, he is in a separate sector of Ground Beta doing his own Hero Basic Training and tactical drills directly with Hound Dog while Class 1-A's Matches 1–4 unfold elsewhere at Ground Beta.",
       "hidden_twists": "Students do not know All Might is teaching Hero Basic Training until he bursts in, nor do they learn the 2v2 indoor mock nuclear payload rules, capture tape, 15-minute timer, or blind lottery pairings until reaching Ground Beta.",
       "divergence_boundaries": "Ben's Ground Beta drills with Hound Dog are open-ended; Class 1-A's Battle Trial matches (Matches 1–4) proceed 100% identically off-screen without Ben.",
-      "combat_training_intensity": "Moderate combat & training (indoor 2v2/3v2 mock combat with capture tape; moderate injury possibility)."
+      "combat_training_intensity": "Moderate combat & training (indoor 2v2/3v2 mock combat with capture tape; moderate injury possibility).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 4,
@@ -315,7 +354,8 @@
       "ben_integration": "Ben is attached to the rescue drill alongside Class 1-A.",
       "hidden_twists": "Staged collapse triggers and which instructors are monitoring or acting as victims are kept secret until the drill begins.",
       "divergence_boundaries": "Open-ended filler; rescue execution, injuries, and squad chemistry depend on Ben's actions.",
-      "combat_training_intensity": "Moderate training (staged U.S.J. rescue drill with collapse hazards; moderate injury possibility)."
+      "combat_training_intensity": "Moderate training (staged U.S.J. rescue drill with collapse hazards; moderate injury possibility).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 6,
@@ -325,7 +365,8 @@
       "ben_integration": "Ben competes independently as an Integration Hero Track entrant in the Obstacle Race, Cavalry Battle, and 1v1 Tournament. Afterward, he joins Midnight's Hero Name Presentation and chooses the alias 'Sanctus'.",
       "hidden_twists": "Each round's format (4 km Obstacle Race with Robo Inferno, The Fall, and Mine Field; 15-min Cavalry Battle with a 10,000,000-point bounty on 1st place; Recreational Games; 1v1 Tournament brackets) and out-of-bounds/headband disqualification rules are kept secret until Midnight announces them moments before each start.",
       "divergence_boundaries": "Advancement, cavalry alliances, 1v1 matchups, and Pro Hero internship offers are NOT guaranteed and shift dynamically based on Ben's performance.",
-      "combat_training_intensity": "Moderate combat (Obstacle Race & Cavalry Battle) escalating to Moderate-to-Intense combat in 1v1 Tournament matches against top opponents (moderate-to-high injury possibility)."
+      "combat_training_intensity": "Moderate combat (Obstacle Race & Cavalry Battle) escalating to Moderate-to-Intense combat in 1v1 Tournament matches against top opponents (moderate-to-high injury possibility).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 7,
@@ -335,7 +376,8 @@
       "ben_integration": "ACTIVE ONLY IF Ben received and accepted a Hosu City agency offer. Ben patrols Hosu's main streets/Nomu perimeter; if not in Hosu, skip to Arc 8.",
       "hidden_twists": "Midnight's surprise Hero Name Presentation class, the League's covert Nomu attack in Hosu, Tenya Iida's revenge hunt, and Stain's Bloodcurdle Quirk rules (paralyzing targets by ingesting their blood, duration scaling B > AB > A > O up to 8 mins) are unannounced.",
       "divergence_boundaries": "Ben can fight Nomu or assist Pro Heroes in Hosu, leaving Midoriya, Iida, and Todoroki's alleyway fight with Stain untouched.",
-      "combat_training_intensity": "Intense combat (live Hosu City Nomu attack and Hero Killer Stain crisis; high injury possibility)."
+      "combat_training_intensity": "Intense combat (live Hosu City Nomu attack and Hero Killer Stain crisis; high injury possibility).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 8,
@@ -345,7 +387,8 @@
       "ben_integration": "ACTIVE ONLY IF Ben chose an agency outside Hosu. Covers Ben's 1-week patrol and hero mentorship.",
       "hidden_twists": "Unscheduled street/coastal crimes and mentor grading criteria are revealed on patrol.",
       "divergence_boundaries": "Open-ended patrol scenarios; Hosu and Stain events happen off-screen in the news.",
-      "combat_training_intensity": "Low-to-Moderate combat & training (agency patrol drills and street/coastal villain skirmishes; moderate injury possibility)."
+      "combat_training_intensity": "Low-to-Moderate combat & training (agency patrol drills and street/coastal villain skirmishes; moderate injury possibility).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 9,
@@ -355,7 +398,8 @@
       "ben_integration": "Ben either takes a custom 1v1 practical exam designed by Nezu and proctored by Hound Dog OR joins Match 8 (Hagakure, Shoji, & Ben vs. Snipe).",
       "hidden_twists": "Upperclassmen spread misinformation that the practical exam is fighting robots again, hiding the secret twist that students fight U.A. teachers wearing weighted handicap cuffs (win by cuffing the teacher or escaping the gate in 30 mins), and failing students still attend summer camp for brutal remedial lessons.",
       "divergence_boundaries": "Passing is NOT guaranteed and depends strictly on Ben's tactics. All other canon matches proceed off-screen.",
-      "combat_training_intensity": "Intense combat & training (30-minute practical exam against handcuffed U.A. Pro Hero teachers; moderate-to-high injury possibility)."
+      "combat_training_intensity": "Intense combat & training (30-minute practical exam against handcuffed U.A. Pro Hero teachers; moderate-to-high injury possibility).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 10,
@@ -365,7 +409,8 @@
       "ben_integration": "Ben participates in the joint survival exercise alongside 1-A.",
       "hidden_twists": "Isamu Academy's arrival and Romero Fujimi's Zombie Virus gas (turning victims into infectious zombies for ~2 hours) happen without warning.",
       "divergence_boundaries": "Open-ended filler; whether Ben evades infection or gets turned depends on his actions.",
-      "combat_training_intensity": "Moderate combat & training (joint survival exercise with Isamu Academy and Zombie Virus outbreak; moderate injury possibility)."
+      "combat_training_intensity": "Moderate combat & training (joint survival exercise with Isamu Academy and Zombie Virus outbreak; moderate injury possibility).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 11,
@@ -375,7 +420,8 @@
       "ben_integration": "Excluded by default unless Ben receives an explicit invitation; Ben remains in mainland Japan preparing for summer camp.",
       "hidden_twists": "Wolfram's mercenary takeover of I-Island and Professor David Shield's Quirk-Amplification Device are secret.",
       "divergence_boundaries": "I-Island events remain intact off-screen unless Ben is explicitly invited.",
-      "combat_training_intensity": "None by default (Background; escalates to Intense combat only if explicitly invited to I-Island)."
+      "combat_training_intensity": "None by default (Background; escalates to Intense combat only if explicitly invited to I-Island).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 12,
@@ -385,7 +431,8 @@
       "ben_integration": "Ben joins the pool training session and races.",
       "hidden_twists": "Bakugo's impromptu 50m Quirk-assisted freestyle race tournament interrupts routine endurance drills.",
       "divergence_boundaries": "Open-ended filler; race placements and banter are completely dynamic.",
-      "combat_training_intensity": "Low-intensity training (poolside endurance drills and 50m Quirk-assisted races; low injury possibility)."
+      "combat_training_intensity": "Low-intensity training (poolside endurance drills and 50m Quirk-assisted races; low injury possibility).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 13,
@@ -406,7 +453,8 @@
       "ben_integration": "Ben is NOT part of Midoriya's unauthorized rescue squad. He remains at U.A. / hospital debriefing with Hound Dog and watching the Kamino broadcast unfold.",
       "hidden_twists": "Yaoyorozu's tracker on a Nomu, the covert Pro Hero dual raid, All For One's ambush at Kamino, and All Might's weakened form and retirement being broadcast live.",
       "divergence_boundaries": "Kamino raid, Bakugo's rescue, and All Might's retirement remain fixed.",
-      "combat_training_intensity": "None (Ben remains at U.A. / hospital debriefing during the Kamino raid)."
+      "combat_training_intensity": "None (Ben remains at U.A. / hospital debriefing during the Kamino raid).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 15,
@@ -427,7 +475,8 @@
       "ben_integration": "Ben joins Class 1-A for the staged heist drill.",
       "hidden_twists": "The staged jewelry-heist mystery script and which faculty members are secretly playing the culprits.",
       "divergence_boundaries": "Open-ended filler; solving the mystery or getting captured by faculty depends on Ben's choices.",
-      "combat_training_intensity": "Low-to-Moderate training (staged jewelry-heist mystery and mock faculty confrontation; low-to-moderate injury possibility)."
+      "combat_training_intensity": "Low-to-Moderate training (staged jewelry-heist mystery and mock faculty confrontation; low-to-moderate injury possibility).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 17,
@@ -437,7 +486,8 @@
       "ben_integration": "Ben is living at Heights Alliance during Tokuda's visit.",
       "hidden_twists": "Journalist Taneo Tokuda's secret motive to identify All Might's successor using his Whole-Body Lens Quirk.",
       "divergence_boundaries": "Open-ended filler; how much interview time or camera attention Ben draws or avoids is up to him.",
-      "combat_training_intensity": "None-to-Low training (dorm interview day and routine campus training)."
+      "combat_training_intensity": "None-to-Low training (dorm interview day and routine campus training).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 18,
@@ -447,7 +497,8 @@
       "ben_integration": "ACTIVE ONLY IF Ben passed his Provisional License Exam and secures a Work-Study. Ben operates on the outer/surface perimeter raid team.",
       "hidden_twists": "Overhaul's synthesis of Quirk-erasing bullets from Eri's Rewind Quirk, Joi Irinaka's Mimicry warping the underground compound into a shifting maze, and Nighteye's Foresight visions.",
       "divergence_boundaries": "Ben's surface-level fights are open-ended, leaving Midoriya, Mirio, and Nighteye's underground confrontation intact.",
-      "combat_training_intensity": "Intense combat (real Shie Hassaikai Yakuza raid against Overhaul's Eight Bullets; high injury possibility)."
+      "combat_training_intensity": "Intense combat (real Shie Hassaikai Yakuza raid against Overhaul's Eight Bullets; high injury possibility).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 19,
@@ -457,7 +508,8 @@
       "ben_integration": "ACTIVE ONLY IF Ben failed the Provisional License Exam in Arc 15; otherwise Ben remains at U.A. for normal classes.",
       "hidden_twists": "Gang Orca and Present Mic's surprise test—requiring failing students to win over unruly elementary school kids instead of fighting villains.",
       "divergence_boundaries": "Remedial progress and interactions with Bakugo, Todoroki, and Shiketsu students are open-ended.",
-      "combat_training_intensity": "Low-to-Moderate training (Provisional License remedial drills and unruly children under Gang Orca)."
+      "combat_training_intensity": "Low-to-Moderate training (Provisional License remedial drills and unruly children under Gang Orca).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 20,
@@ -467,7 +519,8 @@
       "ben_integration": "Ben is present at Heights Alliance and the festival, contributing to stage prep, security, or performance.",
       "hidden_twists": "U.A.'s zero-tolerance security protocol (any perimeter breach triggers an immediate lockdown canceling the festival) and Gentle Criminal & La Brava's morning infiltration attempt.",
       "divergence_boundaries": "Ben's festival role and dorm interactions are open-ended; Midoriya's solo fight with Gentle Criminal stays intact.",
-      "combat_training_intensity": "None-to-Low training (School Festival stage prep; Moderate combat only if crossing Gentle Criminal & La Brava)."
+      "combat_training_intensity": "None-to-Low training (School Festival stage prep; Moderate combat only if crossing Gentle Criminal & La Brava).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 21,
@@ -477,7 +530,8 @@
       "ben_integration": "Available for slice-of-life dorm scenes anytime, and Pro Hero team-up patrols if Ben holds his Provisional License.",
       "hidden_twists": "Surprise Pro Hero pairings and unexpected regional incidents during team-up patrols.",
       "divergence_boundaries": "Open-ended filler and character bonding.",
-      "combat_training_intensity": "Low-to-Moderate training & combat (joint Pro Hero patrols and campus briefs; low-to-moderate injury possibility)."
+      "combat_training_intensity": "Low-to-Moderate training & combat (joint Pro Hero patrols and campus briefs; low-to-moderate injury possibility).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 22,
@@ -487,7 +541,8 @@
       "ben_integration": "Not present; Ben watches the live news broadcast from Heights Alliance.",
       "hidden_twists": "Dabi's secret collaboration with the Doctor to test High-End Nomu Hood in Kyushu and Hawks's double-agent infiltration of the League.",
       "divergence_boundaries": "Fixed canonical broadcast event.",
-      "combat_training_intensity": "None (Background Kyushu High-End Nomu broadcast; Ben remains at U.A.)."
+      "combat_training_intensity": "None (Background Kyushu High-End Nomu broadcast; Ben remains at U.A.).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 23,
@@ -497,7 +552,8 @@
       "ben_integration": "Ben participates in the campus drill with Class 1-A.",
       "hidden_twists": "Unannounced campus disaster drill where Big Three members Nejire Hado and Tamaki Amajiki play the attacking villains.",
       "divergence_boundaries": "Open-ended filler; rescue score and clash with the Big Three depend on Ben.",
-      "combat_training_intensity": "Moderate training (cold-weather rescue and disaster simulation; moderate injury possibility)."
+      "combat_training_intensity": "Moderate training (cold-weather rescue and disaster simulation; moderate injury possibility).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 24,
@@ -518,7 +574,8 @@
       "ben_integration": "Not present; occurs in secret away from U.A.",
       "hidden_twists": "Re-Destro's 110,000-strong Meta Liberation Army, Shigaraki's awakened Decay leveling Deika City, and the secret merger into the Paranormal Liberation Front.",
       "divergence_boundaries": "Fixed villain power-up off-screen.",
-      "combat_training_intensity": "None (Background Deika City villain clash; Ben remains at U.A.)."
+      "combat_training_intensity": "None (Background Deika City villain clash; Ben remains at U.A.).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 26,
@@ -528,7 +585,8 @@
       "ben_integration": "Ben deploys to Nabu Island alongside Class 1-A for island patrol and defense.",
       "hidden_twists": "Nabu Island having zero resident Pro Heroes and Nine's squad invading to steal Katsuma Shimano's Cell Activation Quirk.",
       "divergence_boundaries": "Ben's island duties and skirmishes against Nine's crew are open-ended while the final climax remains intact.",
-      "combat_training_intensity": "Intense combat (Nabu Island defense against Nine's villain crew; high injury possibility)."
+      "combat_training_intensity": "Intense combat (Nabu Island defense against Nine's villain crew; high injury possibility).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 27,
@@ -538,7 +596,8 @@
       "ben_integration": "ACTIVE IF Ben holds a Provisional License and joins a winter Work-Study agency (plus participates in the Hero League Baseball OVA).",
       "hidden_twists": "Hawks's secret book cipher warning Endeavor that the PLF will strike in four months.",
       "divergence_boundaries": "Open-ended winter patrols and OVA events.",
-      "combat_training_intensity": "Intense training & Moderate combat (high-speed winter Work-Study conditioning and street villain pursuit; moderate injury possibility)."
+      "combat_training_intensity": "Intense training & Moderate combat (high-speed winter Work-Study conditioning and street villain pursuit; moderate injury possibility).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 28,
@@ -548,7 +607,8 @@
       "ben_integration": "Ben is stationed on domestic/international liaison hero duty in Japan rather than deploying to Otheon.",
       "hidden_twists": "Humarise's global Trigger Bomb countdown and Flect Turn's Reflect Quirk.",
       "divergence_boundaries": "Ben's domestic response is open-ended; Otheon's climax stays intact.",
-      "combat_training_intensity": "Moderate-to-Intense combat (Humarise global crisis and Trigger-enhanced threats if deployed; high injury possibility)."
+      "combat_training_intensity": "Moderate-to-Intense combat (Humarise global crisis and Trigger-enhanced threats if deployed; high injury possibility).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 29,
@@ -558,7 +618,8 @@
       "ben_integration": "Having grown close to Class 1-A, Ben is stationed with the Gunga Mountain Villa Rearguard alongside Class 1-A students.",
       "hidden_twists": "Simultaneous dawn raids on Jaku Hospital and Gunga Mountain Villa, Shigaraki waking at 75% completion with All For One's original Quirk, Gigantomachia's march, and Dabi's live broadcast exposing himself as Toya Todoroki.",
       "divergence_boundaries": "Ben's front/rearguard survival and rescues are open-ended without altering Shigaraki's awakening, Gigantomachia's march, or Dabi's broadcast.",
-      "combat_training_intensity": "Intense combat (full-scale Paranormal Liberation War against PLF, High-End Nomus, and Shigaraki; high injury possibility)."
+      "combat_training_intensity": "Intense combat (full-scale Paranormal Liberation War against PLF, High-End Nomus, and Shigaraki; high injury possibility).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 30,
@@ -568,7 +629,8 @@
       "ben_integration": "Ben joins Class 1-A's search party and emotional confrontation to bring Midoriya back to U.A.",
       "hidden_twists": "Tartarus jailbreaks, All For One hiring Lady Nagant and Dictator to hunt Midoriya, and Midoriya's secret solo departure from U.A.",
       "divergence_boundaries": "Ben's dialogue, tactical support, and role in convincing Midoriya are open-ended.",
-      "combat_training_intensity": "Moderate-to-Intense combat (escaped Tartarus convicts, Dictator, and tracking Midoriya; high injury possibility)."
+      "combat_training_intensity": "Moderate-to-Intense combat (escaped Tartarus convicts, Dictator, and tracking Midoriya; high injury possibility).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 31,
@@ -578,7 +640,8 @@
       "ben_integration": "Ben enters the dorm card game tournament.",
       "hidden_twists": "Mirio Togata's surprise prototype hero card game and hidden deck combinations.",
       "divergence_boundaries": "Open-ended filler; tournament matches and dorm comedy are completely dynamic.",
-      "combat_training_intensity": "None (dorm card game and downtime; no combat or training)."
+      "combat_training_intensity": "None (dorm card game and downtime; no combat or training).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 32,
@@ -588,7 +651,8 @@
       "ben_integration": "Not present; Ben hears the news at fortified U.A.",
       "hidden_twists": "Star and Stripe flying in unannounced over the Pacific and sacrificing New Order to destroy multiple Quirks inside Shigaraki.",
       "divergence_boundaries": "Fixed canonical event.",
-      "combat_training_intensity": "None (Background Pacific aerial battle; Ben remains at U.A.)."
+      "combat_training_intensity": "None (Background Pacific aerial battle; Ben remains at U.A.).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 33,
@@ -598,7 +662,8 @@
       "ben_integration": "Ben is present at Heights Alliance / Troy during the revelation and war prep.",
       "hidden_twists": "Yuga Aoyama's secret identity as All For One's coerced informant and U.A.'s covert conversion into the fortified Troy defense trap.",
       "divergence_boundaries": "Ben's reaction to Aoyama and pre-war training are open-ended.",
-      "combat_training_intensity": "Low-intensity training & tense standoff (campus security and Aoyama confrontation; low combat)."
+      "combat_training_intensity": "Low-intensity training & tense standoff (campus security and Aoyama confrontation; low combat).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 34,
@@ -608,7 +673,8 @@
       "ben_integration": "Ben deploys alongside Class 1-A to board and clear the flying fortress.",
       "hidden_twists": "Valdo Gollini ('Dark Might') impersonating All Might and exploiting Anna Scervino's Overmodification Quirk.",
       "divergence_boundaries": "Ben's battles against Gollini family enforcers are open-ended while Midoriya's climax with Dark Might remains intact.",
-      "combat_training_intensity": "Intense combat (Valdo Gollini's fortress and Dark Might; high injury possibility)."
+      "combat_training_intensity": "Intense combat (Valdo Gollini's fortress and Dark Might; high injury possibility).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 35,
@@ -618,7 +684,8 @@
       "ben_integration": "Ben deploys to the Gunga Mountain Villa Front alongside U.A. classmates and Pro Heroes.",
       "hidden_twists": "Operation Troy's divided-battlefield warp trap using Monoma's Copy of Warp Gate, All For One's Rewind drug, Kurogiri awakening as Oboro Shirakumo, and Midoriya transferring One For All's vestiges to defeat Shigaraki.",
       "divergence_boundaries": "Ben's combat, injuries, and high-stakes Bio-Threading execution under battlefield pressure are open-ended without overriding the canon defeats of All For One and Shigaraki.",
-      "combat_training_intensity": "Intense combat (Final War across Japan; extreme injury possibility)."
+      "combat_training_intensity": "Intense combat (Final War across Japan; extreme injury possibility).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     },
     {
       "arc_order": 36,
@@ -628,7 +695,8 @@
       "ben_integration": "Covers Ben's post-war recovery, U.A. graduation, and adult Pro Hero career.",
       "hidden_twists": "Post-war reconstruction, Aoyama's departure, and Class 1-A funding Midoriya's powered hero suit over 8 years.",
       "divergence_boundaries": "Completely open-ended based on Ben's full journey and relationships.",
-      "combat_training_intensity": "None-to-Low training (post-war recovery, graduation, and peaceful Pro Hero epilogue)."
+      "combat_training_intensity": "None-to-Low training (post-war recovery, graduation, and peaceful Pro Hero epilogue).",
+      "small_canon_beats": "Follow canon day-to-day U.A. continuity and off-screen timeline beats naturally."
     }
   ]
 }
