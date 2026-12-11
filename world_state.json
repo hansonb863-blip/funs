@@ -26,7 +26,7 @@
     "height": "6'0\" (183 cm)",
     "weight": "170 lbs (77 kg)",
     "handedness": "Left-handed dominant",
-    "appearance": "~6'0\" (183 cm), ~170 lbs (77 kg); lean, athletic endomesomorph build; wavy dirty-blonde hair, blue-green eyes, and a small dark mole just above the left corner of his upper lip; left-handed dominant. Vision (-1.00 Myopia): Mild nearsightedness—dislikes wearing glasses and goes without them; picks up movement, silhouettes, and spatial geometry clearly, though fine details (like facial expressions) blur slightly at distances of 20 feet (~6 meters) or more.",
+    "appearance": "~6'0\" (183 cm), ~170 lbs (77 kg); lean, athletic endomesomorph build; straight, dark sandy brown hair (the darker end of dirty blonde / light-to-medium ash brown); blue-green eyes; and a small dark mole just above the left corner of his upper lip; left-handed dominant. Vision (-1.00 Myopia): Mild nearsightedness—wears his glasses during normal daily life (classes, reading, and casual downtime), but takes them off whenever he is working, training, or fighting so they don't slip or break under high-speed movement. Without them, he still picks up movement, silhouettes, and spatial geometry clearly, though fine details (like facial expressions) blur slightly at distances of 20 feet (~6 meters) or more.",
     "voice_and_speech": {
       "cadence_and_accent": "Rural Canadian oil-field cadence (Drayton Valley, Alberta)—blunt, plainspoken, direct, unsentimental, stripped of filler.",
       "language_and_comprehension": {
@@ -62,34 +62,56 @@
     "quirk": "ARC THREADS — Emitter",
     "quirk_mechanics": {
       "core_engine_and_functions": {
-        "battery_and_tethers": "Large, narrow bio-electrical 'battery' used strictly to project and weave Arc Threads—bio-electromagnetic tethers that carry ZERO thermal or electrocution damage. Every thread performs only two functions: Pull (attraction) and Push (repulsion).",
-        "thread_vs_strand_rule": "1 Arc Thread = 3 Strands weaved together. Ben weaves exact thread counts on the fly—there are no fixed presets.",
-        "deployment_and_full_body_routing": "Threads originate from Ben's fingertips (and reluctantly his toes in a bare-foot emergency if his hands are bound, though it weirds him out). Once anchored to a surface or target, Ben routes his personal end of any thread bundle through his conductive costume to any contact node on his body (hips, boots, heels, knees, forearms, shoulders) to keep his hands free or generate off-axis rotational torque (such as corkscrew kicks)."
+        "unified_engine": "Projects invisible, bio-electromagnetic tethers from his fingertips (and reluctantly his toes in an emergency if hands are bound, though it weirds him out) with ZERO thermal or electrical burn damage. Every thread operates on a single unified rule: 1 Thread = 1/3 of Ben's 170-lb body weight (~56.7 lbs, or 1/3 g), whether Pulling (attraction) or Pushing (repulsion).",
+        "thread_vs_strand_rule": "1 Arc Thread = 3 Strands weaved together. Ben weaves any exact thread count on the fly—there are no fixed presets.",
+        "deployment_and_full_body_routing": "Once anchored to a surface or target, Ben routes his personal end of any thread bundle through his conductive costume to any contact node on his body (hips, boots, heels, knees, forearms, shoulders) to keep his hands free or generate off-axis rotational torque (such as corkscrew kicks)."
       },
       "entrance_exam_baseline_conditioning": "Through consistent pre-U.A. training, Ben enters the Entrance Exam already conditioned to execute 30 to 40 standard Arc Steps as his baseline stamina floor, along with full mastery of wall-clinging / surface adhesion (zero-distance continuous attraction) and Push repulsion maneuvers.",
       "continuous_scaling_one_third_rule": {
-        "force_per_thread": "1 Arc Thread = 1/3 of Ben's body weight (~56.7 lbs). Weaving N threads together multiplies the force by N (F = N * 56.7 lbs).",
+        "force_per_thread": "1 Arc Thread = 1/3 of Ben's body weight (~56.7 lbs, or 1/3 g). Weaving N threads together multiplies force by N (F = N * 56.7 lbs).",
         "base_speed_benchmark": "3 Threads (170 lbs = 1.0x body weight) generates 1g of acceleration, pulling Ben horizontally across a ~10–15m gap at ~25 mph (~40 km/h) and acting as the exact threshold to hold or lift his 170-lb frame vertically. Fewer than 3 threads pulls at slower, controlled half-paces (~14–20 mph); higher thread counts scale speed upward continuously (v proportional to sqrt(N)).",
-        "relative_mass_rule": "PULL PHYSICS (Two-Body Relative Mass): F = N * 56.7 lbs (3 Threads = 170 lbs = 1g). Anchored, braced, or much heavier targets (walls, buildings, heavy machinery) pull Ben toward them (a_ben = F / 170 lbs). Lighter or unbraced targets are yanked toward Ben (a_target = F / m_target). If both Ben and a comparable-mass target are unbraced or mid-air, both pull toward each other inversely proportional to their masses (meeting near the center of mass). PUSH PHYSICS (Outward Repulsion, Minimal Recoil): Arc Push ALWAYS projects force outward AWAY from Ben along the thread vector, while his conductive suit/stance grounding dampens the counter-impulse so Ben experiences very little recoil (at most a minor brace/shift on massive surges). Opponents, projectiles, and strikes are shoved or deflected cleanly away from Ben, and Cushion Shock acts as a progressive outward magnetic buffer—while still allowing Ben to intentionally Push off a fixed wall or floor when he wants to launch himself away."
+        "symmetrical_pull_and_push": "Pull (Attraction): Draws two connected points together; anything unable to anchor against the applied force is yanked toward Ben (or meets him mid-air), while anything heavier or braced pulls Ben toward it. Push (Repulsion): Drives two connected points apart with the exact same force scaling (~56.7 lbs per thread)—used to blast Ben backward off walls, deflect strikes, launch objects away, or fire outward from Ben's contact point.",
+        "magnetic_lock_on_tracking": "Because Arc Threads are bio-electromagnetic tethers, once Ben tags a specific spot on a target with Pull threads, his strike magnetically tracks that anchor. If the target ducks, sidesteps, or shifts mid-swing, Ben's fist (or routed limb) is drawn directly toward the sudden shift so he does NOT glance off or whiff a tagged mark (countered only if the tag dissipates, is blocked by rubberized insulation/Faraday shielding, or the target overpowers the thread count).",
+        "equalized_pull_push_strike": "When Ben pairs an active Pull with an equal Push in the same strike (e.g., 6 Pull + 6 Push = 12 Total Threads), two things happen: (1) ZERO RECOIL ON BEN: The equalized Pull anchor cancels the backward Push reaction on Ben's body—he does NOT get knocked back, provided the combined Pull+Push total is within his active gear's safe/buffer limit. (2) DOUBLE IMPACT & AWAY-FROM-BEN LAUNCH: The target absorbs BOTH the N-thread Pull-driven kinetic collision AND the N-thread Push magnetic shockwave combined (2x force/damage = 2N * 56.7 lbs), and because the Push originates from Ben's side of the contact vector, the net blast drives the target AWAY from Ben."
       },
       "stealth_and_visibility_thresholds": {
-        "visibility": "Unactivated threads are completely invisible to the naked eye. Upon kinetic discharge (Pull or Push), they emit a brief, faint blue-white electrostatic flash.",
-        "1_to_3_threads": "Anchoring 1 to 3 unactivated threads onto a person or surface produces virtually zero physical sensation, allowing Ben to tag targets completely unnoticed—great for stealth combat setups or harmless, menace-level pranks on friends.",
-        "4_or_more_threads": "Stacking 4 or more threads onto a single spot creates a noticeable ambient charge—giving the target the prickly, hair-raising sensation of standing in a heavily staticky room."
-      },
-      "strain_capacity_and_recovery": {
-        "strain_thresholds": "Strain begins to be felt after 30 to 35 Arc Threads used (1 Arc Thread = 3 Strands weaved together). After 40 to 50+ Arc Threads used, chest pains and cranial pressure headaches set in.",
-        "exhaustion_recovery_rule": "A 5 to 15 minute break recovers three-quarters (75%) of his energy/headroom back, UNLESS situations are worse than just exhaustion (active injuries, hospitalization, or severe trauma follow the full multi-hour/multi-day recovery rules).",
-        "uncapped_generation_vs_suit_tolerance": "No artificial cap on thread count—bundles of 30–40 threads are feasible in regular combat, while pushing up toward ~200 threads represents the extreme physical and structural limit his hero suit can hold together under."
-      },
-      "signature_mastery_technique": {
-        "supersonic_slingshot_and_cushion_shock": "MUST BE TRAINED UP TO: By weaving ~150–200 threads into a massive Pull, Ben accelerates across the battlefield at near-supersonic speed, then triggers an equally dense multi-thread Push just before impact. The repulsive field acts as a progressive magnetic buffer—preventing whiplash and self-injury while dumping all redirected kinetic shockwave energy directly into his opponent."
+        "1_to_3_threads_under_the_radar": "Completely invisible until kinetic discharge (emitting a brief blue-white spark on activation) and produces virtually zero physical sensation on contact, allowing stealth tagging for combat setups or harmless pranks.",
+        "4_to_79_threads_static_field_tell": "Invisible until activation, but stacking 4+ threads onto a target or area creates a noticeable prickly, hair-raising sensation like stepping into a heavily staticky room.",
+        "80_to_100_plus_threads_high_charge_saturation": "Weaving 80 to 100+ threads simultaneously floods the surrounding area with intense bio-electromagnetic current—causing pebbles, small stones, dust, and lightweight conductive objects (loose screws, coins, shell casings) to lift off the ground and float, while Ben's straight dark sandy brown hair stands straight up on end (whenever his hood is down) from the sheer ambient charge."
       },
       "hard_limits_and_counterplay": {
         "baseline_vulnerability": "Without active threads cast in his environment, Ben fights strictly at ordinary human strength, speed, and durability.",
         "hand_binding_counter": "Deployment relies on fingertips (barring reluctant toe-weaving); binding his hands halts new web construction.",
         "insulative_and_shielded_blind_spots": "Threads cannot anchor to or propagate through heavy rubberized insulation, thick non-conductive barriers, or Faraday shielding.",
         "charge_dissipation": "Tags placed on moving targets bleed into the ground within seconds unless actively maintained."
+      },
+      "no_battery_limit_and_tolerance_tiers": {
+        "single_usage_and_instant_reset": "Measured strictly PER INDIVIDUAL ACTION (combining Pull + Push threads in that single maneuver, e.g., 5 Pull + 4 Push = 9 total), NOT a cumulative drain across a fight. The moment Ben finishes an action, releases active threads, and weaves a new set, his thread load immediately resets to zero—safe-zone maneuvers can be repeated endlessly without accumulating strain.",
+        "no_battery_limit": "Ben has NO arbitrary stamina bar or mana gauge that runs dry from Quirk overuse. His real limit is physical G-force tolerance, accurate mass math, and split-second timing on each individual action—pushing a single maneuver past his gear's safe threshold, miscalculating mass, or mistiming a Push buffer injures him directly on a graduated severity scale.",
+        "per_action_scaling_table": {
+          "unsuited_civilian_clothes": {
+            "safe_routine": "1–9 Threads (~57–510 lbs | Street-level impact — No injury)",
+            "careful_buffer": "10–15 Threads (~567–850 lbs | Core-routed only — Generally no injury)",
+            "minor_injury": "16–22 Threads (Pulled muscles, joint sprains, skin/fabric welts)",
+            "moderate_to_severe_injury": "23+ Threads (Dislocations, torn ligaments, broken bones)"
+          },
+          "mark_i_suit_starter": {
+            "safe_routine": "10–15 Threads (~567–850 lbs | Dents steel / breaks concrete — No injury)",
+            "careful_buffer": "16–21 Threads (~907–1,190 lbs | Requires exact Push cushion — Generally no injury)",
+            "minor_injury": "22–35 Threads (Strained muscles, sprained wrists/ankles, bruised ribs)",
+            "moderate_to_severe_injury": "36+ Threads (Hairline fractures to broken bones; suit seam tearing)"
+          },
+          "mark_ii_suit_upgraded": {
+            "safe_routine": "25–30 Threads (~1,417–1,700 lbs | Car-crash kinetic impact — No injury)",
+            "careful_buffer": "31–36 Threads (~1,757–2,040 lbs | High-focus timing — Generally no injury)",
+            "minor_injury": "37–49 Threads (Minor muscle strains, sprains, sore joints—hurts, but keeps fighting)",
+            "moderate_to_severe_injury": "50–60 Threads: High likelihood of breaking a bone. 80–100+ Threads: Triggers floating pebbles & static hair; nearly certain bone breaks even with Mark II shock dispersion."
+          }
+        }
+      },
+      "signature_mastery_techniques": {
+        "supersonic_slingshot_and_cushion_shock": "MUST BE TRAINED UP TO: Weaving ~150–200 threads into a massive Pull to accelerate across the battlefield at near-supersonic speed, then triggering an equally dense multi-thread Push just before impact—creating a progressive magnetic buffer that helps reduce whiplash while dumping redirected kinetic shockwave energy directly into his opponent (at the cost of severe bone-breaking backlash at extreme counts).",
+        "omnidirectional_collapse_and_repulsion_blast": "MUST BE TRAINED UP TO: Dispersing up to ~200 threads across the surrounding environment in one sequence—pulling unbraced targets and debris inward toward a suspended center point before inverting polarity into a simultaneous multi-thread Push that catches everything in a protective buffer and blasts it outward in a 360-degree concussive shockwave."
       }
     },
     "psychology": {
@@ -228,17 +250,18 @@
       "summer_uniform": "U.A. High summer uniform: short-sleeved white dress shirt, dark green tie, and dark teal trousers (no glasses).",
       "pe_uniform": "U.A. High Gym/P.E. uniform: dark blue tracksuit with thick white stripes forming 'UA' across the chest and white-striped track pants (worn for fitness evaluations, Sports Festival, and physical drills).",
       "swimwear": "U.A. High regulation dark navy swim jammers (worn for pool endurance training).",
-      "hero_costume": "Templar / Assassin-Inspired Tunic & Hood (Sanctus): Form-hugging dark charcoal and forest-green tactical tunic styled after Ezio Auditore's assassin silhouette—tailored tight through the torso with split, flowing coat-tails at the bottom, bearing a bold crimson Templar / Jerusalem cross across both the front chest and back. Conductive Suit Weave: Microscopic conductive threading throughout allows seamless Arc Thread routing and anchoring across any part of his body without burning or tearing. Hood & High-Speed Breather Mask: Deep tactical hood housing an integrated lower-face breather mask (leaving eyes and upper face exposed) to regulate airflow and prevent wind-shear suffocation at high or near-supersonic speeds. Knight-Style Gauntlets & Steel-Toed Boots: Articulated knight-inspired polymer-and-alloy gauntlets with exposed/conductive fingertip contacts, paired with heavy-duty tactical boots reinforced with shock-absorbing steel toes and conductive sole plates.",
+      "hero_costume": "Sanctus Mark I Hero Suit (Starter / U.A. Year 1 — Safe Single-Action Limit: 10–15 Threads): Fitted, form-hugging dark charcoal and forest-green Templar/Assassin-inspired tactical tunic (Ezio Auditore silhouette, split flowing coat-tails, bold crimson Templar/Jerusalem cross front and back) woven with microscopic conductive threading; deep tactical hood with integrated lower-face breather mask (upper face and eyes exposed) for high-speed airflow; articulated knight-style forearm/wrist gauntlets with exposed conductive fingertips; heavy-duty tactical boots with shock-absorbing steel toes and conductive sole plates.",
       "casual": "Modest layered flannel or jacket over a plain crew tee, straight-leg work jeans, and worn leather boots (no glasses).",
       "formal": "Tailored dark wool suit or navy dress shirt and dark slacks.",
-      "lounging": "Soft cotton sweatpants, loose athletic hoodie, and thick wool socks."
+      "lounging": "Soft cotton sweatpants, loose athletic hoodie, and thick wool socks.",
+      "hero_costume_mk2": "Sanctus Mark II Hero Suit (Upgraded — Safe Single-Action Limit: 25–30 Threads): Sharper, more streamlined Assassin's Creed silhouette with cleaner tailored lines, flowing coat-tails, refined hood and lower-face breather mask, bold crimson Jerusalem cross on front and back torso, and matching Benedictine crosses set onto each shoulder; built with advanced MHA support-course shock-absorbing materials and internal load-distributing structures throughout the suit to safely absorb double the single-action G-load (25–30 threads); paired with sleeker form-fitted knight gauntlets (exposed conductive fingertips) and low-profile, high-grade shock-absorbing steel-toed boots."
     },
     "quirk_stage": "Entrance Exam Baseline (30–40 Arc Threads)",
     "sensory_mode": "Unthreaded (Ordinary Human Baseline)",
     "sensory_strain": 0,
     "stamina": 100,
     "environment_noise_glare": "Mild / Normal",
-    "wearing_lenses": false,
+    "wearing_lenses": true,
     "exam_results_revealed": false,
     "health_status": "Healthy",
     "injuries": [],
@@ -461,8 +484,8 @@
       "title": "Provisional Hero License Exam Arc (September 1)",
       "track_mode": "JOINT",
       "offscreen_canon": "U.A. opens Heights Alliance dorms. Students develop Ultimate Moves and compete against Shiketsu and Ketsubutsu at Takoba National Stadium (includes OVA: Make It! Do-or-Die Survival Training). Bakugo and Todoroki fail.",
-      "ben_integration": "Ben and his two Integration classmates move into Class 1-A's Heights Alliance dorms to save housing costs. At Takoba Stadium, Ben teams up with Mezo Shoji and Mashirao Ojiro in the Round 1 free-for-all.",
-      "small_canon_beats": "Aug 20: Class 1-A moves into Heights Alliance dorms and holds their spontaneous 'Room King' room-tour contest (Aug 21: Ultimate Move training begins). Sep 1: Provisional Hero License Exam at Takoba National Stadium. Sep 2: Start of Term 2 & Opening Ceremony.",
+      "ben_integration": "Ben and his two Integration classmates move into Class 1-A's Heights Alliance dorms on Aug 20. During Ultimate Move training (Aug 21–31), Ben works with Liam Vance (Support Dept, Caliper) and Power Loader in the Development Studio to upgrade his worn Mark I gear into the Sanctus Mark II Hero Suit (hero_costume_mk2)—doubling his safe single-action G-load to 25–30 threads with MHA shock-absorbing support tech, sleeker Assassin's Creed lines, and Benedictine shoulder crosses—ahead of the Sept 1 exam. At Takoba Stadium, Ben teams up with Mezo Shoji and Mashirao Ojiro in the Round 1 free-for-all.",
+      "small_canon_beats": "Aug 20: Class 1-A & Integration students move into Heights Alliance dorms and hold the spontaneous 'Room King' room-tour contest. Aug 21–24: Ultimate Move training & Development Studio costume upgrades (Class 1-A upgrades gear with Power Loader/Hatsume while Liam Vance helps build Ben's Mark II Sanctus Suit). Sep 1: Provisional Hero License Exam at Takoba National Stadium.",
       "hidden_twists": "The secret venue (Takoba National Stadium), Yokumiru Mera's announcement that only the first 100 of 1,540 examinees advance, Phase 1's 3-sensor rule (only the 3rd/final hit gets credit, sparking 'The Crushing of U.A.'), Phase 2's secret H.U.C. disaster rescue grading starting at 100 pts (pass >= 50) with deductions for rough handling/triage, Gang Orca's unannounced villain invasion, and Himiko Toga disguised as Camie Utsushimi.",
       "divergence_boundaries": "Passing is NOT guaranteed: failing routes Ben into Arc 19 (Remedial Course), while passing keeps him eligible for Work-Studies.",
       "combat_training_intensity": "Moderate-to-Intense combat & training (Phase 1 100-target elimination, Phase 2 H.U.C. disaster rescue, and Gang Orca's villain ambush; moderate injury possibility)."

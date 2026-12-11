@@ -226,8 +226,8 @@ ENROLLMENT_STATUSES = [
 SENSORY_MODE_OPTIONS = [
     "Unthreaded (Ordinary Human Baseline)",
     "Stealth Tagging (1–3 Arc Threads — Unnoticed)",
-    "Active Arc Steps (Pull / Push / Wall-Clinging)",
-    "High-Bundle Output (30+ Arc Threads)"
+    "Active Arc Steps (4–79 Arc Threads — Static Field Tell)",
+    "High-Charge Saturation (80–200 Arc Threads — Suit Peak)"
 ]
 
 SENSORY_ENVIRONMENT_OPTIONS = [
@@ -354,6 +354,8 @@ CANON_CHARACTER_VOICES = {
     "Hound Dog": "Gruff, fiercely protective, disciplined guidance counselor and Integration homeroom teacher; barks or growls out of frustration when stressed before catching himself and speaking clearly.",
     "Liam Vance": "Practical, mildly sarcastic, perpetually tired UK transfer tinkering in Support Studio coveralls; trades dry, low-energy banter with Ben and stays focused on gear repairs rather than hero drama.",
     "Hana Lindqvist": "Polite, organized, observant Swedish transfer; speaks cleanly and shares crisp hero-law and kanji lecture notes with Ben without hovering.",
+    "Karen Hanson": "Warm, practical, quietly resilient healthcare-worker mother; checks on Ben's health and meals in grounded, understated ways without hovering.",
+    "David Hanson": "Air-headed, easygoing, gentle youngest brother; unhurried, light on his feet (Quirk: Static Drift), and completely unfazed by Ben's deadpan.",
     "Midnight": "Playful, dramatic, teasingly theatrical, yet sharp and genuinely instructive when teaching hero ethics, public conduct, and law.",
     "Ectoplasm": "Calm, methodical, no-nonsense math instructor; speaks with crisp precision and encourages steady problem-solving under pressure.",
     "Principal Nezu": "Polite, cheerful, razor-sharp intellect with unsettlingly calm tea-sipping composure; frames complex treaties and hero society dynamics clearly.",
@@ -391,6 +393,8 @@ CHARACTER_ALIASES = {
     "Hound Dog": ["hound dog", "inui", "ryo inui"],
     "Liam Vance": ["liam", "vance"],
     "Hana Lindqvist": ["hana", "lindqvist"],
+    "Karen Hanson": ["karen", "mom", "mother", "mrs. hanson"],
+    "David Hanson": ["david", "little brother"],
     "Midnight": ["midnight", "kayama", "nemuri"],
     "Ectoplasm": ["ectoplasm"],
     "Principal Nezu": ["nezu", "principal"],
@@ -1122,17 +1126,25 @@ def _ensure_state_defaults(state):
     if "Bio-" in str(p.get("quirk_stage", "")) or "Awakened" in str(p.get("quirk_stage", "")):
         p["quirk_stage"] = "Entrance Exam Baseline (30–40 Arc Threads)"
     p.setdefault("quirk_stage", "Entrance Exam Baseline (30–40 Arc Threads)")
-    if p.get("sensory_mode") not in SENSORY_MODE_OPTIONS:
+    legacy_mode_map = {
+        "Active Arc Steps (Pull / Push / Wall-Clinging)": SENSORY_MODE_OPTIONS[2],
+        "High-Bundle Output (30+ Arc Threads)": SENSORY_MODE_OPTIONS[3],
+    }
+    if p.get("sensory_mode") in legacy_mode_map:
+        p["sensory_mode"] = legacy_mode_map[p["sensory_mode"]]
+    elif p.get("sensory_mode") not in SENSORY_MODE_OPTIONS:
         p["sensory_mode"] = SENSORY_MODE_OPTIONS[0]
     p.setdefault("sensory_mode", SENSORY_MODE_OPTIONS[0])
     p.setdefault("sensory_strain", 0)
     p.setdefault("stamina", 100)
     p.setdefault("environment_noise_glare", SENSORY_ENVIRONMENT_OPTIONS[1])
-    p.setdefault("wearing_lenses", False)
+    p.setdefault("wearing_lenses", True)
     p["name"] = "Benjamin \"Ben\" Isaiah Hanson"
     p["quirk_training_mastery"] = max(0, min(100, int(p.get("quirk_training_mastery", 0))))
     p["supersonic_slingshot_unlocked"] = bool(p.get("supersonic_slingshot_unlocked", old_slingshot))
     p["arc_threads_used"] = max(0, int(p.get("arc_threads_used", 0)))
+    p["last_pull_threads"] = max(0, int(p.get("last_pull_threads", 0)))
+    p["last_push_threads"] = max(0, int(p.get("last_push_threads", 0)))
     p.setdefault("exam_results_revealed", False)
     p.setdefault("scene_location", "U.A. High — Main Gate (Written Exam Check-In)")
     p.setdefault("health_status", "Healthy")
@@ -1208,10 +1220,12 @@ def load_template():
     p["sensory_strain"] = 0
     p["stamina"] = 100
     p["environment_noise_glare"] = SENSORY_ENVIRONMENT_OPTIONS[1]
-    p["wearing_lenses"] = False
+    p["wearing_lenses"] = True
     p["quirk_training_mastery"] = 0
     p["supersonic_slingshot_unlocked"] = False
     p["arc_threads_used"] = 0
+    p["last_pull_threads"] = 0
+    p["last_push_threads"] = 0
     p["exam_results_revealed"] = False
     p["scene_location"] = "U.A. High — Main Gate (Written Exam Check-In)"
     p["health_status"] = "Healthy"
@@ -1330,7 +1344,7 @@ def sync_slot_with_template(slot_name, current_state, messages):
     progress_keys = [
         "age", "hero_alias", "quirk_stage", "sensory_mode", "sensory_strain",
         "stamina", "environment_noise_glare", "wearing_lenses", "quirk_training_mastery",
-        "supersonic_slingshot_unlocked", "arc_threads_used",
+        "supersonic_slingshot_unlocked", "arc_threads_used", "last_pull_threads", "last_push_threads",
         "exam_results_revealed", "scene_location", "health_status",
         "injuries", "exam_losses_log", "recovery_tracker", "current_outfit",
         "current_arc_order", "current_arc_name", "calendar"
@@ -1374,7 +1388,7 @@ def push_undo(state, messages):
 
 
 _SYSTEM_ALERT_RE = re.compile(
-    r"\n\n>\s*(?:\*\*)?\*?(?:\[(?:5–15m Breather|HEAVY ARC THREAD STRAIN|Early Arc Thread Strain|Recovery Complete|Recovery Progress|HIGH SENSORY STRAIN|DECEASED)[^\n]*)",
+    r"\n\n>\s*(?:\*\*)?\*?(?:\[(?:5–15m Breather|HEAVY ARC THREAD STRAIN|Early Arc Thread Strain|Recovery Complete|Recovery Progress|HIGH SENSORY STRAIN|HIGH-CHARGE SATURATION|UNSUITED G-FORCE LOAD|PER-ACTION G-FORCE|DECEASED)[^\n]*)",
     flags=re.IGNORECASE,
 )
 
@@ -1445,35 +1459,36 @@ STORY_MILESTONES = [
     (3, "April", 8, "13:25", "Separate Ground Beta Drills with Hound Dog", "U.A. High — Ground Beta (Integration Sector)"),
     (4, "April", 9, "12:40", "Gate Reporters & Level 3 Security Breach Panic", "U.A. High — Lunch Rush Cafeteria"),
     (4, "April", 17, "08:25", "Ben's First Day Joining Class 1-A & U.S.J. Ambush", "U.A. High — Class 1-A Homeroom"),
-    (5, "May", 6, "09:00", "U.A. Sports Festival", "U.A. Sports Festival Stadium"),
+    (6, "May", 6, "09:00", "U.A. Sports Festival", "U.A. Sports Festival Stadium"),
     (6, "May", 9, "13:25", "Hero Name Presentation ('Sanctus')", "U.A. High — Class 1-A Homeroom"),
-    (6, "May", 13, "08:30", "Pro Hero Internships Begin", "Musutafu Train Station"),
-    (6, "May", 15, "20:00", "Hosu City Incident / Hero Killer Stain", "Hosu City"),
-    (8, "July", 1, "08:30", "First-Term Written Final Exams", "U.A. High — Integration Homeroom"),
-    (8, "July", 5, "13:25", "First-Term Practical Final Exam", "U.A. High — Practical Exam Ground"),
-    (8, "July", 7, "14:00", "Kiyashi Ward Shopping Mall", "Kiyashi Ward Shopping Mall"),
-    (9, "July", 21, "09:00", "I-Island Expo", "I-Island"),
-    (10, "August", 2, "08:00", "Summer Training Camp & Vanguard Action Squad", "Pussycats' Forest Training Camp"),
-    (11, "August", 7, "19:30", "Kamino Hideout Raid", "Kamino Ward, Yokohama"),
-    (12, "August", 20, "09:00", "Heights Alliance Dorm Move-In", "U.A. High — Heights Alliance"),
-    (13, "September", 1, "08:30", "Provisional Hero License Exam", "Takoba National Stadium"),
-    (15, "September", 27, "08:00", "Shie Hassaikai Raid", "Shie Hassaikai Compound"),
-    (17, "November", 9, "09:00", "U.A. School Festival", "U.A. High — Main Campus"),
-    (18, "November", 25, "14:00", "Pro Hero Billboard & Hood Nomu", "U.A. Dorms / Kyushu"),
-    (19, "November", 29, "13:25", "Joint Training Arc (1-A vs 1-B)", "U.A. High — Ground Gamma"),
-    (21, "December", 14, "08:30", "Nabu Island Hero Work", "Nabu Island"),
-    (22, "December", 24, "18:00", "Heights Alliance Christmas Eve", "Heights Alliance Common Room"),
-    (23, "January", 1, "09:00", "Endeavor Agency Work-Study", "Endeavor Hero Agency"),
-    (25, "March", 28, "06:00", "Paranormal Liberation War", "Jaku Hospital / Gunga Mountain Villa"),
-    (26, "April", 3, "09:00", "Dark Hero Arc", "U.A. Barrier / Musutafu"),
-    (29, "May", 4, "10:00", "U.A. Traitor & Final Preparation", "U.A. High — Heights Alliance"),
-    (30, "May", 9, "08:00", "Final War", "Troy / Final Battlefield"),
+    (7, "May", 13, "08:30", "Pro Hero Internships Begin", "Musutafu Train Station"),
+    (7, "May", 15, "20:00", "Hosu City Incident / Hero Killer Stain", "Hosu City"),
+    (9, "July", 1, "08:30", "First-Term Written Final Exams", "U.A. High — Integration Homeroom"),
+    (9, "July", 5, "13:25", "First-Term Practical Final Exam", "U.A. High — Practical Exam Ground"),
+    (9, "July", 7, "14:00", "Kiyashi Ward Shopping Mall", "Kiyashi Ward Shopping Mall"),
+    (11, "July", 21, "09:00", "I-Island Expo", "I-Island"),
+    (13, "August", 2, "08:00", "Summer Training Camp & Vanguard Action Squad", "Pussycats' Forest Training Camp"),
+    (14, "August", 7, "19:30", "Kamino Hideout Raid", "Kamino Ward, Yokohama"),
+    (15, "August", 20, "09:00", "Heights Alliance Dorm Move-In", "U.A. High — Heights Alliance"),
+    (15, "August", 22, "13:25", "Development Studio Upgrade — Sanctus Mark II Suit", "U.A. High — Development Studio"),
+    (15, "September", 1, "08:30", "Provisional Hero License Exam", "Takoba National Stadium"),
+    (18, "September", 27, "08:00", "Shie Hassaikai Raid", "Shie Hassaikai Compound"),
+    (20, "November", 9, "09:00", "U.A. School Festival", "U.A. High — Main Campus"),
+    (22, "November", 25, "14:00", "Pro Hero Billboard & Hood Nomu", "U.A. Dorms / Kyushu"),
+    (24, "November", 29, "13:25", "Joint Training Arc (1-A vs 1-B)", "U.A. High — Ground Gamma"),
+    (26, "December", 14, "08:30", "Nabu Island Hero Work", "Nabu Island"),
+    (26, "December", 24, "18:00", "Heights Alliance Christmas Eve", "Heights Alliance Common Room"),
+    (27, "January", 1, "09:00", "Endeavor Agency Work-Study", "Endeavor Hero Agency"),
+    (29, "March", 28, "06:00", "Paranormal Liberation War", "Jaku Hospital / Gunga Mountain Villa"),
+    (30, "April", 3, "09:00", "Dark Hero Arc", "U.A. Barrier / Musutafu"),
+    (33, "May", 4, "10:00", "U.A. Traitor & Final Preparation", "U.A. High — Heights Alliance"),
+    (35, "May", 9, "08:00", "Final War", "Troy / Final Battlefield"),
 ]
 
 
 def _academic_sort_key(arc_order: int, month: str, day: int, time_str: str):
     m_idx = MONTHS.index(month) if month in MONTHS else 1
-    if arc_order >= 24 and m_idx in (1, 2, 3, 4):
+    if arc_order >= 27 and m_idx in (1, 2, 3, 4):
         seq_m = 12 + m_idx
     elif m_idx == 0:
         seq_m = 12
@@ -1550,6 +1565,10 @@ NAMED_MILESTONE_KEYWORDS = [
     ("camp", "August", 2, "08:00"),
     ("kamino", "August", 7, "19:30"),
     ("heights alliance", "August", 20, "09:00"),
+    ("mark ii", "August", 22, "13:25"),
+    ("mark 2", "August", 22, "13:25"),
+    ("suit upgrade", "August", 22, "13:25"),
+    ("costume upgrade", "August", 22, "13:25"),
     ("dorms", "August", 20, "09:00"),
     ("dorm", "August", 20, "09:00"),
     ("provisional license", "September", 1, "08:30"),
@@ -1815,60 +1834,210 @@ def _apply_skip_command(state: dict, raw_cmd: str):
     )
     return True, label, directive
 
-def calculate_arc_thread_physics(threads: int, target_mass_lbs: float = 170.0, distance_m: float = 12.0) -> dict:
+def _get_gear_tier_info(outfit_key: str) -> tuple[str, str, int, int, int]:
+    """Return (tier_key, label, safe_max, buffer_max, minor_max) for single-action thread scaling."""
+    if outfit_key == "hero_costume_mk2":
+        return ("mark_2", "Mark II Hero Suit (Upgraded)", 30, 36, 49)
+    if outfit_key == "hero_costume":
+        return ("mark_1", "Mark I Hero Suit (Starter)", 15, 21, 35)
+    return ("unsuited", "Unsuited (Civilian Clothes)", 9, 15, 22)
+
+
+def calculate_arc_thread_physics(
+    threads: int,
+    target_mass_lbs: float = 170.0,
+    distance_m: float = 12.0,
+    gear_tier: str = "unsuited",
+    pull_threads: int | None = None,
+    push_threads: int | None = None,
+) -> dict:
     """
-    Calculate Arc Threads Pull & Push physics:
-    - 1 Arc Thread = 3 Strands = 1/3 Ben's body weight (~56.7 lbs)
-    - 3 Threads = 170 lbs = 1g (~25 mph across ~10-15m); v scales with sqrt(N)
-    - Pull: two-body relative-mass acceleration (Ben vs target)
-    - Push: always pushes outward away from Ben with minimal recoil on him
+    Calculate symmetrical Arc Threads Pull & Push physics for a single action (Pull + Push combined):
+    - 1 Arc Thread = 3 Strands = 1/3 Ben's body weight (~56.7 lbs, or 1/3 g)
+    - 3 Threads = 170 lbs = 1g (~25 mph / ~40 km/h across ~10-15m); v scales with sqrt(N)
+    - Pull: draws two connected points together & magnetically tracks shifts on tagged targets
+    - Push: drives two connected points apart with identical force scaling (~56.7 lbs/thread)
+    - Equalized Pull + Push (N Pull == N Push): Zero backward recoil on Ben (within safe/buffer limits),
+      while the target takes combined 2N impact (2x damage/force) and is blasted AWAY from Ben.
+    - Resets immediately to 0 upon release/new creation.
     """
-    n = max(1, int(threads))
+    if pull_threads is not None or push_threads is not None:
+        p_pull = max(0, int(pull_threads or 0))
+        p_push = max(0, int(push_threads or 0))
+        n = max(1, p_pull + p_push)
+        equalized = (p_pull > 0 and p_pull == p_push)
+        net_recoil_threads = abs(p_push - p_pull)
+        if equalized:
+            recoil_status = f"Zero Backward Recoil ({p_pull} Pull + {p_push} Push equalized; 2x impact drives target away from Ben)"
+        elif p_push > p_pull and p_pull > 0:
+            recoil_status = f"Partial Recoil ({p_push - p_pull} excess Push threads back on Ben)"
+        elif p_pull > p_push and p_push > 0:
+            recoil_status = f"Pull-Dominant ({p_pull} Pull + {p_push} Push; {p_pull - p_push} net inward threads, zero backward recoil)"
+        elif p_push > 0 and p_pull == 0:
+            recoil_status = f"Full Push Recoil ({p_push} Push threads)"
+        else:
+            recoil_status = f"Pure Pull Vector ({p_pull} Pull threads, magnetic lock-on active)"
+        tracking_lock = "Magnetic Lock-On Active (tracks target shifts onto tagged mark)" if p_pull > 0 else "No Pull Tether (Direct Push only)"
+    else:
+        p_pull = None
+        p_push = None
+        n = max(1, int(threads))
+        equalized = False
+        net_recoil_threads = n
+        recoil_status = "Single-Action Total (if split evenly as N Pull + N Push, backward recoil on Ben = 0)"
+        tracking_lock = "Magnetic Lock-On Active whenever Pull threads tag target"
+
     ben_mass = 170.0
     force_lbs = round(n * (ben_mass / 3.0), 1)
+    force_newtons = round(force_lbs * 4.44822, 1)
     g_force_on_ben = round(force_lbs / ben_mass, 2)
+    recoil_g_on_ben = 0.0 if equalized else round((net_recoil_threads * (ben_mass / 3.0)) / ben_mass, 2)
     speed_mph = round(25.0 * (n / 3.0) ** 0.5, 1)
+    speed_kmh = round(speed_mph * 1.60934, 1)
+    speed_mps = max(0.1, speed_kmh / 3.6)
+    approx_travel_time_s = round(max(0.5, float(distance_m)) / speed_mps, 2)
     t_mass = max(1.0, float(target_mass_lbs))
     target_g = round(force_lbs / t_mass, 2)
+    if t_mass < ben_mass * 0.85:
+        relative_motion = "Target lighter than Ben — Pull yanks target toward Ben"
+    elif t_mass > ben_mass * 1.15:
+        relative_motion = "Target heavier/braced — Pull draws Ben toward target"
+    else:
+        relative_motion = "Comparable mass (~170 lbs) — unbraced target and Ben meet mid-air"
+
+    if n <= 3:
+        visibility = "Under the Radar (1–3: invisible, zero sensation, blue-white spark on discharge)"
+    elif n <= 79:
+        visibility = "Static Field Tell (4–79: invisible until spark, noticeable static prickle)"
+    else:
+        visibility = "High-Charge Saturation (80–100+: pebbles/dust/metal float, hair stands on end)"
+
+    outfit_map = {"mark_2": "hero_costume_mk2", "mark_1": "hero_costume", "unsuited": "casual"}
+    tier_key, label, safe_max, buffer_max, minor_max = _get_gear_tier_info(outfit_map.get(gear_tier, gear_tier))
+    if n <= safe_max:
+        injury_tier = "Safe / Routine"
+        risk = f"Safe / Routine ({label}: <= {safe_max} threads, No Injury)"
+    elif n <= buffer_max:
+        injury_tier = "Careful Buffer"
+        risk = f"Careful Prep & Buffer ({label}: {safe_max + 1}–{buffer_max} threads, Generally No Injury)"
+    elif n <= minor_max:
+        injury_tier = "Minor Injury"
+        risk = f"Minor Injury Tier ({label}: {buffer_max + 1}–{minor_max} threads, strains/sprains/bruising)"
+    else:
+        injury_tier = "Moderate-to-Severe Injury"
+        risk = f"Moderate-to-Severe Injury Tier ({label}: {minor_max + 1}+ threads, fractures/breaks)"
     return {
         "arc_threads": n,
         "strands": n * 3,
         "force_lbs": force_lbs,
-        "ben_pull_g": g_force_on_ben,
+        "force_newtons": force_newtons,
+        "ben_g": g_force_on_ben,
+        "recoil_g_on_ben": recoil_g_on_ben,
+        "equalized_pull_push": equalized,
+        "recoil_status": recoil_status,
+        "tracking_lock": tracking_lock,
         "target_g": target_g,
-        "approx_pull_speed_mph": speed_mph,
-        "push_recoil_on_ben": "Minimal (suit/stance grounding absorbs counter-impulse; force projects away from Ben)",
+        "approx_speed_mph": speed_mph,
+        "approx_speed_kmh": speed_kmh,
+        "approx_travel_time_s": approx_travel_time_s,
+        "relative_motion": relative_motion,
+        "impact_multiplier": 2.0 if equalized else 1.0,
+        "visibility_tell": visibility,
+        "gear_tier": tier_key,
+        "gear_label": label,
+        "safe_max": safe_max,
+        "buffer_max": buffer_max,
+        "minor_max": minor_max,
+        "injury_tier": injury_tier,
+        "tolerance_tier": risk,
     }
 
+
+
+_NUM_WORDS = {
+    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
+    "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+    "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15,
+    "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20,
+    "twenty-five": 25, "thirty": 30, "forty": 40, "fifty": 50,
+    "sixty": 60, "eighty": 80, "hundred": 100,
+}
+
+
+def _word_or_int(token: str) -> int | None:
+    t = str(token or "").strip().lower()
+    if t.isdigit():
+        return int(t)
+    return _NUM_WORDS.get(t)
+
+
+def _parse_action_thread_intent(user_action: str, gear_tier: str = "casual") -> dict | None:
+    """Extract explicit Pull/Push or total Arc Thread counts from the user's current action for pre-turn calculation."""
+    text = (user_action or "").strip()
+    if not text:
+        return None
+    num_pat = r"(\d+|" + "|".join(_NUM_WORDS.keys()) + r")"
+    pull_m = re.findall(
+        rf"\b{num_pat}\s*(?:arc\s*)?(?:threads?|strands?)?\s*(?:to\s+|for\s+)?pull(?:ing)?\b"
+        rf"|\bpull(?:ing)?\s*(?:with\s+|using\s+)?{num_pat}\s*(?:arc\s*)?(?:threads?|strands?)\b",
+        text,
+        flags=re.IGNORECASE,
+    )
+    push_m = re.findall(
+        rf"\b{num_pat}\s*(?:arc\s*)?(?:threads?|strands?)?\s*(?:to\s+|for\s+)?push(?:ing)?\b"
+        rf"|\bpush(?:ing)?\s*(?:with\s+|using\s+)?{num_pat}\s*(?:arc\s*)?(?:threads?|strands?)\b",
+        text,
+        flags=re.IGNORECASE,
+    )
+    pull_total = sum(v for pair in pull_m for tok in pair if tok and (v := _word_or_int(tok)) is not None)
+    push_total = sum(v for pair in push_m for tok in pair if tok and (v := _word_or_int(tok)) is not None)
+
+    if pull_total > 0 or push_total > 0:
+        return calculate_arc_thread_physics(
+            max(1, pull_total + push_total),
+            gear_tier=gear_tier,
+            pull_threads=pull_total,
+            push_threads=push_total,
+        )
+
+    generic_m = re.findall(rf"\b{num_pat}\s*(?:arc\s*)?threads?\b", text, flags=re.IGNORECASE)
+    if generic_m:
+        total = sum(v for tok in generic_m if (v := _word_or_int(tok)) is not None)
+        if total > 0:
+            return calculate_arc_thread_physics(total, gear_tier=gear_tier)
+    return None
 
 def get_biofield_progression(player, state: dict | None = None):
     mastery = max(0, min(100, int(player.get("quirk_training_mastery", 0))))
     slingshot_unlocked = bool(player.get("supersonic_slingshot_unlocked", False))
+    _, gear_label, safe_max, buffer_max, minor_max = _get_gear_tier_info(player.get("current_outfit", "casual"))
 
     if mastery >= 75:
-        player["quirk_stage"] = "Mastery Conditioning (40–50+ Arc Threads | ~200-Thread Suit Limit)"
-        range_cap = "Clean up to ~35 Arc Threads; chest pains & headaches after 40–50+ Arc Threads; ~200-thread structural suit tolerance"
+        player["quirk_stage"] = "Mastery Control (Per-Action G-Force Buffered | Peak ~150–200 Backlash)"
     elif mastery >= 35:
-        player["quirk_stage"] = "Developing Conditioning (35–45 Arc Threads | High-Bundle Routing)"
-        range_cap = "Strain starts after 30–35 Arc Threads; chest pains & headaches after 40–50 Arc Threads"
+        player["quirk_stage"] = "Developing Control (Multi-Node Routing | Suit-Buffered Combat)"
     else:
-        player["quirk_stage"] = "Entrance Exam Baseline (30–40 Arc Threads)"
-        range_cap = "30–40 standard Arc Steps baseline; strain starts at 30–35 Arc Threads; chest pains & headaches after 40–50 Arc Threads"
+        player["quirk_stage"] = "Entrance Exam Baseline (30–40 Arc Steps | Per-Action Scaling)"
+
+    range_cap = (
+        f"Active Gear [{gear_label}]: Safe <= {safe_max} threads | Careful Buffer {safe_max + 1}–{buffer_max} | "
+        f"Minor Injury {buffer_max + 1}–{minor_max} | Moderate/Severe {minor_max + 1}+ (Single-Action Pull+Push, instant reset on release)"
+    )
 
     capabilities = [
-        "1 Arc Thread = 3 Strands weaved together (~56.7 lbs = 1/3 body weight; F = N x 56.7 lbs; 3 Threads = 1g / ~25 mph)",
-        "Pull (Attraction) & Push (Repulsion) Only — Zero Thermal or Electrocution Damage",
+        "1 Arc Thread = 3 Strands = 1/3 body weight (~56.7 lbs / 1/3 g) for BOTH Pull & Push; 3 Threads = 1g (~25 mph)",
+        "Single-Usage Per-Action Evaluation (Pull+Push combined per move; resets immediately to 0 upon release)",
         "Full-Body Conductive Routing (hips, boots, heels, knees, forearms, shoulders) & Wall-Clinging/Surface Adhesion",
-        "Stealth Threshold: 1–3 Threads = unnoticed (zero sensation); 4+ Threads = noticeable static prickle; blue-white flash on activation",
+        "Tells: 1–3 = invisible/unnoticed (blue-white spark on discharge); 4–79 = static prickle; 80–100+ = debris/dust floats & hair stands on end",
     ]
     if slingshot_unlocked:
-        capabilities.append("Supersonic Slingshot & Cushion Shock (~150–200 Threads Pull + Dense Multi-Thread Push Magnetic Buffer)")
+        capabilities.append("Supersonic Slingshot & Cushion Shock + Omnidirectional Collapse & Repulsion Blast (~150–200 Threads, severe backlash risk)")
     else:
-        capabilities.append("Supersonic Slingshot & Cushion Shock [LOCKED — Must Be Trained Up To]")
+        capabilities.append("Supersonic Slingshot & Omnidirectional Collapse [LOCKED — Must Be Trained Up To]")
 
     drawback_note = (
-        f"Arc Threads (1 Arc Thread = 3 Strands weaved together): {range_cap}. "
-        "A 5–15 minute break recovers 75% (three-quarters) of energy/strain headroom back unless worse than exhaustion (active injuries follow full recovery rules). "
+        f"No Battery Limit — Pure Single-Action Scaling & Timing Risk: {range_cap}. "
+        "Miscalculating mass or mistiming a Push buffer injures Ben directly on a graduated severity scale. "
         "Off his threads, Ben has ordinary human strength, speed, and durability; hand-binding halts construction (barring reluctant toe-weaving)."
     )
     return player["quirk_stage"], capabilities, drawback_note, range_cap
@@ -1973,7 +2142,30 @@ def _build_live_constraints(state, last_user_action: str = ""):
     mastery = max(0, min(100, int(player.get("quirk_training_mastery", 0))))
     slingshot_unlocked = bool(player.get("supersonic_slingshot_unlocked", False))
     threads_used = max(0, int(player.get("arc_threads_used", 0)))
-    lenses_str = "Wearing -1.0 lenses" if player.get("wearing_lenses", False) else "NO glasses (-1.00 myopia: fine details like facial expressions blur slightly at 20+ ft / ~6m+)"
+    last_pull = max(0, int(player.get("last_pull_threads", 0)))
+    last_push = max(0, int(player.get("last_push_threads", 0)))
+    cur_outfit = player.get("current_outfit", "middle_school_uniform")
+    phys_now = calculate_arc_thread_physics(
+        max(1, threads_used),
+        gear_tier=cur_outfit,
+        pull_threads=last_pull if (last_pull or last_push) else None,
+        push_threads=last_push if (last_pull or last_push) else None,
+    )
+    phys_summary = (
+        f"Last Action={threads_used} Threads ({threads_used * 3}s -> {phys_now['force_lbs']} lbs / {phys_now['ben_g']}g / ~{phys_now['approx_speed_mph']} mph | {phys_now['recoil_status']} | {phys_now['tolerance_tier']})"
+        if threads_used > 0 else
+        f"Idle (0 active; Active Gear={phys_now['gear_label']} Safe <= {phys_now['safe_max']}, Buffer <= {phys_now['buffer_max']}, Minor <= {phys_now['minor_max']}, Severe {phys_now['minor_max'] + 1}+)"
+    )
+    intent_phys = _parse_action_thread_intent(last_user_action, gear_tier=cur_outfit)
+    intent_phys_line = (
+        f"\n- Current Turn Intended Action Physics (Python Pre-Calculated — USE THESE EXACT NUMBERS): "
+        f"{intent_phys['arc_threads']} Threads ({intent_phys['strands']} Strands) -> "
+        f"{intent_phys['force_lbs']} lbs ({intent_phys['force_newtons']} N | {intent_phys['ben_g']}g load | ~{intent_phys['approx_speed_mph']} mph / {intent_phys['approx_travel_time_s']}s per 12m) | "
+        f"Recoil={intent_phys['recoil_g_on_ben']}g ({intent_phys['recoil_status']}) | "
+        f"Tracking={intent_phys['tracking_lock']} | Tell={intent_phys['visibility_tell']} | Gear={intent_phys['tolerance_tier']}"
+        if intent_phys else ""
+    )
+    lenses_str = "Wearing -1.00 glasses (daily life)" if player.get("wearing_lenses", False) else "Glasses OFF (-1.00 myopia for work/training/combat: fine details blur slightly at 20+ ft / ~6m+)"
     injuries = ", ".join(player.get("injuries", [])) or "None"
     rels = state.get("relationships", {})
     npc_items = []
@@ -2072,9 +2264,9 @@ def _build_live_constraints(state, last_user_action: str = ""):
         f"- Physical State: Health={player.get('health_status')} | Injuries={injuries} | Stamina={stamina}% ({metrics.get('stamina_status', 'Fresh')}) | {lenses_str}\n"
         f"- Recovery Status: {rec_str}\n"
         f"- Quirk State: {quirk_stage} | Mode={player.get('sensory_mode')} | Environment={player.get('environment_noise_glare')} | Sensory Strain={strain}% | Training Mastery={mastery}% | Supersonic Slingshot={'Unlocked' if slingshot_unlocked else 'Locked (Untrained)'}\n"
-        f"- Arc Thread Usage & Strain: {threads_used} Arc Threads used ({threads_used * 3} Strands; strain starts at 30–35 Arc Threads, chest pains & headaches at 40–50+ Arc Threads; 5–15 min break recovers 75% unless injured)\n"
-        f"- Scaling & Hard Limits: {range_cap} ({drawback_note})\n"
-        f"- Pull & Push Physics: F = N * 56.7 lbs (3 Threads = 170 lbs = 1g / ~25 mph). Pull: anchored/heavier targets pull Ben toward them; lighter/unbraced targets yank toward Ben; two unbraced/mid-air bodies meet inversely proportional to mass. Push: ALWAYS pushes outward AWAY from Ben with very little recoil on him (suit/stance grounding absorbs counter-impulse; can still Push off fixed walls/floors to launch himself).\n"
+        f"- Last Single-Action Thread Load (Python-Calculated): {phys_summary} (resets to 0 on release — NO cumulative battery drain){intent_phys_line}\n"
+        f"- Per-Action Scaling & Gear Tolerance: {range_cap} ({drawback_note})\n"
+        f"- Symmetrical Pull & Push, Magnetic Lock-On & Equalized Strike Physics: 1 Thread = 1/3 body weight (~56.7 lbs, or 1/3 g) for BOTH Pull and Push (3 Threads = 1g / ~25 mph; v proportional to sqrt(N)). Magnetic Lock-On: once Pull threads tag a spot on a target, Ben's strike tracks sudden shifts directly onto the mark (no glancing off). Equalized Pull+Push Strike (N Pull + N Push = 2N total, e.g., 6 Pull + 6 Push = 12): within safe/buffer gear limits, the equal Pull cancels backward Push recoil on Ben (zero knockback), while the target takes combined 2N impact (Pull kinetic strike + Push magnetic shockwave = 2x force) and is driven AWAY from Ben.\n"
         f"- Active Arc Threads Capabilities: {', '.join(capabilities)}\n"
         f"- Arc Metrics: Villain Points={metrics.get('villain_points', 0)}\n"
         f"- Active Scene Ledger: NPCs Present=[{npcs}] | Threats/Goals={ledger.get('immediate_threats_or_goals', 'None')}{exam_lock}{school_schedule_note}"
@@ -2159,7 +2351,7 @@ PREVIOUS ACTIVE SCENE LEDGER: {json.dumps(state.get('active_scene_ledger', DEFAU
 PREVIOUS RELATIONSHIPS: {json.dumps(state['relationships'])}
 HIDDEN D100 ROLLS THIS TURN: {json.dumps(hidden_rolls or {})}
 ARC INDEX: {json.dumps(arc_index)}
-CURRENT BIO-THREADING RANGE & CONTROL: {range_cap}
+CURRENT ARC THREADS & ACTIVE GEAR TIER: {range_cap} | Active Outfit={player.get("current_outfit", "casual")} (Safe<={_get_gear_tier_info(player.get("current_outfit", "casual"))[2]}, Buffer<={_get_gear_tier_info(player.get("current_outfit", "casual"))[3]}, Minor<={_get_gear_tier_info(player.get("current_outfit", "casual"))[4]})
 VALID OUTFITS: {json.dumps(list(player['wardrobe'].keys()))}
 VALID SENSORY MODES: {json.dumps(SENSORY_MODE_OPTIONS)}
 VALID ENVIRONMENTS: {json.dumps(SENSORY_ENVIRONMENT_OPTIONS)}
@@ -2169,16 +2361,15 @@ RULES:
 - `sensory_mode`: Must match one of VALID SENSORY MODES:
   - Keep `"Unthreaded (Ordinary Human Baseline)"` whenever Ben has no active Arc Threads cast (walking, talking, sitting in class, eating, or resting).
   - Set `"Stealth Tagging (1–3 Arc Threads — Unnoticed)"` when anchoring 1–3 unnoticed Arc Threads for stealth setups or harmless pranks.
-  - Set `"Active Arc Steps (Pull / Push / Wall-Clinging)"` during standard Arc Step Pull/Push maneuvers, full-body routing, or Wall-Clinging.
-  - Set `"High-Bundle Output (30+ Arc Threads)"` during heavy multi-thread combat bundles or Supersonic Slingshot maneuvers.
+  - Set `"Active Arc Steps (4–79 Arc Threads — Static Field Tell)"` during standard Arc Step Pull/Push maneuvers, full-body routing, or Wall-Clinging.
+  - Set `"High-Charge Saturation (80–200 Arc Threads — Suit Peak)"` during 80–200 thread High-Charge Saturation, Supersonic Slingshot, or Omnidirectional Collapse maneuvers.
+- `wearing_lenses`: Set `true` during normal daily life (classes, reading, casual downtime) and `false` when Ben takes his glasses off for work, training, or combat.
 - `environment_noise_glare`: Must match one of VALID ENVIRONMENTS based on the current scene's noise and glare.
-- `sensory_strain_change`: Integer delta (-100 to +100). IMPORTANT:
-  - 1 Arc Thread = 3 Strands weaved together. Below 30 Arc Threads used, strain stays `0`.
-  - Python automatically applies strain when `arc_threads_used` reaches `30–35` (early strain) and `40–50+` (chest pains & headaches), and applies the 5–15 min 75% recovery rule when resting without injuries. Keep `sensory_strain_change` at `0` (or `<= 0` when resting) unless extreme noise/glare or AoE trauma adds extra strain.
-- `arc_threads_spent`: Integer number of **Arc Threads** (each = 3 Strands weaved together) actively used/discharged this turn (e.g., `0` when unthreaded, `1`–`3` for a light Pull/Push or stealth tag, `3`–`6` for standard Arc Step combat exchanges, `30`–`40` for heavy bundles).
+- `sensory_strain_change`: Integer delta (-100 to +100). Ben has **NO battery limit**—thread load resets immediately upon release. Python evaluates single-action G-force injury automatically from `arc_threads_spent` vs. active gear (`Unsuited` safe 1–9 / buffer 10–15 / minor 16–22 / severe 23+; `Mark I` safe 10–15 / buffer 16–21 / minor 22–35 / severe 36+; `Mark II` safe 25–30 / buffer 31–36 / minor 37–49 / severe 50+). Keep `sensory_strain_change` at `0` (or `<= 0` when resting) unless extreme noise/glare or physical trauma adds extra strain.
+- `arc_threads_spent`: Integer **peak single-action Arc Threads** (combining Pull + Push threads used simultaneously in the heaviest single maneuver of this turn; resets immediately upon release—do NOT sum repeated safe moves across a fight). Note: an equalized `N Pull + N Push` strike (e.g., `6 Pull + 6 Push = 12`) deals combined `2N` impact away from Ben with zero backward recoil on Ben when within safe/buffer limits. E.g., `0` when unthreaded, `1`–`3` stealth tags, `5`–`15` unsuited/Mark I moves, `25`–`36` Mark II moves, `80`–`200` high-charge saturation / Supersonic Slingshot / Omnidirectional Collapse.
 - `quirk_training_gain`: Integer (`0` to `5`). Grant `+1` to `+2` for deliberate Arc Threads drills or tactical combat usage; `+3` to `+5` for intensive Quirk training sessions or high-stakes creative application; `0` for routine non-Quirk scenes.
-- `supersonic_slingshot_unlocked`: Boolean (`true` ONLY once Ben has trained up to and successfully executed the ~150–200 thread Supersonic Slingshot & Cushion Shock; keep `false` prior to that).
-- `stamina_change`: Integer delta (-100 to +100) for physical exertion (-5 to -25, including repeated Arc Step launches, wall-clinging, or Supersonic Slingshot / Cushion Shock exertion; remember Arc Push pushes away from Ben with minimal recoil on him). Do NOT grant huge instant stamina recovery for short breaks; Python's duration-based recovery roller calculates realistic recovery from `seconds_elapsed` / `time_update` and `medical_care`.
+- `supersonic_slingshot_unlocked`: Boolean (`true` ONLY once Ben has trained up to and successfully executed the ~150–200 thread Supersonic Slingshot & Cushion Shock / Omnidirectional Collapse; keep `false` prior to that).
+- `stamina_change`: Integer delta (-100 to +100) for physical exertion (-5 to -25 for sustained athletic movement, G-force bracing, or unbuffered impacts; no arbitrary Quirk battery drain). Do NOT grant huge instant stamina recovery for short breaks; Python's duration-based recovery roller calculates realistic recovery from `seconds_elapsed` / `time_update` and `medical_care`.
 - `is_resting_or_recovering`: Boolean (`true` if Ben is resting, sleeping, catching his breath, or receiving medical care in this scene; `false` otherwise).
 - `medical_care_present`: Boolean (`true` if Recovery Girl, a nurse, hospital, or proper first aid/medical treatment is actively treating Ben; `false` otherwise).
 - `stamina_status`: Short label summarizing current stamina/condition (e.g., "100% (Fresh)", "75% (Winded)", "40% (Cranial Pressure)").
@@ -2225,8 +2416,10 @@ JSON SCHEMA:
   "outfit": "{player['current_outfit']}",
   "sensory_mode": "{player.get('sensory_mode', SENSORY_MODE_OPTIONS[0])}",
   "environment_noise_glare": "{player.get('environment_noise_glare', SENSORY_ENVIRONMENT_OPTIONS[1])}",
-  "wearing_lenses": {str(player.get('wearing_lenses', False)).lower()},
+  "wearing_lenses": {str(player.get('wearing_lenses', True)).lower()},
   "sensory_strain_change": 0,
+  "pull_threads_spent": 0,
+  "push_threads_spent": 0,
   "arc_threads_spent": 0,
   "quirk_training_gain": 0,
   "supersonic_slingshot_unlocked": {str(player.get('supersonic_slingshot_unlocked', False)).lower()},
@@ -2309,8 +2502,8 @@ STORY SO FAR: {state.get('story_so_far', '')}
 Write ONLY Ben's immediate in-character dialogue and/or physical action (1–3 sentences, second-person or third-person action).
 RULES:
 - Match Ben's exact worldview, grit & speech: Devout Catholic (hero work as practical sainthood & active charity like St. Joan of Arc); oil-field work ethic (never worked a rig, raised inside its blue-collar grit—never stops a job until finished); smiling deadpan humor & harmless "menace" streak (sub-4-thread invisible tugs to make friends laugh).
-- Speech quirks & comprehension: Reads/writes Japanese decently on paper, spoken Japanese is rough and hesitant; real bottleneck across BOTH English and Japanese is narrative/spoken comprehension (theology/mechanics click fast; stories/casual chatter flatten out -> "It's okay" / "It's average"). Uses "there"/"in there" with a strained drawl ONLY with strangers or acquaintances (disappears completely with close friends); drops flat "Okay, bud" only when alone, comfortable, or unimpressed; reflexive "sorry"; NEVER says "eh"; NO swearing ("shoot", "what the heck", or grunt); casually dismisses tedious busywork as "gay". Dislikes wearing glasses and goes without them (-1.00 myopia: fine details blur at 20+ ft).
-- Respect his Arc Threads (Emitter) rules: 1 Arc Thread = 3 Strands weaved together (~56.7 lbs = 1/3 body weight; 3 Threads = 1g / ~25 mph); Pull (two-body relative-mass attraction) & Push (always pushes outward away from Ben with minimal recoil), zero thermal/electrocution damage; 1–3 unactivated threads = unnoticed, 4+ = static prickle, blue-white flash on activation; 30–40 baseline conditioning (strain starts at 30–35 Arc Threads, chest pains & headaches at 40–50+). Ordinary human strength/speed/durability off his threads. Zero future knowledge. Do NOT write NPC reactions or narrate the outcome—only what Ben says or does right now.
+- Speech quirks & comprehension: Reads/writes Japanese decently on paper, spoken Japanese is rough and hesitant; real bottleneck across BOTH English and Japanese is narrative/spoken comprehension (theology/mechanics click fast; stories/casual chatter flatten out -> "It's okay" / "It's average"). Uses "there"/"in there" with a strained drawl ONLY with strangers or acquaintances (disappears completely with close friends); drops flat "Okay, bud" only when alone, comfortable, or unimpressed; reflexive "sorry"; NEVER says "eh"; NO swearing ("shoot", "what the heck", or grunt); casually dismisses tedious busywork as "gay". Wears his glasses (-1.00 myopia) in daily life/classes/reading, and takes them off when working, training, or fighting (fine details blur at 20+ ft).
+- Respect his Arc Threads (Emitter) rules: 1 Arc Thread = 3 Strands = 1/3 body weight (~56.7 lbs / 1/3 g) for BOTH Pull & Push (3 Threads = 1g / ~25 mph), zero thermal/electrical burn damage; magnetic lock-on tracks tagged target shifts onto the mark (no glancing off); equalized N Pull + N Push cancels backward recoil on Ben (within safe/buffer limits) while delivering combined 2N impact away from Ben; no battery cap (measured strictly per single action Pull+Push combined, resetting to 0 on release: Unsuited safe 1–9 / buffer 10–15, Mark I safe 10–15 / buffer 16–21, Mark II safe 25–30 / buffer 31–36); 1–3 threads = unnoticed (blue-white spark on discharge), 4–79 = static prickle, 80–100+ = debris floats & straight dark sandy brown hair stands on end (hood down). Ordinary human strength/speed/durability off his threads. Zero future knowledge. Do NOT write NPC reactions or narrate the outcome—only what Ben says or does right now.
 """
     with st.spinner("Playing as Ben..."):
         return _chat_complete_text(
@@ -2395,22 +2588,34 @@ GM EXECUTION RULES (CRITICAL):
 
 STRICT CHARACTER & QUIRK RULES FOR BENJAMIN "BEN" HANSON (SANCTUS):
 1. **Physical & Micro-Mutation Traits:**
-  - **Benjamin Isaiah Hanson** (Age 15, Birthday June 24); ~6'0" (183 cm), ~170 lbs (77 kg); lean, athletic endomesomorph build; wavy dirty-blonde hair, blue-green eyes, and a small dark mole just above the left corner of his upper lip; left-handed dominant.
-  - **Vision (-1.00 Myopia):** Mild nearsightedness—**dislikes wearing glasses and goes without them**. Picks up movement, silhouettes, and spatial geometry clearly, though fine details (like facial expressions) blur slightly at `20+ ft (~6m+)`.
+  - **Benjamin Isaiah Hanson** (Age 15, Birthday June 24); ~6'0" (183 cm), ~170 lbs (77 kg); lean, athletic endomesomorph build; **straight, dark sandy brown hair** (the darker end of dirty blonde / light-to-medium ash brown); blue-green eyes; and a small dark mole just above the left corner of his upper lip; left-handed dominant.
+  - **Vision (-1.00 Myopia):** Mild nearsightedness—**wears his glasses during normal daily life (classes, reading, and casual downtime), and takes them off whenever he is working, training, or fighting** so they don't slip or break under high-speed movement. Without them, he picks up movement, silhouettes, and spatial geometry clearly, though fine details (like facial expressions) blur slightly at `20+ ft (~6m+)`.
   - **Quirk Micro-Mutation:** Faintly geometric (**octagonal**) pupils surrounded by delicate concentric and radial hairline striations in his blue-green irises, subtly tightening when weaving or activating Arc Threads.
   - Slightly poor peripheral circulation in his hands and feet (extremities tend to run cool).
 2. **Quirk — ARC THREADS (Emitter) & Unarmed Loadout:**
-  - **Core Engine & Functions:** Large, narrow bio-electrical "battery" used strictly to project and weave **Arc Threads**—bio-electromagnetic tethers with **ZERO thermal or electrocution damage**. Every thread performs only **two functions**: **Pull (attraction)** and **Push (repulsion)**. **1 Arc Thread = 3 Strands weaved together.**
-  - **Deployment & Full-Body Routing:** Originates from fingertips (reluctantly toes in a bare-foot emergency if hands are bound). Routes personal anchor through his conductive suit to any body node (hips, boots, heels, knees, forearms, shoulders) to keep hands free or generate off-axis rotational torque (e.g., corkscrew kicks).
+  - **Core Engine (Unified Symmetrical Rule):** Projects invisible bio-electromagnetic tethers from his fingertips (and reluctantly toes in a bare-foot emergency if hands are bound) with **ZERO thermal or electrical burn damage**. Every thread operates on one unified rule: **`1 Thread = 1/3 of Ben's 170-lb body weight (~56.7 lbs, or 1/3 g)`**, whether **Pulling (attraction)** or **Pushing (repulsion)**. **1 Arc Thread = 3 Strands weaved together** (no fixed presets; weaves any exact number on the fly).
+  - **Deployment & Full-Body Routing:** Routes personal anchor through his conductive costume to any body node (hips, boots, heels, knees, forearms, shoulders) to keep hands free or generate off-axis rotational torque (e.g., corkscrew kicks).
   - **Entrance Exam Baseline Conditioning:** Already conditioned for **30 to 40 standard Arc Steps** baseline, with full mastery of **wall-clinging / surface adhesion** (zero-distance continuous attraction) and **Push repulsion** maneuvers.
-  - **Continuous Scaling & Pull/Push Physics (1/3 Body-Weight Rule):** `1 Arc Thread = 1/3 body weight (~56.7 lbs)`; `F = N * 56.7 lbs`. `3 Threads (170 lbs = 1.0x)` = `1g`, pulling horizontally across `~10–15m` at `~25 mph (~40 km/h)` (and vertical hold threshold); `<3` threads = slower half-paces (`~14–20 mph`); higher counts scale continuously (`v ∝ sqrt(N)`).
-    - **Pull Physics (Two-Body Relative Mass):** Anchored, braced, or much heavier targets (walls, buildings, heavy machinery) pull Ben toward them (`a_ben = F / 170 lbs`). Lighter or unbraced targets are yanked toward Ben (`a_target = F / m_target`). If both Ben and a comparable-mass target are unbraced or mid-air, both pull toward each other inversely proportional to mass (meeting near their center of mass).
-    - **Push Physics (Outward Repulsion, Minimal Recoil):** Arc Push **ALWAYS** pushes outward **away from Ben** along the thread vector, while his conductive suit/stance grounding dampens the counter-impulse so **Ben experiences very little recoil** (at most a minor brace/shift on massive surges). Opponents, strikes, and projectiles are shoved or deflected cleanly away from him, and Cushion Shock forms an outward repulsive buffer—while still allowing Ben to intentionally Push off a fixed wall or floor when launching himself.
-  - **Stealth & Visibility:** Invisible until activation; brief faint blue-white electrostatic flash on kinetic discharge. `1–3 Threads` = virtually zero sensation (completely unnoticed—stealth setups or harmless menace pranks); `4+ Threads` = noticeable prickly, hair-raising static sensation.
-  - **Strain & Recovery Rules:** No artificial cap (`30–40` threads feasible in regular combat; `~200` threads = extreme suit/physical limit). **Strain starts after 30–35 Arc Threads used; chest pains & cranial pressure headaches set in after 40–50+ Arc Threads used.** A **5–15 minute break recovers 75% (three-quarters) of his energy/strain headroom** unless situations are worse than just exhaustion (active injuries follow full recovery rules).
-  - **Signature Mastery Technique — Supersonic Slingshot & Cushion Shock (Must Be Trained Up To):** Weaving `~150–200` threads into a massive Pull (near-supersonic speed), then triggering an equally dense multi-thread Push just before impact as a progressive magnetic buffer—preventing whiplash/self-injury while dumping redirected kinetic shockwave energy directly into the opponent.
+  - **Continuous Scaling & Symmetrical Pull/Push Physics:** `F = N * 56.7 lbs`. `3 Threads (170 lbs = 1.0x)` = `1g`, pulling horizontally across `~10–15m` at `~25 mph (~40 km/h)` (and vertical hold threshold); `<3` threads = slower half-paces (`~14–20 mph`); higher counts scale continuously (`v ∝ sqrt(N)`).
+    - **Pull (Attraction) & Magnetic Lock-On Tracking:** Draws two connected points together (unbraced/lighter targets yank toward Ben; heavier/braced targets pull Ben toward them). Because the tethers are bio-electromagnetic, once Ben tags a specific spot on a target, his strike **magnetically tracks that anchor**—if the target shifts, ducks, or sidesteps mid-swing, Ben's fist is drawn directly toward the sudden shift so he **does NOT glance off** (countered only by tag dissipation, heavy rubber insulation/Faraday shielding, or overwhelming opposing force).
+    - **Push (Repulsion) & Equalized Pull+Push Strike (`Zero Recoil + 2x Impact`):** Drives two connected points apart with the **exact same force scaling (`~56.7 lbs` per thread)**. When Ben pairs an active Pull with an **equal Push** in the same strike (e.g., `6 Pull + 6 Push = 12 Total Threads`), the equalized Pull anchor **cancels backward recoil on Ben** (he does **NOT** get knocked back, provided `Pull + Push` is within his active gear's safe/buffer limit), while the target absorbs **BOTH** the `N`-thread Pull kinetic collision and `N`-thread Push magnetic shockwave combined (**`2x` force/damage = `2N * 56.7 lbs`**) and is blasted **AWAY from Ben** along the outward Push vector.
+  - **Single-Usage / Per-Action Evaluation & Instant Reset Rule:**
+    - **Measured Per Individual Action (NOT Cumulative):** Every threshold applies strictly to **one single usage/maneuver** (combining Pull + Push threads used together in that action, e.g., `5 Pull + 4 Push = 9 total`), NOT a running total across a fight. The moment Ben finishes an action, releases his threads, and weaves a new set, his thread load **immediately resets to zero**—so he can repeat safe-zone maneuvers endlessly without accumulating Quirk strain.
+  - **No Battery Limit — Pure Single-Action Scaling & Timing Risk:** Ben has **NO arbitrary stamina bar or mana gauge** that runs dry from Quirk overuse. His limit is physical G-force tolerance, accurate math, and split-second timing on each individual action—pushing a single maneuver past his gear's safe threshold, miscalculating mass, or mistiming a Push buffer injures him directly on a graduated severity scale:
+    - **Unsuited (Civilian Clothes):** Safe `1–9` (`~57–510 lbs`) | Careful Core-Routed `10–15` (`~567–850 lbs`) | Minor Injury `16–22` (pulled muscles, sprains, welts) | Moderate-to-Severe `23+` (dislocations, torn ligaments, broken bones).
+    - **Mark I Hero Suit (`hero_costume` — Starter):** Safe `10–15` (`~567–850 lbs`, dents steel/breaks concrete) | Careful Push Buffer `16–21` (`~907–1,190 lbs`) | Minor Injury `22–35` (strains, sprained wrists/ankles, bruised ribs) | Moderate-to-Severe `36+` (hairline fractures to broken bones, suit seam tearing).
+    - **Mark II Hero Suit (`hero_costume_mk2` — Upgraded):** Safe `25–30` (`~1,417–1,700 lbs`, car-crash impact) | Careful Push Buffer `31–36` (`~1,757–2,040 lbs`) | Minor Injury `37–49` (minor strains/sprains/sore joints—hurts, keeps fighting) | Moderate-to-Severe `50–60` (high likelihood of breaking a bone); `80–100+` (nearly certain bone breaks even with Mark II shock dispersion).
+  - **Visibility, Stealth & Ambient Electromagnetic Tells (Per Active Set):**
+    - **1–3 Threads (Under the Radar):** Invisible until kinetic discharge (brief blue-white spark on activation); virtually zero physical sensation on contact (stealth tagging / harmless pranks).
+    - **4–79 Threads (Static Field Tell):** Invisible until activation; stacking `4+` threads in one action creates a noticeable prickly, hair-raising static sensation.
+    - **80–100+ Threads (High-Charge Saturation Phenomenon):** Weaving `80–100+` threads in a single action floods the immediate area with intense bio-electromagnetic current—causing pebbles, small stones, dust, and lightweight conductive objects (loose screws, coins, shell casings) to lift off the ground and float, while Ben's **straight dark sandy brown hair stands straight up on end** (whenever his hood is down).
+  - **Signature Mastery Techniques (Must Be Trained Up To):**
+    - **Supersonic Slingshot & Cushion Shock:** Weaving `~150–200` threads into a massive Pull (near-supersonic speed), then triggering an equally dense multi-thread Push just before impact as a progressive magnetic buffer—reducing whiplash while dumping redirected kinetic shockwave energy directly into the opponent (at the cost of severe bone-breaking backlash at extreme counts).
+    - **Omnidirectional Collapse & Repulsion Blast:** Dispersing up to `~200` threads across the surrounding environment in one sequence—pulling unbraced targets and debris inward toward a suspended center point before inverting polarity into a simultaneous multi-thread Push that catches everything in a protective buffer and blasts it outward in a 360-degree concussive shockwave.
   - **Combat Style (Unarmed):** Off his threads, zero superhuman physical attributes. Unarmed martial arts (left-handed parries, joint deflections, anatomical counters), spatial trajectory intuition, and momentum control.
-  - **Hero Costume & Support Gear (Sanctus):** Templar / Assassin-inspired fitted dark charcoal and forest-green tunic (Ezio Auditore silhouette, split flowing coat-tails, bold crimson Templar / Jerusalem cross front & back) with microscopic conductive suit weave; deep tactical hood with integrated lower-face breather mask (eyes/upper face exposed) for near-supersonic airflow; articulated knight-style polymer-and-alloy gauntlets with exposed/conductive fingertips; heavy-duty tactical boots with shock-absorbing steel toes and conductive sole plates.
+  - **Hero Costumes & Support Gear (Sanctus):**
+    - **Mark I (`hero_costume` — Starter / Safe 10–15 Threads):** Fitted dark charcoal & forest-green Templar/Assassin tunic (Ezio silhouette, split coat-tails, bold crimson Templar/Jerusalem cross front & back) with microscopic conductive weave, deep hood + lower-face breather mask (upper face/eyes exposed), articulated knight gauntlets (exposed conductive fingertips), and heavy-duty shock-absorbing steel-toed conductive boots.
+    - **Mark II (`hero_costume_mk2` — Upgraded / Safe 25–30 Threads):** Sleeker Assassin's Creed silhouette with cleaner tailored lines, bold crimson Jerusalem cross front & back plus matching **Benedictine crosses on each shoulder**, advanced MHA support-course shock-absorbing materials/load distribution (doubling safe single-action G-load to 25–30 threads), sleeker form-fitted gauntlets, and low-profile shock-absorbing steel-toed boots.
 3. **Psyche, Speech, Humor & Conflict Matrix:**
   - **Temperament & Big Five ("Old Soul" Melancholic-Phlegmatic):** Grounded, unhurried, stoic, calm and gentle on the outside with rigid internal moral convictions (Moderate-High Openness, High Conscientiousness, Low-Moderate Extraversion, High Agreeableness, Low-Moderate Neuroticism). Slow-burn introvert who observes first and warms gradually.
   - **Cognitive & Explanation Mechanics:**
@@ -2436,7 +2641,7 @@ STRICT CHARACTER & QUIRK RULES FOR BENJAMIN "BEN" HANSON (SANCTUS):
   - Every canon NPC must speak and act strictly per `ACTIVE CHARACTER VOICES IN SCENE` and their current arc mindset.
 6. **Pacing, Filling Gaps, Event Days & Arc Transitions:**
   - Fill gaps between major arcs naturally using `first_year_ua_schedule` school days, training weeks with Hound Dog/Liam/Hana, Musutafu home life, or Heights Alliance dorm life. Cleanly transition to the next event date/time when Ben rests, trains through a week, or asks to move ahead.
-  - **Key First-Year U.A. Dates (Canon Timeline):** Feb 26 Entrance Exam -> Mar 5 Acceptance Hologram -> Apr 7 Orientation & Baseline Quirk Eval -> Apr 8 Battle Trial -> Apr 9 Gate Reporters & Cafeteria Alarm -> Apr 17 USJ -> May 6 Sports Festival -> May 9 Hero Name Class ("Sanctus") -> May 13–19 Internships (May 15 Hosu/Stain) -> Jul 1–4 Written Finals & Jul 5 Practical Exams -> Jul 7 Kiyashi Mall -> Jul 21–30 I-Island -> Aug 2–4 Forest Camp -> Aug 7 Kamino Hideout Raid -> Aug 20 Heights Alliance Move-In & Room Tours -> Sep 1 Provisional License Exam -> Sep 8–27 Shie Hassaikai (Sep 27 Raid) -> Sep 29 Remedial Course -> Nov 9 School Festival -> Nov 25–26 Pro Hero (Hood) -> Nov 29–30 Joint Training -> Dec 14–23 Nabu Island -> Dec 24 Dorm Christmas Eve -> Jan 1–11 Endeavor Agency -> Feb World Heroes' Mission -> Mar 28 Paranormal Liberation War -> Apr 3–May 2 Dark Hero -> May 3 Star & Stripe -> May 4 U.A. Traitor -> May 9 Final War.
+  - **Key First-Year U.A. Dates (Canon Timeline):** Feb 26 Entrance Exam -> Mar 5 Acceptance Hologram -> Apr 7 Orientation & Baseline Quirk Eval -> Apr 8 Battle Trial -> Apr 9 Gate Reporters & Cafeteria Alarm -> Apr 17 USJ -> May 6 Sports Festival -> May 9 Hero Name Class ("Sanctus") -> May 13–19 Internships (May 15 Hosu/Stain) -> Jul 1–4 Written Finals & Jul 5 Practical Exams -> Jul 7 Kiyashi Mall -> Jul 21–30 I-Island -> Aug 2–4 Forest Camp -> Aug 7 Kamino Hideout Raid -> Aug 20 Heights Alliance Move-In & Room Tours -> Aug 21–24 Ultimate Move Training & Mark II Suit Upgrade (with Liam Vance/Support Studio) -> Sep 1 Provisional License Exam -> Sep 8–27 Shie Hassaikai (Sep 27 Raid) -> Sep 29 Remedial Course -> Nov 9 School Festival -> Nov 25–26 Pro Hero (Hood) -> Nov 29–30 Joint Training -> Dec 14–23 Nabu Island -> Dec 24 Dorm Christmas Eve -> Jan 1–11 Endeavor Agency -> Feb World Heroes' Mission -> Mar 28 Paranormal Liberation War -> Apr 3–May 2 Dark Hero -> May 3 Star & Stripe -> May 4 U.A. Traitor -> May 9 Final War.
 """
 
     safe_metrics = copy.deepcopy(metrics)
@@ -2519,8 +2724,21 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
             player["sensory_strain"] = max(0, min(100, player.get("sensory_strain", 0) + strain_delta))
             player["stamina"] = max(0, min(100, player.get("stamina", 100) + stamina_delta))
 
-            threads_spent = max(0, _safe_int(audit.get("arc_threads_spent", 0)))
-            player["arc_threads_used"] = int(player.get("arc_threads_used", 0)) + threads_spent
+            pull_spent = max(0, _safe_int(audit.get("pull_threads_spent", 0)))
+            push_spent = max(0, _safe_int(audit.get("push_threads_spent", 0)))
+            raw_total_spent = max(0, _safe_int(audit.get("arc_threads_spent", 0)))
+            threads_spent = max(raw_total_spent, pull_spent + push_spent) if (pull_spent or push_spent) else raw_total_spent
+            player["arc_threads_used"] = threads_spent
+            player["last_pull_threads"] = pull_spent
+            player["last_push_threads"] = push_spent
+            if threads_spent >= 80:
+                player["sensory_mode"] = SENSORY_MODE_OPTIONS[3]
+            elif threads_spent >= 4:
+                player["sensory_mode"] = SENSORY_MODE_OPTIONS[2]
+            elif threads_spent >= 1:
+                player["sensory_mode"] = SENSORY_MODE_OPTIONS[1]
+            elif player.get("sensory_mode") != SENSORY_MODE_OPTIONS[1]:
+                player["sensory_mode"] = SENSORY_MODE_OPTIONS[0]
 
             if audit.get("health_status") in ("Healthy", "Minor Injuries", "Severely Injured", "Hospitalized", "Deceased"):
                 player["health_status"] = audit["health_status"]
@@ -2555,42 +2773,39 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                     elapsed_secs = min_secs
                 _advance_calendar_seconds(player["calendar"], elapsed_secs)
 
-            # Arc Threads Exhaustion Recovery (5-15 min break recovers 75% unless worse than exhaustion)
-            is_only_exhaustion = (player.get("health_status", "Healthy") == "Healthy") and (not player.get("injuries"))
-            breather_applied = False
-            if is_only_exhaustion and threads_spent == 0 and elapsed_secs >= 300:
-                old_threads = player["arc_threads_used"]
-                player["arc_threads_used"] = int(old_threads * 0.25)
-                stamina_missing = 100 - player["stamina"]
-                player["stamina"] = min(100, player["stamina"] + round(stamina_missing * 0.75))
-                player["sensory_strain"] = max(0, round(player["sensory_strain"] * 0.25))
-                breather_applied = True
-                if old_threads > 0 or stamina_missing > 0:
+            # Graduated Per-Action G-Force & Gear Tier Check (Pull + Push combined per maneuver; resets on release)
+            if threads_spent > 0 and player["health_status"] != "Deceased":
+                _, g_label, safe_max, buffer_max, minor_max = _get_gear_tier_info(player.get("current_outfit", "casual"))
+                if threads_spent > minor_max:
+                    player["stamina"] = max(0, player["stamina"] - 22)
+                    player["sensory_strain"] = min(100, player["sensory_strain"] + 30)
+                    if player.get("health_status") in ("Healthy", "Minor Injuries"):
+                        player["health_status"] = "Severely Injured"
                     extra_blocks += (
-                        f"\n\n> *[5–15m Breather — Recovered 75% battery & strain headroom "
-                        f"(Stamina `{player['stamina']}%`, Strain `{player['sensory_strain']}%`, Arc Threads `{player['arc_threads_used']}`).]*"
+                        f"\n\n> **[PER-ACTION G-FORCE — MODERATE/SEVERE INJURY ({threads_spent} Threads / {threads_spent * 3} Strands in {g_label})]** "
+                        f"Exceeded {minor_max}-thread limit for {g_label}—dislocations, torn ligaments, or fractures from raw kinetic backlash."
+                    )
+                elif threads_spent > buffer_max:
+                    player["stamina"] = max(0, player["stamina"] - 10)
+                    player["sensory_strain"] = min(100, player["sensory_strain"] + 15)
+                    if player.get("health_status") == "Healthy":
+                        player["health_status"] = "Minor Injuries"
+                    extra_blocks += (
+                        f"\n\n> **[PER-ACTION G-FORCE — MINOR INJURY ({threads_spent} Threads / {threads_spent * 3} Strands in {g_label})]** "
+                        f"Exceeded {buffer_max}-thread buffered limit for {g_label}—muscle strains, joint sprains, or bruising."
                     )
 
-            # Arc Threads Strain Thresholds (starts at 30-35 Arc Threads; chest pains & headaches after 40-50+)
-            t_used = player["arc_threads_used"]
-            if t_used >= 40 and threads_spent > 0 and player["health_status"] != "Deceased":
-                player["stamina"] = max(0, player["stamina"] - 12)
-                player["sensory_strain"] = min(100, player["sensory_strain"] + 20)
+            # High-Charge Saturation alert (80+ threads in a turn) — no battery cap
+            if threads_spent >= 80 and player["health_status"] != "Deceased":
                 extra_blocks += (
-                    f"\n\n> **[HEAVY ARC THREAD STRAIN ({t_used} Arc Threads / {t_used * 3} Strands)]** "
-                    "Chest pains and cranial pressure headaches set in—needs a 5–15 minute break to recover 75%."
-                )
-            elif 30 <= t_used < 40 and threads_spent > 0 and player["health_status"] != "Deceased":
-                player["stamina"] = max(0, player["stamina"] - 5)
-                player["sensory_strain"] = min(100, player["sensory_strain"] + 8)
-                extra_blocks += (
-                    f"\n\n> *[Early Arc Thread Strain ({t_used} Arc Threads / {t_used * 3} Strands) — fatigue starting to register.]*"
+                    f"\n\n> *[HIGH-CHARGE SATURATION ({threads_spent} Arc Threads / {threads_spent * 3} Strands) — "
+                    "Ambient current lifts pebbles/dust/conductive debris and stands Ben's straight dark sandy brown hair on end (hood down).]*"
                 )
 
             # 3-Stage D100 Recovery System (Severity -> Duration -> Duration-Scaled Amount Recovered)
             is_recovering = bool(audit.get("is_resting_or_recovering", False)) or elapsed_secs >= 3600
             med_care = bool(audit.get("medical_care_present", False))
-            if is_recovering and not breather_applied and player["health_status"] != "Deceased":
+            if is_recovering and player["health_status"] != "Deceased":
                 rec_res = resolve_recovery_roll(player, elapsed_minutes=elapsed_secs / 60.0, medical_care=med_care)
                 if rec_res.get("stamina_gain", 0) > 0:
                     player["stamina"] = min(100, player["stamina"] + rec_res["stamina_gain"])
@@ -2737,8 +2952,11 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
 
         mastery_pct = int(player.get("quirk_training_mastery", 0))
         t_act = int(player.get("arc_threads_used", 0))
+        p_pull_act = int(player.get("last_pull_threads", 0))
+        p_push_act = int(player.get("last_push_threads", 0))
+        split_str = f" `{p_pull_act} Pull+{p_push_act} Push`" if (p_pull_act > 0 and p_push_act > 0) else ""
         slingshot_str = " · `Supersonic`" if player.get("supersonic_slingshot_unlocked") else ""
-        mastery_str = f" · Threads `{t_act}` (`{t_act * 3}s`) · Mastery `{mastery_pct}%`{slingshot_str}"
+        mastery_str = f" · Threads `{t_act}`{split_str} (`{t_act * 3}s`) · Mastery `{mastery_pct}%`{slingshot_str}"
         assistant_turns = sum(1 for m in st.session_state.messages if m["role"] == "assistant")
         quicksave_tag = " · `Auto Quick-Saved`" if (assistant_turns > 0 and assistant_turns % 10 == 0) else ""
 
@@ -3039,14 +3257,26 @@ with st.sidebar:
     st.progress(max(0, min(100, player["sensory_strain"])) / 100, text=f"Sensory Strain (Headache / Chest Tightness): {player['sensory_strain']}%")
 
     t_act = max(0, int(player.get("arc_threads_used", 0)))
-    st.progress(min(1.0, t_act / 50.0), text=f"Arc Threads Used: {t_act} ({t_act * 3} Strands) · Strain: 30–35 | Pain: 40–50+")
-    if t_act > 0 and st.button("5–15m Breather (Recover 75%)", use_container_width=True):
-        if player.get("health_status", "Healthy") == "Healthy" and not player.get("injuries"):
-            player["arc_threads_used"] = int(t_act * 0.25)
-            player["stamina"] = min(100, player["stamina"] + round((100 - player["stamina"]) * 0.75))
-            player["sensory_strain"] = max(0, round(player["sensory_strain"] * 0.25))
-            save_slot(st.session_state.active_slot, state, st.session_state.messages)
-            st.rerun()
+    _, sb_g_label, sb_safe, sb_buf, _ = _get_gear_tier_info(player.get("current_outfit", "casual"))
+    st.progress(min(1.0, t_act / 200.0), text=f"Last Action: {t_act} Threads ({t_act * 3}s) · {sb_g_label} Safe: <= {sb_safe} (Buffer <= {sb_buf})")
+    with st.expander("Arc Threads Physics & Gear Calculator", expanded=False):
+        calc_pull = st.number_input("Pull Threads", min_value=0, max_value=200, value=max(1, t_act or 3), step=1, key="calc_pull_input")
+        calc_push = st.number_input("Push Threads", min_value=0, max_value=200, value=0, step=1, key="calc_push_input")
+        calc_mass = st.number_input("Target Weight (lbs)", min_value=1.0, max_value=50000.0, value=170.0, step=10.0, key="calc_mass_input")
+        c_res = calculate_arc_thread_physics(
+            max(1, int(calc_pull) + int(calc_push)),
+            target_mass_lbs=float(calc_mass),
+            gear_tier=player.get("current_outfit", "casual"),
+            pull_threads=int(calc_pull),
+            push_threads=int(calc_push),
+        )
+        st.write(f"**Total Single-Action Load:** `{c_res['arc_threads']} Threads` (`{c_res['strands']} Strands`)")
+        st.write(f"**Combined Force:** `{c_res['force_lbs']} lbs` (`{c_res['force_newtons']} N` · `{c_res['ben_g']}g` load · `{c_res['target_g']}g` on target)")
+        st.write(f"**Recoil on Ben:** `{c_res['recoil_g_on_ben']}g` — {c_res['recoil_status']}")
+        st.write(f"**Tracking:** {c_res['tracking_lock']}")
+        st.write(f"**Speed Benchmark:** `~{c_res['approx_speed_mph']} mph` (`~{c_res['approx_speed_kmh']} km/h`)")
+        st.write(f"**Tell:** {c_res['visibility_tell']}")
+        st.write(f"**Active Gear ({c_res['gear_label']}):** `{c_res['injury_tier']}`")
 
     curr_mode = player.get("sensory_mode", SENSORY_MODE_OPTIONS[0])
     selected_mode = st.selectbox(
@@ -3069,8 +3299,8 @@ with st.sidebar:
         player["environment_noise_glare"] = selected_env
         save_slot(st.session_state.active_slot, state, st.session_state.messages)
 
-    lenses_checked = st.checkbox("Wearing Corrective Lenses (-1.00)", value=bool(player.get("wearing_lenses", False)))
-    if lenses_checked != player.get("wearing_lenses", False):
+    lenses_checked = st.checkbox("Wearing Glasses (-1.00, Daily Life)", value=bool(player.get("wearing_lenses", True)))
+    if lenses_checked != player.get("wearing_lenses", True):
         player["wearing_lenses"] = lenses_checked
         save_slot(st.session_state.active_slot, state, st.session_state.messages)
 
