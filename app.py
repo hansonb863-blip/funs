@@ -1147,6 +1147,7 @@ def _ensure_state_defaults(state):
     state.setdefault("story_so_far", "")
     state.setdefault("active_scene_ledger", copy.deepcopy(DEFAULT_SCENE_LEDGER))
     state.setdefault("canon_divergence_log", [])
+    state.setdefault("arc_summaries", [])
     return state
 
 
@@ -1160,6 +1161,7 @@ def load_template():
     state["story_so_far"] = ""
     state["active_scene_ledger"] = copy.deepcopy(DEFAULT_SCENE_LEDGER)
     state["canon_divergence_log"] = []
+    state["arc_summaries"] = []
 
     exam_arc = next(
         (e for e in state.get("lorebook", []) if "entrance exam" in str(e.get("title", "")).lower()),
@@ -1228,16 +1230,31 @@ def load_slot(slot_name):
     return state, messages
 
 
+def _prune_old_snapshots(messages, keep_last: int = 20):
+    """Keep state_snapshot only on the most recent N assistant messages to prevent O(N^2) RAM/disk bloat."""
+    seen = 0
+    for msg in reversed(messages):
+        if msg.get("role") == "assistant" and "state_snapshot" in msg:
+            seen += 1
+            if seen > keep_last:
+                msg.pop("state_snapshot", None)
+
+
+def _atomic_write_json(path: str, payload: dict):
+    tmp_path = f"{path}.tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp_path, path)
+
+
 def save_slot(slot_name, state, messages):
-    path = SLOT_FILES[slot_name]
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump({"state": state, "messages": messages}, f, indent=2)
+    _prune_old_snapshots(messages, keep_last=20)
+    _atomic_write_json(SLOT_FILES[slot_name], {"state": state, "messages": messages})
 
 
 def save_quicksave(slot_name, state, messages):
-    path = QUICKSAVE_FILES[slot_name]
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump({"state": state, "messages": messages}, f, indent=2)
+    _prune_old_snapshots(messages, keep_last=20)
+    _atomic_write_json(QUICKSAVE_FILES[slot_name], {"state": state, "messages": messages})
 
 
 def load_quicksave(slot_name):
@@ -1318,6 +1335,7 @@ def sync_slot_with_template(slot_name, current_state, messages):
     fresh["story_so_far"] = current_state.get("story_so_far", "")
     fresh["active_scene_ledger"] = copy.deepcopy(current_state.get("active_scene_ledger", DEFAULT_SCENE_LEDGER))
     fresh["canon_divergence_log"] = copy.deepcopy(current_state.get("canon_divergence_log", []))
+    fresh["arc_summaries"] = copy.deepcopy(current_state.get("arc_summaries", []))
 
     fresh = _ensure_state_defaults(fresh)
     save_slot(slot_name, fresh, messages)
@@ -1327,6 +1345,7 @@ def sync_slot_with_template(slot_name, current_state, messages):
 
 
 def push_undo(state, messages):
+    _prune_old_snapshots(messages, keep_last=20)
     history = st.session_state.setdefault("undo_history", [])
     history.append(copy.deepcopy({"state": state, "messages": messages}))
     if len(history) > 15:
@@ -1334,8 +1353,15 @@ def push_undo(state, messages):
     st.session_state.redo_history = []
 
 
+_SYSTEM_ALERT_RE = re.compile(
+    r"\n\n>\s*(?:\*\*)?\*?(?:\[(?:5–15m Breather|HEAVY ARC THREAD STRAIN|Early Arc Thread Strain|Recovery Complete|Recovery Progress|HIGH SENSORY STRAIN|DECEASED)[^\n]*)",
+    flags=re.IGNORECASE,
+)
+
+
 def clean_message_for_llm(msg):
     text = re.split(r"\n\n---\n\*`", msg["content"])[0]
+    text = _SYSTEM_ALERT_RE.sub("", text).rstrip()
     return {"role": msg["role"], "content": text}
 
 
@@ -1788,11 +1814,36 @@ def _filter_lore_for_turn(state, allow_rescue_reveal: bool = False):
     return filtered
 
 
+def _compact_player_for_llm(player: dict) -> dict:
+    """Return a token-lean player snapshot for LLM prompts without static bloat."""
+    compact = {
+        k: v for k, v in player.items()
+        if k not in ("quirk_mechanics", "wardrobe", "first_year_ua_schedule")
+    }
+    cur_outfit = player.get("current_outfit", "middle_school_uniform")
+    wardrobe = player.get("wardrobe", {})
+    if isinstance(wardrobe, dict) and cur_outfit in wardrobe:
+        compact["current_outfit_description"] = wardrobe[cur_outfit]
+    sched = player.get("first_year_ua_schedule", {})
+    if isinstance(sched, dict) and sched:
+        cal = player.get("calendar", {})
+        day_counter = int(cal.get("day_counter", 1) or 1)
+        # Anchor Feb 26 (day_counter 1) as Wednesday -> weekday index
+        weekdays = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+        wd = weekdays[(2 + day_counter - 1) % 7]
+        compact["current_weekday"] = wd
+        if wd in sched:
+            compact["todays_ua_schedule"] = sched[wd]
+        elif "Monday" in sched:
+            compact["next_school_day_schedule_sample"] = sched["Monday"]
+    return compact
+
+
 def _filter_voices_for_turn(state, convo):
     ledger = state.get("active_scene_ledger", {})
     haystack = (
         json.dumps(ledger) + " " +
-        " ".join(m.get("content", "") for m in convo[-6:])
+        " ".join(m.get("content", "") for m in convo[-8:])
     ).lower()
     active_voices = {}
     for name, profile in CANON_CHARACTER_VOICES.items():
@@ -1918,8 +1969,8 @@ def _compress_memory_log(provider, api_key, model_name, existing_summary, oldest
     client = _make_client(provider, api_key)
     auditor_model = _get_auditor_model(model_name, provider)
     prompt = (
-        "Merge the existing story summary and the oldest memory log entries into one concise, grounded 4–6 sentence summary. "
-        "Preserve all NPC names, relationship dynamics/tension, promises, injuries, exam results, unresolved hooks, and direct canon divergences. Output ONLY the summary text.\n\n"
+        "Merge the existing story summary and the oldest memory log entries into one grounded, information-dense 8–12 sentence summary. "
+        "Preserve all NPC names, relationship dynamics/tension, promises, injuries, exam results, Quirk milestones, unresolved hooks, and direct canon divergences. Output ONLY the summary text.\n\n"
         f"EXISTING SUMMARY:\n{existing_summary or 'None'}\n\n"
         f"OLDEST MEMORIES TO FOLD IN:\n{json.dumps(oldest_entries)}"
     )
@@ -1937,6 +1988,33 @@ def _compress_memory_log(provider, api_key, model_name, existing_summary, oldest
         pass
     fallback_addition = " ".join(oldest_entries)
     return (existing_summary + " " + fallback_addition).strip()
+
+
+def _summarize_completed_arc(provider, api_key, model_name, state, prev_order: int, prev_title: str) -> str:
+    client = _make_client(provider, api_key)
+    auditor_model = _get_auditor_model(model_name, provider)
+    recent_mem = state.get("memory_log", [])[-10:]
+    notable = state.get("arc_metrics", {}).get("notable_plays", [])[-6:]
+    prompt = (
+        f"Write a crisp 2–3 sentence permanent milestone summary for Ben Hanson's completed arc [{prev_order}] {prev_title}. "
+        "Include key outcomes, NPC bonds/promises, injuries/Quirk milestones, and any canon divergences. Output ONLY the 2–3 sentences.\n\n"
+        f"RECENT MEMORIES: {json.dumps(recent_mem)}\n"
+        f"NOTABLE PLAYS: {json.dumps(notable)}\n"
+        f"DIVERGENCES: {json.dumps(state.get('canon_divergence_log', [])[-5:])}"
+    )
+    try:
+        out = _chat_complete_text(
+            client,
+            provider,
+            auditor_model,
+            [{"role": "user", "content": prompt}],
+            temperature=0.2,
+        )
+        if out:
+            return out
+    except Exception:
+        pass
+    return " ".join(recent_mem[-3:]) if recent_mem else f"Completed {prev_title}."
 
 
 def _run_state_auditor(client, provider, model_name, state, arc_index, user_action, narrative, hidden_rolls=None):
@@ -1960,7 +2038,7 @@ CURRENT ARC ({arc_order} - {get_arc_profile(active_arc, arc_order)['key']}) BUCK
 FULL PYTHON ARC OUTCOME (INCLUDING HIDDEN METRICS): {json.dumps(arc_outcome_full)}
 ACTIVE ARC HIDDEN TWISTS (FOR SILENT SCORING ONLY): {active_arc.get('hidden_twists', 'None') if isinstance(active_arc, dict) else 'None'}
 ACTIVE ARC COMBAT/TRAINING INTENSITY PROFILE: {active_arc.get('combat_training_intensity', 'Moderate') if isinstance(active_arc, dict) else 'Moderate'}
-PREVIOUS PLAYER STATE: {json.dumps(player)}
+PREVIOUS PLAYER STATE: {json.dumps(_compact_player_for_llm(player))}
 PREVIOUS ACTIVE SCENE LEDGER: {json.dumps(state.get('active_scene_ledger', DEFAULT_SCENE_LEDGER))}
 PREVIOUS RELATIONSHIPS: {json.dumps(state['relationships'])}
 HIDDEN D100 ROLLS THIS TURN: {json.dumps(hidden_rolls or {})}
@@ -2249,9 +2327,10 @@ STRICT CHARACTER & QUIRK RULES FOR BENJAMIN "BEN" HANSON (SANCTUS):
         safe_metrics.pop("rescue_events", None)
 
     dynamic_context_prompt = f"""
-PLAYER PROFILE & STATE: {json.dumps(player)}
+PLAYER PROFILE & STATE: {json.dumps(_compact_player_for_llm(player))}
 GAME STATE & ARC METRICS: {json.dumps({"game_state": gs, "arc_metrics": safe_metrics})}
 RELATIONSHIPS: {json.dumps(state['relationships'])}
+ARC MILESTONE SUMMARIES: {json.dumps(state.get('arc_summaries', []))}
 STORY SO FAR (COMPRESSED LONG-TERM HISTORY): {state.get('story_so_far', '') or 'Beginning of story.'}
 RECENT SCENE MEMORY LOG: {json.dumps(state.get('memory_log', []))}
 CANON DIVERGENCES SO FAR: {json.dumps(state['canon_divergence_log'])}
@@ -2469,9 +2548,20 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                 player["current_outfit"] = audit["outfit"]
 
             if audit.get("arc_order") is not None:
-                target_order = _safe_int(audit["arc_order"], gs["current_arc_order"])
+                prev_order = int(gs.get("current_arc_order", 1))
+                prev_title = gs.get("current_arc_name", "")
+                target_order = _safe_int(audit["arc_order"], prev_order)
                 for entry in state["lorebook"]:
                     if entry["arc_order"] == target_order:
+                        if target_order != prev_order and not any(
+                            s.get("arc_order") == prev_order for s in state.get("arc_summaries", [])
+                        ):
+                            arc_sum = _summarize_completed_arc(provider, api_key, model_name, state, prev_order, prev_title)
+                            state.setdefault("arc_summaries", []).append({
+                                "arc_order": prev_order,
+                                "title": prev_title,
+                                "summary": arc_sum,
+                            })
                         gs["current_arc_order"] = target_order
                         gs["current_arc_name"] = entry["title"]
                         player["current_arc_order"] = target_order
@@ -2495,12 +2585,12 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
             if audit.get("memory_note"):
                 mem = state.setdefault("memory_log", [])
                 mem.append(str(audit["memory_note"]))
-                if len(mem) > 25:
-                    oldest = mem[:10]
+                if len(mem) > 30:
+                    oldest = mem[:12]
                     state["story_so_far"] = _compress_memory_log(
                         provider, api_key, model_name, state.get("story_so_far", ""), oldest
                     )
-                    state["memory_log"] = mem[10:]
+                    state["memory_log"] = mem[12:]
 
             if audit.get("new_divergence"):
                 state["canon_divergence_log"].append(audit["new_divergence"])
