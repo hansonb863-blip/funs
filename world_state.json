@@ -22,12 +22,12 @@
     "planned_hero_alias": "Sanctus",
     "middle_school": "Aldera Junior High (transferred for his 3rd year of middle school; placed in a separate homeroom class from Katsuki Bakugo and Izuku Midoriya—kept to himself as a reserved transfer student, had no interaction with either of them, and remains completely unaware of their existence)",
     "role": "U.A. High School Integration Track Student (Hero Course Specialty under Hound Dog — Cooperates with Class 1-A)",
-    "heritage": "Canadian-American immigrant raised in a rural Canadian oil-field town (Drayton Valley, Alberta) before relocating to Musutafu, Japan at age 14 alongside his mother Karen and youngest brother David. Reads and writes Japanese decently on paper, while his spoken Japanese is rough and hesitant—and his real bottleneck across both English and Japanese is narrative and spoken comprehension.",
+    "heritage": "Canadian-American immigrant born and raised in the blue-collar culture of a rural Canadian oil-field town (Drayton Valley, Alberta—never worked on a rig himself, but raised squarely inside its work ethic) before relocating to Musutafu, Japan at age 14 alongside his mother Karen and youngest brother David. Reads and writes Japanese decently on paper, while his spoken Japanese is rough and hesitant—and his real bottleneck across both English and Japanese is narrative and spoken comprehension.",
     "height": "6'0\" (183 cm)",
     "weight": "170 lbs (77 kg)",
     "handedness": "Left-handed dominant",
-    "appearance": "~6'0\" (183 cm), ~170 lbs (77 kg); lean, athletic endomesomorph build; wavy dirty-blonde hair, blue-green eyes (-1.0 prescription—slight distance blur without lenses) with faintly geometric octagonal pupils surrounded by delicate concentric and radial hairline striations, and a small dark mole just above the left corner of his upper lip; left-handed dominant. Slightly poor peripheral circulation in his hands and feet (extremities tend to run cool).",
-    "voice_and_speech": "Rural Canadian Oil-Field Cadence & Accent: Blunt, plainspoken, direct, unsentimental, and stripped of filler. Reading/Writing vs. Comprehension: Reads and writes Japanese decently on paper; spoken Japanese is rough and hesitant; real bottleneck across both English and Japanese is narrative and spoken comprehension. Domain-Specific Click: Theology, philosophy, mechanics, or abstract systems click almost immediately. Narrative Flatness: Fiction, stories, or casual spoken chatter lag and flatten out—shrugs it off with a blunt 'It's okay' or 'It's average.' Verbal Quirks: 'Bud' (situational/dryly demeaning, never warm or friendly; stays polite and holds back in public or around strangers, drops a flat, skeptical 'Okay, bud' when alone, comfortable, or unimpressed by any inconvenience—e.g. 'Okay, bud, you're done'); 'There' / 'In there' (comprehension filler replacing 'you know' when explaining mechanics/processes with a distinct strained drawl on 'there'); reflexive polite Canadian 'sorry' when bumping/interrupting; NEVER says 'eh'; NO swearing (uses 'shoot', 'what the heck', or an annoyed grunt); and casually dismisses tedious, frustrating, or pointless busywork as 'gay' in a deadpan, offhand way without making a speech.",
+    "appearance": "~6'0\" (183 cm), ~170 lbs (77 kg); lean, athletic endomesomorph build; wavy dirty-blonde hair, blue-green eyes, and a small dark mole just above the left corner of his upper lip; left-handed dominant. Vision (-1.00 Myopia): Mild nearsightedness—dislikes wearing glasses and goes without them; picks up movement, silhouettes, and spatial geometry clearly, though fine details (like facial expressions) blur slightly at distances of 20 feet (~6 meters) or more.",
+    "voice_and_speech": "Rural Canadian Oil-Field Cadence & Accent: Blunt, plainspoken, direct, unsentimental, and stripped of wasted words. Reading/Writing vs. Comprehension: Reads and writes Japanese decently on paper; spoken Japanese is rough and hesitant; real bottleneck across both English and Japanese is narrative and spoken comprehension. Domain-Specific Click: Theology, philosophy, mechanics, or abstract systems click almost immediately. Narrative Flatness: Fiction, stories, or casual spoken chatter lag and flatten out—shrugs it off with a blunt 'It's okay' or 'It's average.' Verbal Rules: 'There' / 'In there' (STRANGER & ACQUAINTANCE FILLER ONLY—replaces 'you know' with a distinct strained drawl on 'there' when talking to strangers or acquaintances to gauge if they follow; disappears completely with people he's genuinely comfortable with or doesn't care about); 'Bud' (situational/dryly demeaning, never warm or friendly; holds back around strangers, drops a flat 'Okay, bud' when alone, comfortable, or unimpressed); reflexive polite Canadian 'sorry' when bumping/interrupting; NEVER says 'eh'; NO swearing ('shoot', 'what the heck', or an annoyed grunt); casually dismisses tedious, frustrating, or pointless busywork as 'gay' in a deadpan, offhand way without making a speech.",
     "likes": [
       "Everything Catholic (faith, tradition, liturgy, moral structure)",
       "Straightforward team sports (volleyball, basketball, and similar clean, rule-bound games)",
@@ -42,35 +42,40 @@
       "Harsh glare",
       "Pickles"
     ],
-    "quirk": "BIO-THREADING — Emitter",
+    "quirk": "ARC THREADS — Emitter",
     "quirk_mechanics": {
-      "core_mechanism_and_deployment": {
-        "electrostatic_field_vectors": "Ben projects invisible, high-potential electrostatic filaments onto solid surfaces within range (~10–20m baseline, extendable toward ~50m with focused output and training). There is NO physical silk, NO passive radar, and NO random Quirk Awakening—all advancement comes strictly from training, control, and creative application.",
-        "thread_vs_strand_rule": "STRICT DISTINCTION — Strand: a single fragile electrostatic filament deployed from Ben's fingertips (used for Webbing tripwires, micro-tugs, and Grounding vibration anchors). Thread: a braided high-output cable formed by overlapping/interlacing fingers to twist 3+ Strands together before casting (used for Arc Step kinetic propulsion; 1 Standard Thread = 3 Strands).",
-        "fingertip_deployment_and_hand_weaving": "Every line originates from Ben's fingertips, where charge density naturally concentrates. To braid loose Strands into a high-output Thread (3+ Strands) or compound cable, Ben overlaps or interlaces his fingers to twist the vectors together before casting. Biologically, his toes also count as sharp extremities and can technically deploy or curl-weave lines in an absolute emergency if his hands are bound—though it thoroughly weirds him out, requires bare or open-toed contact, and he almost never uses it.",
-        "full_body_routing": "Once cast onto a surface or target, Ben can transfer his personal anchor point from his fingers to any conductive contact node on his body (boots, heels, knees, forearms, shoulders, torso), freeing his hands to weave new lines mid-movement."
+      "core_engine_and_functions": {
+        "battery_and_tethers": "Large, narrow bio-electrical 'battery' used strictly to project and weave Arc Threads—bio-electromagnetic tethers that carry ZERO thermal or electrocution damage. Every thread performs only two functions: Pull (attraction) and Push (repulsion).",
+        "thread_vs_strand_rule": "1 Arc Thread = 3 Strands weaved together. Ben weaves exact thread counts on the fly—there are no fixed presets.",
+        "deployment_and_full_body_routing": "Threads originate from Ben's fingertips (and reluctantly his toes in a bare-foot emergency if his hands are bound, though it weirds him out). Once anchored to a surface or target, Ben routes his personal end of any thread bundle through his conductive costume to any contact node on his body (hips, boots, heels, knees, forearms, shoulders) to keep his hands free or generate off-axis rotational torque (such as corkscrew kicks)."
       },
-      "two_pool_capacity_system": {
-        "1_passive_webbing_pool": "Up to ~200–300 Strands at mastery (scaling from ~60 Strands at baseline). Stationary Strands cost negligible physical or mental energy to maintain, allowing Ben to weave dense, spider-like perimeter lattices across alleys, rooms, or structures. Strain only triggers if an area-of-effect blast snaps dozens of Strands at once or if too many Grounding lines pick up raw ambient rumble simultaneously.",
-        "2_active_kinetic_discharge_pool": "~30 Strands / 10 Standard Threads per burst window. Braiding 3+ Strands together and dumping a high-voltage surge for kinetic movement creates heavy cardiovascular and neural load. Exceeding ~30 Strands' worth of active kinetic discharge within a short burst window triggers chest tightness, stamina drop, and cranial pressure headaches, requiring a ~1–2 minute low-output breather to recover headroom (though Ben will stubbornly push past mild chest pain and headaches if the fight isn't over yet)."
+      "entrance_exam_baseline_conditioning": "Through consistent pre-U.A. training, Ben enters the Entrance Exam already conditioned to execute 30 to 40 standard Arc Steps as his baseline stamina floor, along with full mastery of wall-clinging / surface adhesion (zero-distance continuous attraction) and Push repulsion maneuvers.",
+      "continuous_scaling_one_third_rule": {
+        "force_per_thread": "1 Arc Thread = 1/3 of Ben's body weight (~56.7 lbs). Weaving N threads together multiplies the force by N (F = N * 56.7 lbs).",
+        "base_speed_benchmark": "3 Threads (170 lbs = 1.0x body weight) generates 1g of acceleration, pulling Ben horizontally across a ~10–15m gap at ~25 mph (~40 km/h) and acting as the exact threshold to hold or lift his 170-lb frame vertically. Fewer than 3 threads pulls at slower, controlled half-paces (~14–20 mph); higher thread counts scale speed upward continuously (v proportional to sqrt(N)).",
+        "relative_mass_rule": "On a Pull, anything unable to anchor against the applied force is yanked toward Ben (or meets him mid-air); anything heavier or braced pulls Ben toward it. On a Push, the thread generates pure repulsion with no innate forward kinetic velocity of its own—used to blast off surfaces, deflect strikes, arrest incoming momentum, or form a repulsive buffer."
       },
-      "three_base_moves": {
-        "1_webbing_sensory_tripwires_and_triangulation": "Mechanic: Ben deploys fragile single Strands across surfaces and junction points to form an interconnected spatial web. Function: Every active Strand acts as a single-use tripwire. When a solid object crosses a Strand, that line grounds out and snaps, sending an immediate electrical/capacitance ripple across the connected lattice (1->2->4->8) that maps an intruder's position, trajectory, and speed. Single Strands can also deliver quick external micro-tugs (e.g., pulling his collar or ankle a foot sideways to slip an attack).",
-        "2_arc_step_single_use_polarity_propulsion": "Mechanic: Ben weaves 3+ Strands into a braided Thread, routes it to his body or target, and dumps a charge surge to accelerate his 170-lb frame along that vector. Function: Pull (Attraction)—opposite polarity slingshots Ben rapidly toward an anchor point or tagged opponent; Push (Repulsion)—matching polarity at close range violently kicks Ben backward off a wall or opponent, breaking grapples or aborting bad exchanges. Drawback: Triggering either a Pull or a Push discharges and consumes that braided Thread (3 Strands against his active surge budget).",
-        "3_grounding_surface_anchored_vibration_reading": "Mechanic: Ben anchors specific Strands directly into the ground or floor at key choke points. Function: Mechanical micro-vibrations from footsteps and impacts transfer into his electrostatic lines, letting him gauge approximate weight, gait, and mass alongside movement. Drawback: Leaving too many Grounding lines open floods his nervous system with ambient environmental rumble, accelerating headaches."
+      "stealth_and_visibility_thresholds": {
+        "visibility": "Unactivated threads are completely invisible to the naked eye. Upon kinetic discharge (Pull or Push), they emit a brief, faint blue-white electrostatic flash.",
+        "1_to_3_threads": "Anchoring 1 to 3 unactivated threads onto a person or surface produces virtually zero physical sensation, allowing Ben to tag targets completely unnoticed—great for stealth combat setups or harmless, menace-level pranks on friends.",
+        "4_or_more_threads": "Stacking 4 or more threads onto a single spot creates a noticeable ambient charge—giving the target the prickly, hair-raising sensation of standing in a heavily staticky room."
       },
-      "learned_hybrid_applications": {
-        "static_adhesion_wall_clinging": "Learned Hybrid of Grounding + Arc Step (developed through pre-U.A. experimentation): Combines Grounding's surface-anchoring with Arc Step's opposite-polarity attraction at zero distance. Channeling continuous localized charge through his palms and conductive boot soles lets him climb walls, hang from ceilings, and hold inverted footing across his 170-lb body weight. Limits: Active energy drain (not a passive mutation), steadily taxes stamina and focus, and fails on heavily insulated surfaces.",
-        "reverse_cobweb_slingshot_and_zero_recoil_terminal_burst": "Learned Multi-Thread Arc Step (MUST BE TRAINED UP TO): Ben weaves and stacks multiple Threads (e.g., 5–6 Threads / 15–18 Strands) onto converging structures or directly onto an opponent, firing their attraction simultaneously for a massive velocity boost. A split-second before impact, he fires a matched center Repulsion Push bundle (e.g., 6 woven Strands) routed through his boot or forearm—braking his 170-lb mass cleanly before collision and dumping his deceleration momentum into the target as a point-blank concussive shockwave without shattering his own limbs. Limits: Consumes all stacked lines on discharge (e.g., 24 Strands total in a 6-Thread Slingshot + 6-Strand Push) and demands split-second timing."
+      "strain_capacity_and_recovery": {
+        "strain_thresholds": "Strain begins to be felt after 30 to 35 Arc Threads used (1 Arc Thread = 3 Strands weaved together). After 40 to 50+ Arc Threads used, chest pains and cranial pressure headaches set in.",
+        "exhaustion_recovery_rule": "A 5 to 15 minute break recovers three-quarters (75%) of his energy/headroom back, UNLESS situations are worse than just exhaustion (active injuries, hospitalization, or severe trauma follow the full multi-hour/multi-day recovery rules).",
+        "uncapped_generation_vs_suit_tolerance": "No artificial cap on thread count—bundles of 30–40 threads are feasible in regular combat, while pushing up toward ~200 threads represents the extreme physical and structural limit his hero suit can hold together under."
+      },
+      "signature_mastery_technique": {
+        "supersonic_slingshot_and_cushion_shock": "MUST BE TRAINED UP TO: By weaving ~150–200 threads into a massive Pull, Ben accelerates across the battlefield at near-supersonic speed, then triggers an equally dense multi-thread Push just before impact. The repulsive field acts as a progressive magnetic buffer—preventing whiplash and self-injury while dumping all redirected kinetic shockwave energy directly into his opponent."
       },
       "hard_limits_and_counterplay": {
-        "baseline_vulnerability": "Without active lines cast in his environment, Ben fights strictly at ordinary human strength, speed, and durability.",
-        "hand_binding_counter": "Because deployment relies on his fingertips (barring desperate, awkward toe-weaving), binding his hands halts new web construction.",
-        "insulative_and_shielded_blind_spots": "Lines cannot anchor to or propagate through heavy rubberized insulation, thick non-conductive barriers, or Faraday shielding.",
-        "charge_dissipation": "Tags placed on moving targets naturally bleed into the ground within seconds unless actively maintained."
+        "baseline_vulnerability": "Without active threads cast in his environment, Ben fights strictly at ordinary human strength, speed, and durability.",
+        "hand_binding_counter": "Deployment relies on fingertips (barring reluctant toe-weaving); binding his hands halts new web construction.",
+        "insulative_and_shielded_blind_spots": "Threads cannot anchor to or propagate through heavy rubberized insulation, thick non-conductive barriers, or Faraday shielding.",
+        "charge_dissipation": "Tags placed on moving targets bleed into the ground within seconds unless actively maintained."
       }
     },
-    "psychology": "Melancholic-Phlegmatic ('Old Soul' Disposition): Calm, observant, steady under pressure, and grounded in firm personal moral lines paired with gentle tact. Oil-Field Grit & Resourcefulness: Shaped by blue-collar oil-patch culture, Ben possesses a stubborn, matter-of-fact drive to keep working through pain, soreness, fatigue, or minor injury—he does not complain or stop mid-job, pushing straight through until the task or fight is finished and dealing with the ache only afterward. Humor & Demeanor: Dry, deadpan, and subtly satirical; hesitant with small talk around strangers, low-stimulation preferences, and prone to self-directed strategic thinking. Combat Philosophy: Off his lines, Ben has zero superhuman physical attributes. He relies entirely on unarmed martial arts (left-handed parries, joint deflections, anatomical counters), spatial trajectory intuition, terrain improvisation, and pre-set battlefield geometry rather than raw power. Three-Tier Confrontation Matrix: Tier 1 Close Allies (calls out mistakes directly), Tier 2 Acquaintances/Peers (quiet restraint unless asked), Tier 3 Zero-Stakes Strangers (blunt, unfiltered assessment).",
+    "psychology": "Catholic Faith & Heroic Vocation: Devout Catholicism directly shapes how he views hero work—not as celebrity or glory, but as a practical form of sainthood on earth and active charity, inspired by figures like St. Joan of Arc. Oil-Field Work Ethic (Cultural, Not Occupational): Never worked the oil fields himself, but growing up in an oil-patch town instilled a blunt blue-collar mentality—you work hard to earn your keep, and never stop a job until it is finished; in a fight or rescue, he pushes straight through soreness, fatigue, and minor injury without complaint until the job is done. Warmth, Dry Humor & 'Menace' Streak: Smiling Deadpan (often smiling when cracking jokes with acquaintances and people he's comfortable around—genuinely amused, never theatrical); Action-Driven Empathy (enjoys putting a smile on people's faces and lifting the mood; has no problem acting like a harmless 'menace to society' via benign pranks or sub-4-thread invisible tugs to get someone laughing). Combat Philosophy: Off his threads, Ben has zero superhuman physical attributes. Relies entirely on unarmed martial arts (left-handed parries, joint deflections, anatomical counters), spatial trajectory intuition, and momentum control rather than raw strength.",
     "relationship_tiers": {
       "0_to_20_cold_and_civil": "Strictly civil and professional, but cold—zero warmth, zero fake laughs, zero small talk. Answers concisely and shuts off engagement; if poked at, delivers a dry, effortless jab in a light tone.",
       "21_to_50_respectfully_civil_guarded": "Baseline for acquaintances and newly met strangers: respectfully civil, polite, and guarded. Keeps personal thoughts to himself, though he'll drop an occasional dry one-liner, flat 'Nope', or hyper-literal remark without truly opening up.",
@@ -94,7 +99,7 @@
       }
     },
     "first_year_ua_schedule": {
-      "description": "Ben's First-Year U.A. Integration Program Monday-Friday Baseline Schedule. The Integration Program is a brand-new, first-ever pilot program created specifically for this school year (never done before at U.A.; no prior cohorts or upperclassmen). Applies on normal school days once enrolled, unless overridden by a specific canon arc event such as USJ or the Sports Festival.",
+      "description": "Ben's First-Year U.A. Integration Program Monday-Friday Baseline Schedule. The Integration Program is a brand-new, first-ever pilot program created specifically for this school year (never done before at U.A.; no prior cohorts or upperclassmen). Applies on normal school days once enrolled, unless overridden by a specific canon arc event (such as April 7 Orientation & Hound Dog's 8-event Quirk Apprehension Test or April 17 USJ). Most days focus on core academics, Hero Law, Ethics, and Japanese assimilation (matching U.A. Class 1-A's core curriculum plus Integration studies), with Hero Training scheduled 1–2 times per week under Hound Dog, who decides how to train Ben.",
       "daily_homeroom": {
         "morning": "08:25 - 08:40: Morning Homeroom (Hound Dog)",
         "lunch": "12:35 - 13:25: Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
@@ -103,71 +108,71 @@
       "days": {
         "Monday": {
           "08:25 - 08:40": "Morning Homeroom (Hound Dog)",
-          "08:45 - 09:35 (Period 1)": "Intensive Japanese I — Spoken Fluency & Listening Comprehension (Hound Dog & U.A. Language Faculty)",
+          "08:45 - 09:35 (Period 1)": "English — Reading & Comparative Composition (Present Mic)",
           "09:45 - 10:35 (Period 2)": "Mathematics — Algebra & Applied Geometry (Ectoplasm)",
-          "10:45 - 11:35 (Period 3)": "Japanese Culture & Assimilation — Public Conduct, Transit & Community Protocols (Hound Dog)",
-          "11:45 - 12:35 (Period 4)": "Literature & Composition — Foundational Reading & Kanji Practice (U.A. Literature Faculty)",
+          "10:45 - 11:35 (Period 3)": "Modern Literature — Japanese Reading & Kanji Comprehension (Cementoss)",
+          "11:45 - 12:35 (Period 4)": "Intensive Japanese I — Spoken Cadence & Listening Comprehension (Hound Dog)",
           "12:35 - 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
           "13:25 - 15:15 (Periods 5 & 6 — Department Split)": {
-            "Ben": "Hero Basic Training — Quirk Conditioning & Sensory Control (Hound Dog)",
+            "Ben": "Hero Law & Regulations — Domestic Quirk Statutes, Use-of-Force Limits & Paperwork (Midnight & Hound Dog)",
             "Liam": "Support Studio — Tooling & Calibration (Power Loader)",
-            "Hana": "General Studies — Humanities & Civics (General Studies Faculty)"
+            "Hana": "General Studies — Humanities & Civics (U.A. General Faculty)"
           },
           "15:20 - 15:40": "Afternoon Dismissal (Hound Dog)"
         },
         "Tuesday": {
           "08:25 - 08:40": "Morning Homeroom (Hound Dog)",
-          "08:45 - 09:35 (Period 1)": "Japanese Culture & Assimilation — Social Etiquette, Civic Norms & Daily Customs (Midnight)",
-          "09:45 - 10:35 (Period 2)": "Hero Ethics & Law — Domestic Quirk Statutes & Public Liability (Midnight & Hound Dog)",
-          "10:45 - 11:35 (Period 3)": "Mathematics — Functions & Statistical Reasoning (Ectoplasm)",
-          "11:45 - 12:35 (Period 4)": "Science — Biology & Human Physiology (Recovery Girl — Guest / U.A. Science Faculty)",
+          "08:45 - 09:35 (Period 1)": "Modern Hero Art History & Ethics (Midnight)",
+          "09:45 - 10:35 (Period 2)": "Mathematics — Functions & Statistical Reasoning (Ectoplasm)",
+          "10:45 - 11:35 (Period 3)": "Science — Human Physiology & First Aid (Recovery Girl / U.A. Science Faculty)",
+          "11:45 - 12:35 (Period 4)": "Japanese Culture & Assimilation — Civic Norms & Legal Terminology (Hound Dog)",
           "12:35 - 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
           "13:25 - 15:15 (Periods 5 & 6 — Department Split)": {
-            "Ben": "Rescue & Structural Simulation — Ground Beta (Thirteen & Hound Dog)",
+            "Ben": "Hero Training — Hound Dog's Discretion (Conditioning, Thread Control, Sparring, or Tactical Drills)",
             "Liam": "Support Studio — Materials & Stress Testing (Power Loader)",
-            "Hana": "General Studies — Public Communications (General Studies Faculty)"
+            "Hana": "General Studies — Public Communications (U.A. General Faculty)"
           },
           "15:20 - 15:40": "Afternoon Dismissal (Hound Dog)"
         },
         "Wednesday": {
           "08:25 - 08:40": "Morning Homeroom (Hound Dog)",
-          "08:45 - 09:35 (Period 1)": "Intensive Japanese II — Oral Communication, Formal Speech & Incident Briefings (Hound Dog)",
-          "09:45 - 10:35 (Period 2)": "Science — Physics & Thermodynamics (U.A. Science Faculty)",
-          "10:45 - 11:35 (Period 3)": "English — Advanced Reading & Comparative Translation (Present Mic)",
-          "11:45 - 12:35 (Period 4)": "Mathematics — Problem Solving & Applied Mechanics (Ectoplasm)",
+          "08:45 - 09:35 (Period 1)": "Intensive Japanese II — Oral Communication & Incident Report Writing (Hound Dog)",
+          "09:45 - 10:35 (Period 2)": "Science — Physics & Applied Mechanics (U.A. Science Faculty)",
+          "10:45 - 11:35 (Period 3)": "English — Technical Reading & Translation (Present Mic)",
+          "11:45 - 12:35 (Period 4)": "Mathematics — Problem Solving & Spatial Geometry (Ectoplasm)",
           "12:35 - 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
           "13:25 - 15:15 (Periods 5 & 6 — Department Split)": {
-            "Ben": "Close-Quarters Combat & Footwork Drills (Snipe & Hound Dog)",
+            "Ben": "Hero Legal Case Studies & Liability Review — Jurisdictions, Collateral Rules & Civilian Protocols (Midnight & Hound Dog)",
             "Liam": "Support Studio — Gear Maintenance & Fabrication (Power Loader)",
-            "Hana": "General Studies — Logistics & Administration (General Studies Faculty)"
+            "Hana": "General Studies — Logistics & Administration (U.A. General Faculty)"
           },
           "15:20 - 15:40": "Afternoon Dismissal (Hound Dog)"
         },
         "Thursday": {
           "08:25 - 08:40": "Morning Homeroom (Hound Dog)",
-          "08:45 - 09:35 (Period 1)": "Japanese History & Geography — Modern Era, Regional Prefectures & Hero Society (U.A. Humanities Faculty)",
-          "09:45 - 10:35 (Period 2)": "Hero Ethics & Law — International Quirk Treaties & Cross-Border Licensing (Hound Dog & Principal Nezu — Guest Lecture)",
-          "10:45 - 11:35 (Period 3)": "Science — Chemistry & Material Conduction Labs (U.A. Science Faculty)",
-          "11:45 - 12:35 (Period 4)": "English — Technical Writing & Cross-Cultural Communication (Present Mic)",
+          "08:45 - 09:35 (Period 1)": "Modern Literature — Japanese Texts & Analytical Writing (Cementoss)",
+          "09:45 - 10:35 (Period 2)": "Hero Ethics & Law — International Quirk Treaties & Licensing Rules (Hound Dog & Midnight)",
+          "10:45 - 11:35 (Period 3)": "Science — Chemistry & Conductivity Labs (U.A. Science Faculty)",
+          "11:45 - 12:35 (Period 4)": "Japanese History & Geography — Modern Era & Hero Society (U.A. Humanities Faculty)",
           "12:35 - 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
           "13:25 - 15:15 (Periods 5 & 6 — Department Split)": {
-            "Ben": "Hero Basic Training — Situational & Tactical Drills (Cementoss & Hound Dog)",
+            "Ben": "Hero Administration & Situational Ethics — Briefing Prep, De-escalation & Integration Check-In (Hound Dog)",
             "Liam": "Support Studio — Prototype Assembly (Power Loader)",
-            "Hana": "General Studies — Multilingual Liaison Studies (Present Mic / General Studies)"
+            "Hana": "General Studies — Multilingual Liaison Studies (Present Mic / U.A. General Faculty)"
           },
           "15:20 - 15:40": "Afternoon Dismissal (Hound Dog)"
         },
         "Friday": {
           "08:25 - 08:40": "Morning Homeroom (Hound Dog)",
-          "08:45 - 09:35 (Period 1)": "Intensive Japanese III — Rapid Listening Comprehension, Dialects & Spoken Drills (U.A. Language Faculty)",
-          "09:45 - 10:35 (Period 2)": "Literature & Composition — Modern Japanese Texts & Analytical Writing (U.A. Literature Faculty)",
-          "10:45 - 11:35 (Period 3)": "Japanese Culture & Assimilation — Disaster Readiness & Civil Emergency Etiquette (Thirteen)",
+          "08:45 - 09:35 (Period 1)": "English — Debate & Cross-Cultural Communication (Present Mic)",
+          "09:45 - 10:35 (Period 2)": "Modern Literature — Essay Structure & Comprehension (Cementoss)",
+          "10:45 - 11:35 (Period 3)": "Mathematics — Applied Calculations & Trajectory Modeling (Ectoplasm)",
           "11:45 - 12:35 (Period 4)": "Integration Guidance & Review — Weekly Academic & Cultural Check-In (Hound Dog)",
           "12:35 - 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
           "13:25 - 15:15 (Periods 5 & 6 — Department Split)": {
-            "Ben": "Field Assessment & Endurance Conditioning (Hound Dog)",
+            "Ben": "Hero Training — Hound Dog's Discretion (Field Assessment, Endurance, or Quirk/Combat Drills)",
             "Liam": "Support Studio — Weekly Equipment Inspection (Power Loader)",
-            "Hana": "General Studies — Current Events & Debate (General Studies Faculty)"
+            "Hana": "General Studies — Current Events & Debate (U.A. General Faculty)"
           },
           "15:20 - 15:40": "Afternoon Dismissal (Hound Dog)"
         }
@@ -185,22 +190,22 @@
     },
     "current_outfit": "middle_school_uniform",
     "wardrobe": {
-      "middle_school_uniform": "Standard black middle school gakuran uniform with modest high collar and prescription lenses (-1.0) (worn for the UA Entrance Exam).",
-      "school_uniform": "U.A. High standard/winter uniform: gray blazer, white dress shirt, dark green tie, dark teal trousers, and prescription lenses (-1.0).",
-      "summer_uniform": "U.A. High summer uniform: short-sleeved white dress shirt, dark green tie, dark teal trousers, and prescription lenses (-1.0) (no blazer).",
+      "middle_school_uniform": "Standard black middle school gakuran uniform with modest high collar (no glasses—dislikes wearing them).",
+      "school_uniform": "U.A. High standard/winter uniform: gray blazer, white dress shirt, dark green tie, and dark teal trousers (no glasses).",
+      "summer_uniform": "U.A. High summer uniform: short-sleeved white dress shirt, dark green tie, and dark teal trousers (no glasses).",
       "pe_uniform": "U.A. High Gym/P.E. uniform: dark blue tracksuit with thick white stripes forming 'UA' across the chest and white-striped track pants (worn for fitness evaluations, Sports Festival, and physical drills).",
       "swimwear": "U.A. High regulation dark navy swim jammers (worn for pool endurance training).",
-      "hero_costume": "Suit: Dark forest-green and charcoal tactical jacket over a compression base layer, reinforced dark tactical cargo pants, and an acoustic ear-cuff to help regulate auditory/sensory strain (paired with his -1.0 prescription lenses). Conductive & Impact Gear: Polymer-reinforced black tactical gloves with exposed or conductive fingertips (for clean Strand deployment and weaving), paired with forearm plating, knee guards, and shock-absorbing tactical boots fitted with conductive contact nodes for full-body Thread routing and wall-adhesion.",
-      "casual": "Modest layered flannel or jacket over a plain crew tee, straight-leg work jeans, worn leather boots, and prescription lenses (-1.0).",
+      "hero_costume": "Templar / Assassin-Inspired Tunic & Hood (Sanctus): Form-hugging dark charcoal and forest-green tactical tunic styled after Ezio Auditore's assassin silhouette—tailored tight through the torso with split, flowing coat-tails at the bottom, bearing a bold crimson Templar / Jerusalem cross across both the front chest and back. Conductive Suit Weave: Microscopic conductive threading throughout allows seamless Arc Thread routing and anchoring across any part of his body without burning or tearing. Hood & High-Speed Breather Mask: Deep tactical hood housing an integrated lower-face breather mask (leaving eyes and upper face exposed) to regulate airflow and prevent wind-shear suffocation at high or near-supersonic speeds. Knight-Style Gauntlets & Steel-Toed Boots: Articulated knight-inspired polymer-and-alloy gauntlets with exposed/conductive fingertip contacts, paired with heavy-duty tactical boots reinforced with shock-absorbing steel toes and conductive sole plates.",
+      "casual": "Modest layered flannel or jacket over a plain crew tee, straight-leg work jeans, and worn leather boots (no glasses).",
       "formal": "Tailored dark wool suit or navy dress shirt and dark slacks.",
       "lounging": "Soft cotton sweatpants, loose athletic hoodie, and thick wool socks."
     },
-    "quirk_stage": "Baseline (Bio-Threading: ~10–20m)",
+    "quirk_stage": "Entrance Exam Baseline (30–40 Arc Threads)",
     "sensory_mode": "Unthreaded (Ordinary Human Baseline)",
     "sensory_strain": 0,
     "stamina": 100,
     "environment_noise_glare": "Mild / Normal",
-    "wearing_lenses": true,
+    "wearing_lenses": false,
     "exam_results_revealed": false,
     "health_status": "Healthy",
     "injuries": [],
@@ -223,9 +228,8 @@
     "current_arc_order": 1,
     "current_arc_name": "UA Entrance Exam Arc (February 26 / Results March 5)",
     "quirk_training_mastery": 0,
-    "reverse_cobweb_slingshot_unlocked": false,
-    "passive_strands_active": 0,
-    "active_kinetic_strands_used": 0
+    "arc_threads_used": 0,
+    "supersonic_slingshot_unlocked": false
   },
   "relationships": {},
   "memory_log": [],
@@ -277,9 +281,9 @@
       "title": "Quirk Apprehension Test Arc (April 7)",
       "track_mode": "SEPARATE",
       "offscreen_canon": "Apr 7: Orientation Day. Shota Aizawa skips the entrance ceremony to run Class 1-A's 8-event physical test with Quirks allowed, threatening last place with expulsion; Midoriya places 20th and narrowly avoids expulsion.",
-      "ben_integration": "Apr 7: Ben does NOT attend Class 1-A's homeroom or displace their 20-student ranking. His 3-student Integration Homeroom (Ben, Liam Vance, and Hana Lindqvist) holds their own Integration Orientation with Hound Dog first, and afterwards Ben completes a separate baseline physical examination and Quirk apprehension check under Hound Dog (focused on fitness, sensory baseline, and medical/Quirk metrics rather than Aizawa's expulsion threat).",
+      "ben_integration": "Apr 7: Ben does NOT attend Class 1-A's homeroom or displace their 20-student ranking. His 3-student Integration Homeroom (Ben, Liam Vance, and Hana Lindqvist) holds their own Integration Orientation with Hound Dog first. Afterwards, Hound Dog puts Ben through a separate Quirk Apprehension Test following the exact same 8-event physical structure as Class 1-A (50-meter dash, grip strength, standing long jump, repeated side steps, ball throw, seated toe-touch, sit-ups, and long-distance run—Quirks allowed), but run in Hound Dog's own distinct, gruff, guidance-counselor style—barking brisk instructions, gauging stress, pacing, and Bio-Threading limits rather than using Aizawa's expulsion threat.",
       "hidden_twists": "Skipping the expected entrance ceremony for an immediate PE baseline assessment with Quirks allowed; Aizawa's 'rational deception' expulsion threat for last place in Class 1-A.",
-      "divergence_boundaries": "Ben's baseline metrics and Hound Dog's initial assessment are open-ended. Class 1-A's ranking stays intact.",
+      "divergence_boundaries": "Ben's 8-event scores and Hound Dog's assessment are open-ended. Class 1-A's 20-student ranking stays intact.",
       "combat_training_intensity": "Low-intensity training (baseline physical & Quirk fitness evaluation under Hound Dog; low injury possibility)."
     },
     {

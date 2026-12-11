@@ -117,7 +117,7 @@ ARC_SYSTEM_PROFILES = {
     "quirk_apprehension": {
         "key": "quirk_apprehension",
         "canon_anchors": "Apr 7 Integration Orientation first, then Hound Dog runs Ben through the same 8-event Quirk Apprehension Test structure as Class 1-A (50m dash, grip strength, standing long jump, repeated side steps, ball throw, seated toe-touch, sit-ups, long-distance run—Quirks allowed), run in Hound Dog's own distinct gruff, counseling/guidance-oriented style (no expulsion threat; while Class 1-A does Aizawa's test separately).",
-        "improv_rules": "Allow clever Bio-Threading applications (Webbing, Arc Step, Grounding, Static Adhesion) across the 8 events (dash, ball throw, jump, grip); Hound Dog's impression shifts with effort, pacing, and restraint.",
+        "improv_rules": "Allow clever Arc Threads applications (Pull, Push, Wall-Clinging, 1/3 body-weight scaling) across the 8 events (dash, ball throw, jump, grip); Hound Dog's impression shifts with effort, pacing, and restraint.",
         "default_data": {"test_scores": [], "quirk_creativity_bonus": 0, "instructor_impression": 0},
     },
     "battle_trial": {
@@ -233,9 +233,9 @@ ENROLLMENT_STATUSES = [
 
 SENSORY_MODE_OPTIONS = [
     "Unthreaded (Ordinary Human Baseline)",
-    "Webbing (Spatial Tripwire Lattice)",
-    "Grounding (Surface Vibration Anchors)",
-    "Active Multi-Thread (Webbing + Grounding + Arc Step)"
+    "Stealth Tagging (1–3 Arc Threads — Unnoticed)",
+    "Active Arc Steps (Pull / Push / Wall-Clinging)",
+    "High-Bundle Output (30+ Arc Threads)"
 ]
 
 SENSORY_ENVIRONMENT_OPTIONS = [
@@ -275,7 +275,9 @@ DEFAULT_FIRST_YEAR_UA_SCHEDULE = {
         "Ben's First-Year U.A. Integration Program Monday-Friday Baseline Schedule. "
         "The Integration Program is a brand-new, first-ever pilot program created specifically for this school year "
         "(never done before at U.A.; no prior cohorts or upperclassmen). Applies on normal school days once enrolled, "
-        "unless overridden by a specific canon arc event such as USJ or the Sports Festival."
+        "unless overridden by a specific canon arc event (such as April 7 Orientation & Hound Dog's 8-event Quirk Apprehension Test or April 17 USJ). "
+        "Most days focus on core academics, Hero Law, Ethics, and Japanese assimilation (matching U.A. Class 1-A's core curriculum plus Integration studies), "
+        "with Hero Training scheduled 1–2 times per week under Hound Dog, who decides how to train Ben."
     ),
     "daily_homeroom": {
         "morning": "08:25 - 08:40: Morning Homeroom (Hound Dog)",
@@ -285,71 +287,71 @@ DEFAULT_FIRST_YEAR_UA_SCHEDULE = {
     "days": {
         "Monday": {
             "08:25 - 08:40": "Morning Homeroom (Hound Dog)",
-            "08:45 - 09:35 (Period 1)": "Intensive Japanese I — Spoken Fluency & Listening Comprehension (Hound Dog & U.A. Language Faculty)",
+            "08:45 - 09:35 (Period 1)": "English — Reading & Comparative Composition (Present Mic)",
             "09:45 - 10:35 (Period 2)": "Mathematics — Algebra & Applied Geometry (Ectoplasm)",
-            "10:45 - 11:35 (Period 3)": "Japanese Culture & Assimilation — Public Conduct, Transit & Community Protocols (Hound Dog)",
-            "11:45 - 12:35 (Period 4)": "Literature & Composition — Foundational Reading & Kanji Practice (U.A. Literature Faculty)",
+            "10:45 - 11:35 (Period 3)": "Modern Literature — Japanese Reading & Kanji Comprehension (Cementoss)",
+            "11:45 - 12:35 (Period 4)": "Intensive Japanese I — Spoken Cadence & Listening Comprehension (Hound Dog)",
             "12:35 - 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
             "13:25 - 15:15 (Periods 5 & 6 — Department Split)": {
-                "Ben": "Hero Basic Training — Quirk Conditioning & Sensory Control (Hound Dog)",
+                "Ben": "Hero Law & Regulations — Domestic Quirk Statutes, Use-of-Force Limits & Paperwork (Midnight & Hound Dog)",
                 "Liam": "Support Studio — Tooling & Calibration (Power Loader)",
-                "Hana": "General Studies — Humanities & Civics (General Studies Faculty)"
+                "Hana": "General Studies — Humanities & Civics (U.A. General Faculty)"
             },
             "15:20 - 15:40": "Afternoon Dismissal (Hound Dog)"
         },
         "Tuesday": {
             "08:25 - 08:40": "Morning Homeroom (Hound Dog)",
-            "08:45 - 09:35 (Period 1)": "Japanese Culture & Assimilation — Social Etiquette, Civic Norms & Daily Customs (Midnight)",
-            "09:45 - 10:35 (Period 2)": "Hero Ethics & Law — Domestic Quirk Statutes & Public Liability (Midnight & Hound Dog)",
-            "10:45 - 11:35 (Period 3)": "Mathematics — Functions & Statistical Reasoning (Ectoplasm)",
-            "11:45 - 12:35 (Period 4)": "Science — Biology & Human Physiology (Recovery Girl — Guest / U.A. Science Faculty)",
+            "08:45 - 09:35 (Period 1)": "Modern Hero Art History & Ethics (Midnight)",
+            "09:45 - 10:35 (Period 2)": "Mathematics — Functions & Statistical Reasoning (Ectoplasm)",
+            "10:45 - 11:35 (Period 3)": "Science — Human Physiology & First Aid (Recovery Girl / U.A. Science Faculty)",
+            "11:45 - 12:35 (Period 4)": "Japanese Culture & Assimilation — Civic Norms & Legal Terminology (Hound Dog)",
             "12:35 - 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
             "13:25 - 15:15 (Periods 5 & 6 — Department Split)": {
-                "Ben": "Rescue & Structural Simulation — Ground Beta (Thirteen & Hound Dog)",
+                "Ben": "Hero Training — Hound Dog's Discretion (Conditioning, Thread Control, Sparring, or Tactical Drills)",
                 "Liam": "Support Studio — Materials & Stress Testing (Power Loader)",
-                "Hana": "General Studies — Public Communications (General Studies Faculty)"
+                "Hana": "General Studies — Public Communications (U.A. General Faculty)"
             },
             "15:20 - 15:40": "Afternoon Dismissal (Hound Dog)"
         },
         "Wednesday": {
             "08:25 - 08:40": "Morning Homeroom (Hound Dog)",
-            "08:45 - 09:35 (Period 1)": "Intensive Japanese II — Oral Communication, Formal Speech & Incident Briefings (Hound Dog)",
-            "09:45 - 10:35 (Period 2)": "Science — Physics & Thermodynamics (U.A. Science Faculty)",
-            "10:45 - 11:35 (Period 3)": "English — Advanced Reading & Comparative Translation (Present Mic)",
-            "11:45 - 12:35 (Period 4)": "Mathematics — Problem Solving & Applied Mechanics (Ectoplasm)",
+            "08:45 - 09:35 (Period 1)": "Intensive Japanese II — Oral Communication & Incident Report Writing (Hound Dog)",
+            "09:45 - 10:35 (Period 2)": "Science — Physics & Applied Mechanics (U.A. Science Faculty)",
+            "10:45 - 11:35 (Period 3)": "English — Technical Reading & Translation (Present Mic)",
+            "11:45 - 12:35 (Period 4)": "Mathematics — Problem Solving & Spatial Geometry (Ectoplasm)",
             "12:35 - 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
             "13:25 - 15:15 (Periods 5 & 6 — Department Split)": {
-                "Ben": "Close-Quarters Combat & Footwork Drills (Snipe & Hound Dog)",
+                "Ben": "Hero Legal Case Studies & Liability Review — Jurisdictions, Collateral Rules & Civilian Protocols (Midnight & Hound Dog)",
                 "Liam": "Support Studio — Gear Maintenance & Fabrication (Power Loader)",
-                "Hana": "General Studies — Logistics & Administration (General Studies Faculty)"
+                "Hana": "General Studies — Logistics & Administration (U.A. General Faculty)"
             },
             "15:20 - 15:40": "Afternoon Dismissal (Hound Dog)"
         },
         "Thursday": {
             "08:25 - 08:40": "Morning Homeroom (Hound Dog)",
-            "08:45 - 09:35 (Period 1)": "Japanese History & Geography — Modern Era, Regional Prefectures & Hero Society (U.A. Humanities Faculty)",
-            "09:45 - 10:35 (Period 2)": "Hero Ethics & Law — International Quirk Treaties & Cross-Border Licensing (Hound Dog & Principal Nezu — Guest Lecture)",
-            "10:45 - 11:35 (Period 3)": "Science — Chemistry & Material Conduction Labs (U.A. Science Faculty)",
-            "11:45 - 12:35 (Period 4)": "English — Technical Writing & Cross-Cultural Communication (Present Mic)",
+            "08:45 - 09:35 (Period 1)": "Modern Literature — Japanese Texts & Analytical Writing (Cementoss)",
+            "09:45 - 10:35 (Period 2)": "Hero Ethics & Law — International Quirk Treaties & Licensing Rules (Hound Dog & Midnight)",
+            "10:45 - 11:35 (Period 3)": "Science — Chemistry & Conductivity Labs (U.A. Science Faculty)",
+            "11:45 - 12:35 (Period 4)": "Japanese History & Geography — Modern Era & Hero Society (U.A. Humanities Faculty)",
             "12:35 - 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
             "13:25 - 15:15 (Periods 5 & 6 — Department Split)": {
-                "Ben": "Hero Basic Training — Situational & Tactical Drills (Cementoss & Hound Dog)",
+                "Ben": "Hero Administration & Situational Ethics — Briefing Prep, De-escalation & Integration Check-In (Hound Dog)",
                 "Liam": "Support Studio — Prototype Assembly (Power Loader)",
-                "Hana": "General Studies — Multilingual Liaison Studies (Present Mic / General Studies)"
+                "Hana": "General Studies — Multilingual Liaison Studies (Present Mic / U.A. General Faculty)"
             },
             "15:20 - 15:40": "Afternoon Dismissal (Hound Dog)"
         },
         "Friday": {
             "08:25 - 08:40": "Morning Homeroom (Hound Dog)",
-            "08:45 - 09:35 (Period 1)": "Intensive Japanese III — Rapid Listening Comprehension, Dialects & Spoken Drills (U.A. Language Faculty)",
-            "09:45 - 10:35 (Period 2)": "Literature & Composition — Modern Japanese Texts & Analytical Writing (U.A. Literature Faculty)",
-            "10:45 - 11:35 (Period 3)": "Japanese Culture & Assimilation — Disaster Readiness & Civil Emergency Etiquette (Thirteen)",
+            "08:45 - 09:35 (Period 1)": "English — Debate & Cross-Cultural Communication (Present Mic)",
+            "09:45 - 10:35 (Period 2)": "Modern Literature — Essay Structure & Comprehension (Cementoss)",
+            "10:45 - 11:35 (Period 3)": "Mathematics — Applied Calculations & Trajectory Modeling (Ectoplasm)",
             "11:45 - 12:35 (Period 4)": "Integration Guidance & Review — Weekly Academic & Cultural Check-In (Hound Dog)",
             "12:35 - 13:25": "Lunch Break (Lunch Rush Cafeteria — Lunch Rush)",
             "13:25 - 15:15 (Periods 5 & 6 — Department Split)": {
-                "Ben": "Field Assessment & Endurance Conditioning (Hound Dog)",
+                "Ben": "Hero Training — Hound Dog's Discretion (Field Assessment, Endurance, or Quirk/Combat Drills)",
                 "Liam": "Support Studio — Weekly Equipment Inspection (Power Loader)",
-                "Hana": "General Studies — Current Events & Debate (General Studies Faculty)"
+                "Hana": "General Studies — Current Events & Debate (U.A. General Faculty)"
             },
             "15:20 - 15:40": "Afternoon Dismissal (Hound Dog)"
         }
@@ -1090,24 +1092,26 @@ def _ensure_state_defaults(state):
     p.setdefault("planned_hero_alias", "Sanctus")
     p.setdefault("middle_school", "Aldera Junior High (transferred for 3rd year; separate class from Bakugo and Midoriya)")
     p.setdefault("first_year_ua_schedule", copy.deepcopy(DEFAULT_FIRST_YEAR_UA_SCHEDULE))
-    p["quirk"] = "BIO-THREADING — Emitter"
+    p["quirk"] = "ARC THREADS — Emitter"
     p.pop("quirk_awakened", None)
     p.pop("awakening_chance", None)
-    if "Bio-Web" in str(p.get("quirk_stage", "")) or "Bio-Field" in str(p.get("quirk_stage", "")) or "Awakened" in str(p.get("quirk_stage", "")):
-        p["quirk_stage"] = "Baseline (Bio-Threading: ~10–20m)"
-    p.setdefault("quirk_stage", "Baseline (Bio-Threading: ~10–20m)")
+    p.pop("passive_strands_active", None)
+    p.pop("active_kinetic_strands_used", None)
+    old_slingshot = bool(p.pop("reverse_cobweb_slingshot_unlocked", False))
+    if "Bio-" in str(p.get("quirk_stage", "")) or "Awakened" in str(p.get("quirk_stage", "")):
+        p["quirk_stage"] = "Entrance Exam Baseline (30–40 Arc Threads)"
+    p.setdefault("quirk_stage", "Entrance Exam Baseline (30–40 Arc Threads)")
     if p.get("sensory_mode") not in SENSORY_MODE_OPTIONS:
         p["sensory_mode"] = SENSORY_MODE_OPTIONS[0]
     p.setdefault("sensory_mode", SENSORY_MODE_OPTIONS[0])
     p.setdefault("sensory_strain", 0)
     p.setdefault("stamina", 100)
     p.setdefault("environment_noise_glare", SENSORY_ENVIRONMENT_OPTIONS[1])
-    p.setdefault("wearing_lenses", True)
+    p.setdefault("wearing_lenses", False)
     p["name"] = "Benjamin \"Ben\" Isaiah Hanson"
     p["quirk_training_mastery"] = max(0, min(100, int(p.get("quirk_training_mastery", 0))))
-    p["reverse_cobweb_slingshot_unlocked"] = bool(p.get("reverse_cobweb_slingshot_unlocked", False))
-    p["passive_strands_active"] = max(0, int(p.get("passive_strands_active", 0)))
-    p["active_kinetic_strands_used"] = max(0, int(p.get("active_kinetic_strands_used", 0)))
+    p["supersonic_slingshot_unlocked"] = bool(p.get("supersonic_slingshot_unlocked", old_slingshot))
+    p["arc_threads_used"] = max(0, int(p.get("arc_threads_used", 0)))
     p.setdefault("exam_results_revealed", False)
     p.setdefault("scene_location", "U.A. High — Main Gate (Written Exam Check-In)")
     p.setdefault("health_status", "Healthy")
@@ -1170,17 +1174,16 @@ def load_template():
     p["age"] = 15
     p["hero_alias"] = "Undecided (chosen alongside Class 1-A during the Hero Name Presentation following the U.A. Sports Festival)"
     p["planned_hero_alias"] = "Sanctus"
-    p["quirk"] = "BIO-THREADING — Emitter"
-    p["quirk_stage"] = "Baseline (Bio-Threading: ~10–20m)"
+    p["quirk"] = "ARC THREADS — Emitter"
+    p["quirk_stage"] = "Entrance Exam Baseline (30–40 Arc Threads)"
     p["sensory_mode"] = SENSORY_MODE_OPTIONS[0]
     p["sensory_strain"] = 0
     p["stamina"] = 100
     p["environment_noise_glare"] = SENSORY_ENVIRONMENT_OPTIONS[1]
-    p["wearing_lenses"] = True
+    p["wearing_lenses"] = False
     p["quirk_training_mastery"] = 0
-    p["reverse_cobweb_slingshot_unlocked"] = False
-    p["passive_strands_active"] = 0
-    p["active_kinetic_strands_used"] = 0
+    p["supersonic_slingshot_unlocked"] = False
+    p["arc_threads_used"] = 0
     p["exam_results_revealed"] = False
     p["scene_location"] = "U.A. High — Main Gate (Written Exam Check-In)"
     p["health_status"] = "Healthy"
@@ -1202,7 +1205,7 @@ def opening_message(state):
         "content": (
             f"**{cal['month']} {cal['day']} · {cal['time']} (Day {cal['day_counter']})** — "
             f"Welcome to **{player['current_arc_name']}**, {player['nickname']}. "
-            "You arrive at U.A. High's towering main gates in your black Aldera middle school uniform and `-1.0` prescription lenses, "
+            "You arrive at U.A. High's towering main gates in your black Aldera middle school uniform (going without glasses as usual, fine details past 20 feet softening slightly), "
             "the cool February air leaving your hands and feet slightly chilly as examinees file past toward check-in. "
             "Your hands are unthreaded at your sides as you take in the scattered chatter and steady movement of the crowd around you. "
             "The **written exam runs from 09:00 to 10:30** first, followed by **Present Mic's auditorium briefing at 10:45** before the practical test. "
@@ -1289,7 +1292,7 @@ def sync_slot_with_template(slot_name, current_state, messages):
     progress_keys = [
         "age", "hero_alias", "quirk_stage", "sensory_mode", "sensory_strain",
         "stamina", "environment_noise_glare", "wearing_lenses", "quirk_training_mastery",
-        "reverse_cobweb_slingshot_unlocked", "passive_strands_active", "active_kinetic_strands_used",
+        "supersonic_slingshot_unlocked", "arc_threads_used",
         "exam_results_revealed", "scene_location", "health_status",
         "injuries", "exam_losses_log", "recovery_tracker", "current_outfit",
         "current_arc_order", "current_arc_name", "calendar"
@@ -1374,41 +1377,395 @@ def _advance_calendar(cal, minutes_elapsed):
         cal["day"] = day
 
 
+def _advance_calendar_seconds(cal, seconds_elapsed: int):
+    if seconds_elapsed <= 0:
+        return
+    rem = int(cal.get("seconds_remainder", 0)) + int(seconds_elapsed)
+    mins, new_rem = divmod(rem, 60)
+    cal["seconds_remainder"] = new_rem
+    if mins > 0:
+        _advance_calendar(cal, mins)
+
+
+STORY_MILESTONES = [
+    (1, "February", 26, "09:00", "U.A. Written Exam (09:00–10:30)", "U.A. High — Written Exam Hall"),
+    (1, "February", 26, "10:45", "Present Mic's Main Auditorium Briefing", "U.A. High — Main Auditorium"),
+    (1, "February", 26, "11:30", "Battle Center C Practical Exam", "U.A. High — Battle Center C"),
+    (1, "March", 5, "15:30", "U.A. Acceptance Hologram Results", "Hanson Residence — Kitchen/Living Room"),
+    (2, "April", 7, "08:25", "Integration Orientation & Hound Dog's 8-Event Quirk Apprehension Test", "U.A. High — Integration Homeroom"),
+    (3, "April", 8, "13:25", "Separate Ground Beta Drills with Hound Dog", "U.A. High — Ground Beta (Integration Sector)"),
+    (4, "April", 9, "12:40", "Gate Reporters & Level 3 Security Breach Panic", "U.A. High — Lunch Rush Cafeteria"),
+    (4, "April", 17, "08:25", "Ben's First Day Joining Class 1-A & U.S.J. Ambush", "U.A. High — Class 1-A Homeroom"),
+    (5, "May", 6, "09:00", "U.A. Sports Festival", "U.A. Sports Festival Stadium"),
+    (6, "May", 9, "13:25", "Hero Name Presentation ('Sanctus')", "U.A. High — Class 1-A Homeroom"),
+    (6, "May", 13, "08:30", "Pro Hero Internships Begin", "Musutafu Train Station"),
+    (6, "May", 15, "20:00", "Hosu City Incident / Hero Killer Stain", "Hosu City"),
+    (8, "July", 1, "08:30", "First-Term Written Final Exams", "U.A. High — Integration Homeroom"),
+    (8, "July", 5, "13:25", "First-Term Practical Final Exam", "U.A. High — Practical Exam Ground"),
+    (8, "July", 7, "14:00", "Kiyashi Ward Shopping Mall", "Kiyashi Ward Shopping Mall"),
+    (9, "July", 21, "09:00", "I-Island Expo", "I-Island"),
+    (10, "August", 2, "08:00", "Summer Training Camp & Vanguard Action Squad", "Pussycats' Forest Training Camp"),
+    (11, "August", 7, "19:30", "Kamino Hideout Raid", "Kamino Ward, Yokohama"),
+    (12, "August", 20, "09:00", "Heights Alliance Dorm Move-In", "U.A. High — Heights Alliance"),
+    (13, "September", 1, "08:30", "Provisional Hero License Exam", "Takoba National Stadium"),
+    (15, "September", 27, "08:00", "Shie Hassaikai Raid", "Shie Hassaikai Compound"),
+    (17, "November", 9, "09:00", "U.A. School Festival", "U.A. High — Main Campus"),
+    (18, "November", 25, "14:00", "Pro Hero Billboard & Hood Nomu", "U.A. Dorms / Kyushu"),
+    (19, "November", 29, "13:25", "Joint Training Arc (1-A vs 1-B)", "U.A. High — Ground Gamma"),
+    (21, "December", 14, "08:30", "Nabu Island Hero Work", "Nabu Island"),
+    (22, "December", 24, "18:00", "Heights Alliance Christmas Eve", "Heights Alliance Common Room"),
+    (23, "January", 1, "09:00", "Endeavor Agency Work-Study", "Endeavor Hero Agency"),
+    (25, "March", 28, "06:00", "Paranormal Liberation War", "Jaku Hospital / Gunga Mountain Villa"),
+    (26, "April", 3, "09:00", "Dark Hero Arc", "U.A. Barrier / Musutafu"),
+    (29, "May", 4, "10:00", "U.A. Traitor & Final Preparation", "U.A. High — Heights Alliance"),
+    (30, "May", 9, "08:00", "Final War", "Troy / Final Battlefield"),
+]
+
+
+def _academic_sort_key(arc_order: int, month: str, day: int, time_str: str):
+    m_idx = MONTHS.index(month) if month in MONTHS else 1
+    if arc_order >= 24 and m_idx in (1, 2, 3, 4):
+        seq_m = 12 + m_idx
+    elif m_idx == 0:
+        seq_m = 12
+    else:
+        seq_m = m_idx
+    try:
+        hh, mm = [int(x) for x in str(time_str).split(":")[:2]]
+    except Exception:
+        hh, mm = 8, 30
+    return (seq_m, int(day), hh * 60 + mm)
+
+
+NAMED_MILESTONE_KEYWORDS = [
+    ("first day of ua", "April", 7, "08:25"),
+    ("first day of u.a.", "April", 7, "08:25"),
+    ("first day", "April", 7, "08:25"),
+    ("orientation", "April", 7, "08:25"),
+    ("quirk apprehension", "April", 7, "08:25"),
+    ("apprehension", "April", 7, "08:25"),
+    ("april 7", "April", 7, "08:25"),
+    ("written exam", "February", 26, "09:00"),
+    ("present mic", "February", 26, "10:45"),
+    ("auditorium", "February", 26, "10:45"),
+    ("briefing", "February", 26, "10:45"),
+    ("battle center", "February", 26, "11:30"),
+    ("practical exam", "February", 26, "11:30"),
+    ("hologram", "March", 5, "15:30"),
+    ("results", "March", 5, "15:30"),
+    ("march 5", "March", 5, "15:30"),
+    ("battle trial", "April", 8, "13:25"),
+    ("ground beta", "April", 8, "13:25"),
+    ("april 8", "April", 8, "13:25"),
+    ("reporters", "April", 9, "12:40"),
+    ("level 3", "April", 9, "12:40"),
+    ("alarm", "April", 9, "12:40"),
+    ("april 9", "April", 9, "12:40"),
+    ("usj", "April", 17, "08:25"),
+    ("u.s.j.", "April", 17, "08:25"),
+    ("april 17", "April", 17, "08:25"),
+    ("sports festival", "May", 6, "09:00"),
+    ("hero name", "May", 9, "13:25"),
+    ("sanctus", "May", 9, "13:25"),
+    ("internship", "May", 13, "08:30"),
+    ("internships", "May", 13, "08:30"),
+    ("hosu", "May", 15, "20:00"),
+    ("stain", "May", 15, "20:00"),
+    ("written finals", "July", 1, "08:30"),
+    ("final exams", "July", 1, "08:30"),
+    ("practical finals", "July", 5, "13:25"),
+    ("kiyashi", "July", 7, "14:00"),
+    ("mall", "July", 7, "14:00"),
+    ("i-island", "July", 21, "09:00"),
+    ("forest camp", "August", 2, "08:00"),
+    ("training camp", "August", 2, "08:00"),
+    ("camp", "August", 2, "08:00"),
+    ("kamino", "August", 7, "19:30"),
+    ("heights alliance", "August", 20, "09:00"),
+    ("dorms", "August", 20, "09:00"),
+    ("dorm", "August", 20, "09:00"),
+    ("provisional license", "September", 1, "08:30"),
+    ("license exam", "September", 1, "08:30"),
+    ("shie hassaikai", "September", 27, "08:00"),
+    ("overhaul", "September", 27, "08:00"),
+    ("school festival", "November", 9, "09:00"),
+    ("hood", "November", 25, "14:00"),
+    ("joint training", "November", 29, "13:25"),
+    ("nabu", "December", 14, "08:30"),
+    ("christmas", "December", 24, "18:00"),
+    ("endeavor agency", "January", 1, "09:00"),
+    ("plf war", "March", 28, "06:00"),
+    ("liberation war", "March", 28, "06:00"),
+    ("dark hero", "April", 3, "09:00"),
+    ("traitor", "May", 4, "10:00"),
+    ("final war", "May", 9, "08:00"),
+]
+
+
+def _apply_skip_command(state: dict, raw_cmd: str):
+    """Parse and execute /skip [to <target>|block|day|N days|event|arc] [in-between notes]. Returns (ok, message, directive)."""
+    stripped = raw_cmd.strip()
+    after_cmd = re.sub(r"^/skip", "", stripped, flags=re.IGNORECASE).strip()
+    if not after_cmd or after_cmd.lower() in ("help", "?"):
+        return False, (
+            "**Skip Commands:** `/skip block`, `/skip day` (or `/skip 3 days`), `/skip event`, `/skip arc`, "
+            "or `/skip to <milestone>` (e.g., `/skip to first day`, `/skip to USJ`). "
+            "You can write what Ben did in between right after the command!"
+        ), None
+
+    player = state["player"]
+    gs = state["game_state"]
+    cal = player["calendar"]
+    ledger = state.setdefault("active_scene_ledger", copy.deepcopy(DEFAULT_SCENE_LEDGER))
+    cur_arc = int(gs.get("current_arc_order", 1))
+    elapsed_hours = 0.0
+    label = ""
+    in_between_notes = ""
+
+    # 1. Check for `/skip to <named milestone> [in-between notes]`
+    to_match = re.match(r"^(?:to\s+)(.+)$", after_cmd, flags=re.IGNORECASE)
+    matched_milestone = None
+    if to_match:
+        rest = to_match.group(1).strip()
+        rest_low = rest.lower()
+        for kw, m_mon, m_day, m_time in NAMED_MILESTONE_KEYWORDS:
+            if rest_low.startswith(kw):
+                matched_milestone = next(
+                    (m for m in STORY_MILESTONES if m[1] == m_mon and m[2] == m_day and m[3] == m_time),
+                    None
+                )
+                in_between_notes = rest[len(kw):].lstrip(" :;,-—").strip()
+                break
+        if not matched_milestone:
+            # Fuzzy search anywhere in first ~40 chars
+            for kw, m_mon, m_day, m_time in NAMED_MILESTONE_KEYWORDS:
+                idx = rest_low.find(kw)
+                if idx != -1 and idx <= 20:
+                    matched_milestone = next(
+                        (m for m in STORY_MILESTONES if m[1] == m_mon and m[2] == m_day and m[3] == m_time),
+                        None
+                    )
+                    in_between_notes = rest[idx + len(kw):].lstrip(" :;,-—").strip()
+                    break
+        if not matched_milestone:
+            return False, (
+                f"Could not match skip target `{rest}`. Try `/skip event`, `/skip arc`, `/skip day`, `/skip block`, "
+                "or `/skip to first day`, `/skip to results`, `/skip to USJ`, `/skip to sports festival`, etc."
+            ), None
+
+    if matched_milestone:
+        target_arc, t_month, t_day, t_time, t_label, t_loc = matched_milestone
+        cur_key = _academic_sort_key(cur_arc, cal.get("month", "February"), int(cal.get("day", 26)), cal.get("time", "08:30"))
+        tgt_k = _academic_sort_key(target_arc, t_month, t_day, t_time)
+        day_diff = max(0, (tgt_k[0] - cur_key[0]) * 30 + (tgt_k[1] - cur_key[1]))
+        elapsed_hours = max(1.0, day_diff * 24.0)
+        cal["month"] = t_month
+        cal["day"] = t_day
+        cal["time"] = t_time
+        cal["day_counter"] = int(cal.get("day_counter", 1)) + day_diff
+        cal["seconds_remainder"] = 0
+        player["scene_location"] = t_loc
+        gs["current_arc_order"] = target_arc
+        arc_entry = get_active_arc(state, target_arc)
+        if arc_entry and arc_entry.get("title"):
+            gs["current_arc_name"] = arc_entry["title"]
+        player["current_arc_order"] = gs["current_arc_order"]
+        player["current_arc_name"] = gs["current_arc_name"]
+        if target_arc >= 2 and gs.get("enrollment_status") == "APPLICANT":
+            player["exam_results_revealed"] = True
+            gs["enrollment_status"] = "INTEGRATION_HERO"
+        player["arc_threads_used"] = 0
+        label = t_label
+    else:
+        # 2. Structured `/skip block|day|N days|event|arc [in-between notes]`
+        m_days = re.match(r"^(\d+)\s*days?(.*)$", after_cmd, flags=re.IGNORECASE)
+        m_kw = re.match(r"^(block|period|day|days|event|arc)(.*)$", after_cmd, flags=re.IGNORECASE)
+        if m_days:
+            n_days = max(1, min(30, int(m_days.group(1))))
+            sub = "day"
+            in_between_notes = m_days.group(2).lstrip(" :;,-—").strip()
+        elif m_kw:
+            sub = m_kw.group(1).lower()
+            n_days = 1
+            in_between_notes = m_kw.group(2).lstrip(" :;,-—").strip()
+        else:
+            return False, "Unknown skip target. Use `/skip block`, `/skip day`, `/skip event`, `/skip arc`, or `/skip to <milestone>`.", None
+
+        if sub in ("block", "period"):
+            try:
+                hh, mm = [int(x) for x in str(cal.get("time", "08:30")).split(":")[:2]]
+            except Exception:
+                hh, mm = 8, 30
+            cur_mins = hh * 60 + mm
+            if is_entrance_exam_arc(state) and cal.get("month") == "February" and int(cal.get("day", 26)) == 26:
+                exam_blocks = [
+                    (9 * 60, "09:00", "Written Exam (09:00–10:30)", "U.A. High — Written Exam Hall"),
+                    (10 * 60 + 45, "10:45", "Present Mic's Main Auditorium Briefing", "U.A. High — Main Auditorium"),
+                    (11 * 60 + 30, "11:30", "Battle Center C Practical Exam", "U.A. High — Battle Center C"),
+                    (11 * 60 + 45, "11:45", "Post-Practical Dismissal", "U.A. High — Main Gate"),
+                ]
+                nxt = next((b for b in exam_blocks if b[0] > cur_mins), None)
+                if nxt:
+                    elapsed_hours = (nxt[0] - cur_mins) / 60.0
+                    cal["time"] = nxt[1]
+                    cal["seconds_remainder"] = 0
+                    player["scene_location"] = nxt[3]
+                    label = nxt[2]
+                else:
+                    elapsed_hours = 20.0
+                    _advance_calendar(cal, 24 * 60 - cur_mins + 8 * 60)
+                    cal["seconds_remainder"] = 0
+                    player["scene_location"] = "Hanson Residence"
+                    label = "Next Morning (Post-Exam)"
+            else:
+                day_blocks = [
+                    (8 * 60 + 25, "08:25", "Morning Homeroom (Hound Dog)", "U.A. High — Integration Homeroom"),
+                    (8 * 60 + 45, "08:45", "Period 1", "U.A. High — Integration Homeroom"),
+                    (9 * 60 + 45, "09:45", "Period 2", "U.A. High — Integration Homeroom"),
+                    (10 * 60 + 45, "10:45", "Period 3", "U.A. High — Integration Homeroom"),
+                    (11 * 60 + 45, "11:45", "Period 4", "U.A. High — Integration Homeroom"),
+                    (12 * 60 + 35, "12:35", "Lunch Break (Lunch Rush Cafeteria)", "U.A. High — Lunch Rush Cafeteria"),
+                    (13 * 60 + 25, "13:25", "Periods 5 & 6 (Department Block)", "U.A. High — Integration / Ground Beta"),
+                    (15 * 60 + 20, "15:20", "Afternoon Dismissal (Hound Dog)", "U.A. High — Integration Homeroom"),
+                    (16 * 60 + 30, "16:30", "After-School / Evening", "Hanson Residence / Dorms"),
+                ]
+                nxt = next((b for b in day_blocks if b[0] > cur_mins), None)
+                if nxt:
+                    elapsed_hours = (nxt[0] - cur_mins) / 60.0
+                    cal["time"] = nxt[1]
+                    cal["seconds_remainder"] = 0
+                    player["scene_location"] = nxt[3]
+                    label = nxt[2]
+                else:
+                    elapsed_hours = (24 * 60 - cur_mins + 8 * 60 + 25) / 60.0
+                    _advance_calendar(cal, 24 * 60 - cur_mins + 8 * 60 + 25)
+                    cal["seconds_remainder"] = 0
+                    label = "Next Morning (08:25)"
+            player["arc_threads_used"] = 0
+
+        elif sub in ("day", "days"):
+            _advance_calendar(cal, n_days * 1440)
+            cal["time"] = "08:25" if gs.get("enrollment_status") == "INTEGRATION_HERO" else "08:00"
+            cal["seconds_remainder"] = 0
+            elapsed_hours = float(n_days * 24)
+            player["arc_threads_used"] = 0
+            label = f"Skipped {n_days} day(s) -> {cal['month']} {cal['day']} · {cal['time']}"
+
+        elif sub == "event":
+            cur_key = _academic_sort_key(cur_arc, cal.get("month", "February"), int(cal.get("day", 26)), cal.get("time", "08:30"))
+            nxt_m = next((m for m in STORY_MILESTONES if _academic_sort_key(m[0], m[1], m[2], m[3]) > cur_key), None)
+            if not nxt_m:
+                return False, "Already at or past the final milestone in the timeline.", None
+            target_arc, t_month, t_day, t_time, t_label, t_loc = nxt_m
+            tgt_k = _academic_sort_key(target_arc, t_month, t_day, t_time)
+            day_diff = max(0, (tgt_k[0] - cur_key[0]) * 30 + (tgt_k[1] - cur_key[1]))
+            elapsed_hours = max(1.0, day_diff * 24.0)
+            cal["month"] = t_month
+            cal["day"] = t_day
+            cal["time"] = t_time
+            cal["day_counter"] = int(cal.get("day_counter", 1)) + day_diff
+            cal["seconds_remainder"] = 0
+            player["scene_location"] = t_loc
+            gs["current_arc_order"] = target_arc
+            arc_entry = get_active_arc(state, target_arc)
+            if arc_entry and arc_entry.get("title"):
+                gs["current_arc_name"] = arc_entry["title"]
+            player["current_arc_order"] = gs["current_arc_order"]
+            player["current_arc_name"] = gs["current_arc_name"]
+            if target_arc >= 2 and gs.get("enrollment_status") == "APPLICANT":
+                player["exam_results_revealed"] = True
+                gs["enrollment_status"] = "INTEGRATION_HERO"
+            player["arc_threads_used"] = 0
+            label = t_label
+
+        elif sub == "arc":
+            next_order = cur_arc + 1
+            nxt_m = next((m for m in STORY_MILESTONES if m[0] >= next_order), None)
+            arc_entry = get_active_arc(state, next_order)
+            if not arc_entry and not nxt_m:
+                return False, "Already at the final arc.", None
+            if nxt_m:
+                target_arc, t_month, t_day, t_time, t_label, t_loc = nxt_m
+            else:
+                target_arc = next_order
+                t_month, t_day, t_time = cal.get("month", "February"), int(cal.get("day", 26)), "08:25"
+                t_label = arc_entry.get("title", f"Arc {next_order}")
+                t_loc = player.get("scene_location", "U.A. High")
+            cur_k = _academic_sort_key(cur_arc, cal.get("month", "February"), int(cal.get("day", 26)), cal.get("time", "08:30"))
+            tgt_k = _academic_sort_key(target_arc, t_month, t_day, t_time)
+            day_diff = max(1, (tgt_k[0] - cur_k[0]) * 30 + (tgt_k[1] - cur_k[1]))
+            elapsed_hours = float(day_diff * 24)
+            cal["month"] = t_month
+            cal["day"] = t_day
+            cal["time"] = t_time
+            cal["day_counter"] = int(cal.get("day_counter", 1)) + day_diff
+            cal["seconds_remainder"] = 0
+            player["scene_location"] = t_loc
+            gs["current_arc_order"] = target_arc
+            if arc_entry and arc_entry.get("title"):
+                gs["current_arc_name"] = arc_entry["title"]
+            else:
+                gs["current_arc_name"] = t_label
+            player["current_arc_order"] = gs["current_arc_order"]
+            player["current_arc_name"] = gs["current_arc_name"]
+            if target_arc >= 2 and gs.get("enrollment_status") == "APPLICANT":
+                player["exam_results_revealed"] = True
+                gs["enrollment_status"] = "INTEGRATION_HERO"
+            player["arc_threads_used"] = 0
+            label = f"Arc {target_arc}: {gs['current_arc_name']}"
+
+    if elapsed_hours > 0 and player.get("health_status") != "Deceased":
+        rec_res = resolve_recovery_roll(player, elapsed_minutes=elapsed_hours * 60.0, medical_care=False)
+        if rec_res.get("stamina_gain", 0) > 0:
+            player["stamina"] = min(100, int(player.get("stamina", 100)) + rec_res["stamina_gain"])
+        if rec_res.get("strain_relief", 0) > 0:
+            player["sensory_strain"] = max(0, int(player.get("sensory_strain", 0)) - rec_res["strain_relief"])
+        if rec_res.get("fully_recovered") and rec_res.get("severity") != "None":
+            player["health_status"] = "Healthy"
+            player["injuries"] = []
+
+    ledger["exact_time"] = f"{cal['month']} {cal['day']} · {cal['time']}"
+    ledger["location"] = player.get("scene_location", ledger.get("location", ""))
+    between_clause = (
+        f" WHAT BEN DID IN BETWEEN: {in_between_notes} — Briefly and naturally summarize how that went during the gap before opening the new scene."
+        if in_between_notes else ""
+    )
+    directive = (
+        f"[TIME SKIP COMMAND EXECUTED — Clock is now {cal['month']} {cal['day']} · {cal['time']} (Day {cal['day_counter']}) "
+        f"at {player.get('scene_location')}. Milestone: {label}.{between_clause} "
+        "Open this new moment immediately with Ben arriving/present at the exact updated date, time, and location.]"
+    )
+    return True, label, directive
+
 def get_biofield_progression(player, state: dict | None = None):
     mastery = max(0, min(100, int(player.get("quirk_training_mastery", 0))))
-    slingshot_unlocked = bool(player.get("reverse_cobweb_slingshot_unlocked", False))
+    slingshot_unlocked = bool(player.get("supersonic_slingshot_unlocked", False))
 
     if mastery >= 75:
-        player["quirk_stage"] = "Mastery Control (Bio-Threading: ~35–50m | ~250–300 Passive Strands)"
-        passive_cap = 300
-        range_cap = "~35–50m focused cast range; ~200–300 Passive Strands | 30 Strands (10 Std Threads) Active Kinetic Burst"
+        player["quirk_stage"] = "Mastery Conditioning (40–50+ Arc Threads | ~200-Thread Suit Limit)"
+        range_cap = "Clean up to ~35 Arc Threads; chest pains & headaches after 40–50+ Arc Threads; ~200-thread structural suit tolerance"
     elif mastery >= 35:
-        player["quirk_stage"] = "Developing Control (Bio-Threading: ~20–35m | ~150 Passive Strands)"
-        passive_cap = 150
-        range_cap = "~20–35m focused cast range; ~150 Passive Strands | 30 Strands (10 Std Threads) Active Kinetic Burst"
+        player["quirk_stage"] = "Developing Conditioning (35–45 Arc Threads | High-Bundle Routing)"
+        range_cap = "Strain starts after 30–35 Arc Threads; chest pains & headaches after 40–50 Arc Threads"
     else:
-        player["quirk_stage"] = "Baseline (Bio-Threading: ~10–20m | ~60 Passive Strands)"
-        passive_cap = 60
-        range_cap = "~10–20m baseline cast range; ~60 Passive Strands | 30 Strands (10 Std Threads) Active Kinetic Burst"
+        player["quirk_stage"] = "Entrance Exam Baseline (30–40 Arc Threads)"
+        range_cap = "30–40 standard Arc Steps baseline; strain starts at 30–35 Arc Threads; chest pains & headaches after 40–50 Arc Threads"
 
     capabilities = [
-        "Thread vs. Strand Rule (1 Strand = single tripwire/Grounding/micro-tug filament; 1 Standard Thread = 3+ braided Strands for Arc Step)",
-        "Fingertip Deployment & Full-Body Routing (transfers anchor to conductive boot/heel/knee/forearm/shoulder/torso nodes)",
-        "Webbing (Single-Use Tripwires, 1->2->4->8 Lattice Ripple & Micro-Tugs)",
-        "Arc Step (3+ Strand Thread: Pull Attraction / Push Repulsion; Consumes 3 Strands from Active Burst Pool)",
-        "Grounding (Surface-Anchored Vibration Reading for Weight, Gait & Mass)",
-        "Static Adhesion / Wall-Clinging (Learned Pre-U.A.; 170-lb body weight, Conductive Palms/Boot Soles, Fails on Insulated Surfaces)",
+        "1 Arc Thread = 3 Strands weaved together (~56.7 lbs = 1/3 body weight; F = N x 56.7 lbs; 3 Threads = 1g / ~25 mph)",
+        "Pull (Attraction) & Push (Repulsion) Only — Zero Thermal or Electrocution Damage",
+        "Full-Body Conductive Routing (hips, boots, heels, knees, forearms, shoulders) & Wall-Clinging/Surface Adhesion",
+        "Stealth Threshold: 1–3 Threads = unnoticed (zero sensation); 4+ Threads = noticeable static prickle; blue-white flash on activation",
     ]
     if slingshot_unlocked:
-        capabilities.append("Reverse Cobweb Slingshot & Zero-Recoil Terminal Burst (5–6 Threads Attraction + Matched 6-Strand Repulsion Brake; ~24 Strands)")
+        capabilities.append("Supersonic Slingshot & Cushion Shock (~150–200 Threads Pull + Dense Multi-Thread Push Magnetic Buffer)")
     else:
-        capabilities.append("Reverse Cobweb Slingshot & Zero-Recoil Terminal Burst [LOCKED — Must Be Trained Up To]")
+        capabilities.append("Supersonic Slingshot & Cushion Shock [LOCKED — Must Be Trained Up To]")
 
     drawback_note = (
-        f"Training-driven ONLY (no passive radar, no physical silk, no random Quirk Awakening): {range_cap}. "
-        f"Two-Pool Capacity: Passive Webbing Pool (up to {passive_cap} stationary Strands, negligible drain unless dozens snap via AoE or Grounding rumble floods CNS) "
-        "& Active Kinetic Discharge Pool (~30 Strands / 10 Std Threads per burst window; exceeding triggers chest tightness, stamina drop & cranial pressure headaches, "
-        "requiring a ~1–2 min low-output breather, though oil-field grit pushes Ben past mild pain). Hand-binding halts construction (barring desperate toe-weaving)."
+        f"Arc Threads (1 Arc Thread = 3 Strands weaved together): {range_cap}. "
+        "A 5–15 minute break recovers 75% (three-quarters) of energy/strain headroom back unless worse than exhaustion (active injuries follow full recovery rules). "
+        "Off his threads, Ben has ordinary human strength, speed, and durability; hand-binding halts construction (barring reluctant toe-weaving)."
     )
     return player["quirk_stage"], capabilities, drawback_note, range_cap
 
@@ -1468,11 +1825,9 @@ def _build_live_constraints(state, last_user_action: str = ""):
     strain = player.get("sensory_strain", 0)
     stamina = player.get("stamina", 100)
     mastery = max(0, min(100, int(player.get("quirk_training_mastery", 0))))
-    slingshot_unlocked = bool(player.get("reverse_cobweb_slingshot_unlocked", False))
-    passive_cap = 300 if mastery >= 75 else (150 if mastery >= 35 else 60)
-    passive_active = max(0, int(player.get("passive_strands_active", 0)))
-    active_used = max(0, int(player.get("active_kinetic_strands_used", 0)))
-    lenses_str = "Wearing -1.0 lenses" if player.get("wearing_lenses", True) else "NO lenses (slight distance blur—no passive radar to compensate)"
+    slingshot_unlocked = bool(player.get("supersonic_slingshot_unlocked", False))
+    threads_used = max(0, int(player.get("arc_threads_used", 0)))
+    lenses_str = "Wearing -1.0 lenses" if player.get("wearing_lenses", False) else "NO glasses (-1.00 myopia: fine details like facial expressions blur slightly at 20+ ft / ~6m+)"
     injuries = ", ".join(player.get("injuries", [])) or "None"
     npcs = ", ".join(str(x) for x in ledger.get("npcs_present", [])) or "None listed"
 
@@ -1550,10 +1905,10 @@ def _build_live_constraints(state, last_user_action: str = ""):
         f"- Clock & Place: {cal['month']} {cal['day']} · {cal['time']} (Day {cal['day_counter']}) | {player.get('scene_location', ledger.get('location'))} | Outfit: {player.get('current_outfit')}\n"
         f"- Physical State: Health={player.get('health_status')} | Injuries={injuries} | Stamina={stamina}% ({metrics.get('stamina_status', 'Fresh')}) | {lenses_str}\n"
         f"- Recovery Status: {rec_str}\n"
-        f"- Quirk State: {quirk_stage} | Mode={player.get('sensory_mode')} | Environment={player.get('environment_noise_glare')} | Sensory Strain={strain}% | Training Mastery={mastery}% | Reverse Cobweb Slingshot={'Unlocked' if slingshot_unlocked else 'Locked (Untrained)'}\n"
-        f"- Two-Pool Capacity: Passive Webbing={passive_active}/{passive_cap} Strands | Active Kinetic Burst={active_used}/30 Strands ({active_used // 3}/10 Std Threads)\n"
-        f"- Cast Range & Hard Limits: {range_cap} ({drawback_note})\n"
-        f"- Active Bio-Threading Capabilities: {', '.join(capabilities)}\n"
+        f"- Quirk State: {quirk_stage} | Mode={player.get('sensory_mode')} | Environment={player.get('environment_noise_glare')} | Sensory Strain={strain}% | Training Mastery={mastery}% | Supersonic Slingshot={'Unlocked' if slingshot_unlocked else 'Locked (Untrained)'}\n"
+        f"- Arc Thread Usage & Strain: {threads_used} Arc Threads used ({threads_used * 3} Strands; strain starts at 30–35 Arc Threads, chest pains & headaches at 40–50+ Arc Threads; 5–15 min break recovers 75% unless injured)\n"
+        f"- Scaling & Hard Limits: {range_cap} ({drawback_note})\n"
+        f"- Active Arc Threads Capabilities: {', '.join(capabilities)}\n"
         f"- Arc Metrics: Villain Points={metrics.get('villain_points', 0)}\n"
         f"- Active Scene Ledger: NPCs Present=[{npcs}] | Threats/Goals={ledger.get('immediate_threats_or_goals', 'None')}{exam_lock}{school_schedule_note}"
     )
@@ -1618,19 +1973,17 @@ VALID ENROLLMENT STATUSES: {json.dumps(ENROLLMENT_STATUSES)}
 
 RULES:
 - `sensory_mode`: Must match one of VALID SENSORY MODES:
-  - Keep `"Unthreaded (Ordinary Human Baseline)"` whenever Ben has no active electrostatic threads cast (walking, talking, sitting in class, eating, or resting), and return to it once he stops maintaining threads.
-  - Set `"Webbing (Spatial Tripwire Lattice)"` when Ben casts/maintains electrostatic tripwire filaments across surfaces/junctions.
-  - Set `"Grounding (Surface Vibration Anchors)"` when Ben anchors threads into the ground/floor to read weight, gait, and mass.
-  - Set `"Active Multi-Thread (Webbing + Grounding + Arc Step)"` when Ben is actively combining Webbing/Grounding with Arc Step propulsion or Static Adhesion in combat/drills.
+  - Keep `"Unthreaded (Ordinary Human Baseline)"` whenever Ben has no active Arc Threads cast (walking, talking, sitting in class, eating, or resting).
+  - Set `"Stealth Tagging (1–3 Arc Threads — Unnoticed)"` when anchoring 1–3 unnoticed Arc Threads for stealth setups or harmless pranks.
+  - Set `"Active Arc Steps (Pull / Push / Wall-Clinging)"` during standard Arc Step Pull/Push maneuvers, full-body routing, or Wall-Clinging.
+  - Set `"High-Bundle Output (30+ Arc Threads)"` during heavy multi-thread combat bundles or Supersonic Slingshot maneuvers.
 - `environment_noise_glare`: Must match one of VALID ENVIRONMENTS based on the current scene's noise and glare.
 - `sensory_strain_change`: Integer delta (-100 to +100). IMPORTANT:
-  - Stationary Passive Webbing Strands cost negligible strain (`0`) unless an AoE blast snaps dozens of Strands at once or too many Grounding lines pick up raw ambient rumble simultaneously (`+5` to `+25`).
-  - Exceeding the Active Kinetic Discharge Pool (`>30` Strands / `>10` Threads in a burst window) also triggers cranial pressure & chest tightness (Python applies automatic overload penalties when `active_kinetic_strands_used > 30`).
-  - Staying `"Unthreaded (Ordinary Human Baseline)"` causes `0` strain. If resting/recovering, keep `sensory_strain_change <= 0` (Python's duration-based recovery roller handles realistic gradual recovery).
-- `passive_strands_delta`: Integer change to stationary Strands deployed in the Passive Webbing Pool (e.g., `+6` when stringing tripwires/Grounding anchors, `-10` when Strands snap or are dropped, `0` if unchanged).
-- `active_kinetic_strands_spent`: Integer Strands discharged in Active Kinetic movement this turn (`0` for passive Webbing/Grounding only; `3` per standard Arc Step Pull/Push Thread; `24` for a full 6-Thread Reverse Cobweb Slingshot + 6-Strand Zero-Recoil Push).
-- `quirk_training_gain`: Integer (`0` to `5`). Grant `+1` to `+2` for deliberate Bio-Threading drills, node-isolation practice, or tactical combat usage; `+3` to `+5` for intensive Quirk training sessions or high-stakes creative application; `0` for routine non-Quirk scenes.
-- `reverse_cobweb_slingshot_unlocked`: Boolean (`true` ONLY once Ben has trained up to and successfully executed the multi-thread Reverse Cobweb Slingshot; keep `false` prior to that).
+  - 1 Arc Thread = 3 Strands weaved together. Below 30 Arc Threads used, strain stays `0`.
+  - Python automatically applies strain when `arc_threads_used` reaches `30–35` (early strain) and `40–50+` (chest pains & headaches), and applies the 5–15 min 75% recovery rule when resting without injuries. Keep `sensory_strain_change` at `0` (or `<= 0` when resting) unless extreme noise/glare or AoE trauma adds extra strain.
+- `arc_threads_spent`: Integer number of **Arc Threads** (each = 3 Strands weaved together) actively used/discharged this turn (e.g., `0` when unthreaded, `1`–`3` for a light Pull/Push or stealth tag, `3`–`6` for standard Arc Step combat exchanges, `30`–`40` for heavy bundles).
+- `quirk_training_gain`: Integer (`0` to `5`). Grant `+1` to `+2` for deliberate Arc Threads drills or tactical combat usage; `+3` to `+5` for intensive Quirk training sessions or high-stakes creative application; `0` for routine non-Quirk scenes.
+- `supersonic_slingshot_unlocked`: Boolean (`true` ONLY once Ben has trained up to and successfully executed the ~150–200 thread Supersonic Slingshot & Cushion Shock; keep `false` prior to that).
 - `stamina_change`: Integer delta (-100 to +100) for physical exertion (-5 to -25, including repeated Arc Step launches, Static Adhesion wall-clinging, or Reverse Cobweb Slingshot recoil). Do NOT grant huge instant stamina recovery for short breaks; Python's duration-based recovery roller calculates realistic recovery from `seconds_elapsed` / `time_update` and `medical_care`.
 - `is_resting_or_recovering`: Boolean (`true` if Ben is resting, sleeping, catching his breath, or receiving medical care in this scene; `false` otherwise).
 - `medical_care_present`: Boolean (`true` if Recovery Girl, a nurse, hospital, or proper first aid/medical treatment is actively treating Ben; `false` otherwise).
@@ -1646,7 +1999,11 @@ RULES:
 - `notable_play`: Short 1-line summary if Ben pulled off a notable tactical play in this scene (else null).
 - `exam_results_revealed`: Boolean (`true` once U.A.'s March 5 holographic results disc has played and announced Ben's Entrance Exam scores; keep `false` prior to that scene).
 - `enrollment_status`: Update ONLY if an official U.A. admission/transfer decision occurred in this scene (`INTEGRATION_HERO`, `GENERAL_STUDIES_FALLBACK`, or `REJECTED_ALT_SCHOOL`), otherwise keep current status.
-- `seconds_elapsed`: Exact seconds passed during this scene (e.g., 10-30 for a quick combat exchange, 300 for 5 minutes, 600 for the 10-minute practical exam, 3600 for 1 hour, 5400 for the 90-minute written exam). Set `time_update` ONLY for multi-day/timeskip jumps.
+- `is_combat_or_intense`: Boolean (`true` ONLY during active combat, Quirk sparring, high-stakes rescue action, or immediate crisis; `false` during conversation, walking, meals, lectures, or downtime).
+- `seconds_elapsed`: Exact seconds passed during this scene:
+  - For active combat/intense exchanges (`is_combat_or_intense: true`): `15–45` seconds per beat (or `600` if summarizing the full 10-minute practical exam).
+  - For normal dialogue, school classes, meals, or travel (`is_combat_or_intense: false`): `120–300` seconds (2–5 minutes per turn so time moves steadily forward, or `3600`/`5400` for full periods/written exams).
+  - Set `time_update` for multi-day/timeskip jumps OR when transitioning between Entrance Exam blocks (08:30 Gate Check-In -> 09:00 Written Exam -> 10:45 Present Mic Briefing -> 11:30 Battle Center C Practical Exam).
 - `time_update` & `arc_order` (CRITICAL FOR GAP-FILLING & ARC TRANSITIONS across all 38 lorebook entries):
   - Whenever the narrative skips to a new day, week, or scheduled event (e.g., Mar 5 Acceptance Hologram, Apr 7 Orientation/Quirk Apprehension, Apr 8 Battle Trial, Apr 9 Reporters/Alarm, Apr 17 USJ, May 6 Sports Festival, May 9 Hero Names, May 13–19 Internships, Jul 1–5 Final Exams, Jul 7 Mall, Aug 2–4 Forest Camp, Aug 7 Kamino, Aug 20 Dorm Move-In, Sep 1 Provisional License, Nov 9 School Festival, Nov 29–30 Joint Training, Dec 14–23 Nabu Island, Jan 1–11 Work-Studies, Mar 28 PLF War, May 9 Final War, etc.), ALWAYS set `time_update` with the exact new `month`, `day`, `time`, and incremented `day_counter`.
   - Advance `arc_order` to the matching `arc_order` in `ARC INDEX` as soon as the current arc finishes and the narrative enters the next arc's event or preparation window (respecting `CONDITIONAL` prerequisites). Keep `arc_order` on the current arc during normal in-between school/training days until the next arc begins.
@@ -1657,7 +2014,8 @@ RULES:
 
 JSON SCHEMA:
 {{
-  "seconds_elapsed": 120,
+  "is_combat_or_intense": false,
+  "seconds_elapsed": 180,
   "time_update": null,
   "scene_location": "{player.get('scene_location', 'U.A. High — Main Gate (Written Exam Check-In)')}",
   "active_scene_ledger": {{
@@ -1673,12 +2031,11 @@ JSON SCHEMA:
   "outfit": "{player['current_outfit']}",
   "sensory_mode": "{player.get('sensory_mode', SENSORY_MODE_OPTIONS[0])}",
   "environment_noise_glare": "{player.get('environment_noise_glare', SENSORY_ENVIRONMENT_OPTIONS[1])}",
-  "wearing_lenses": {str(player.get('wearing_lenses', True)).lower()},
+  "wearing_lenses": {str(player.get('wearing_lenses', False)).lower()},
   "sensory_strain_change": 0,
-  "passive_strands_delta": 0,
-  "active_kinetic_strands_spent": 0,
+  "arc_threads_spent": 0,
   "quirk_training_gain": 0,
-  "reverse_cobweb_slingshot_unlocked": {str(player.get('reverse_cobweb_slingshot_unlocked', False)).lower()},
+  "supersonic_slingshot_unlocked": {str(player.get('supersonic_slingshot_unlocked', False)).lower()},
   "stamina_change": 0,
   "is_resting_or_recovering": false,
   "medical_care_present": false,
@@ -1757,15 +2114,9 @@ STORY SO FAR: {state.get('story_so_far', '')}
 
 Write ONLY Ben's immediate in-character dialogue and/or physical action (1–3 sentences, second-person or third-person action).
 RULES:
-- Match Ben's exact personality, grit & speech: Melancholic-Phlegmatic ("Old Soul") raised in a rural Canadian oil-field town—blunt, plainspoken, direct, unsentimental, stripped of filler; stubborn oil-field grit (pushes straight through pain, soreness, fatigue, or mild chest/headache strain without complaining or stopping mid-job).
-- Speech quirks & comprehension: Reads/writes Japanese decently on paper, spoken Japanese is rough and hesitant; real bottleneck across BOTH English and Japanese is narrative/spoken comprehension (theology/philosophy/mechanics click fast, while fiction/casual chatter flattens out -> shrugs off with "It's okay" or "It's average"). Uses "there"/"in there" with a strained drawl instead of "you know" when explaining mechanics; drops flat, dryly demeaning "Okay, bud" only when alone, comfortable, or unimpressed (polite/holds back around strangers); reflexive "sorry" when bumping/interrupting; NEVER says "eh"; NO swearing ("shoot", "what the heck", or annoyed grunt); casually dismisses tedious busywork as "gay" in a deadpan, offhand way without a speech.
-- Humor & Confrontation Matrix: Self-amusing deadpan that slips under the radar; flips into straight-faced Hyperbolic Moral Satire ("cesspool of sin") for things he opposes on principle; multi-day running callbacks; corrective wit instead of lecturing. Tier 1 Close Allies = calls out mistakes directly/honestly (behavior, not character); Tier 2 Acquaintances = quiet restraint unless asked; Tier 3 Zero-Stakes Strangers = blunt, unfiltered assessment.
-- Match Ben's Relationship-Scale Demeanor toward whoever is in the scene:
-  - 0–20: Cold & strictly civil—zero warmth, fake laughs, or small talk; dry, effortless jab in a light tone if provoked.
-  - 21–50 (and newly met strangers): Respectfully civil & guarded—polite, occasional dry one-liner or flat 'Nope', not personally open.
-  - 51–80: Warm & observant—smiles at his own jokes, teases lightly, wraps advice in humor, still not 100% open on deep personal topics unless serious.
-  - 81–100: Completely open & lively—full deadpan trickster mode, long-con jokes, effortless banter, and earnest depth when it counts.
-- Respect his Bio-Threading (Emitter) rules: no physical silk, no passive radar, and no random Quirk Awakening. Thread vs. Strand: Strands = single fragile fingertip filaments (Passive Webbing Pool up to ~60–300 Strands; tripwires, micro-tugs, Grounding); Threads = 3+ braided Strands via interlaced fingers for Arc Step Pull/Push (Active Kinetic Pool ~30 Strands / 10 Threads per burst window before chest tightness & headaches; full-body routing to conductive nodes frees hands). Static Adhesion (learned pre-U.A.) & Reverse Cobweb Slingshot + Zero-Recoil Terminal Burst (only if unlocked). Ordinary human strength/speed/durability when unthreaded; hand-binding halts construction. Zero future knowledge. Do NOT write NPC reactions or narrate the outcome—only what Ben says or does right now.
+- Match Ben's exact worldview, grit & speech: Devout Catholic (hero work as practical sainthood & active charity like St. Joan of Arc); oil-field work ethic (never worked a rig, raised inside its blue-collar grit—never stops a job until finished); smiling deadpan humor & harmless "menace" streak (sub-4-thread invisible tugs to make friends laugh).
+- Speech quirks & comprehension: Reads/writes Japanese decently on paper, spoken Japanese is rough and hesitant; real bottleneck across BOTH English and Japanese is narrative/spoken comprehension (theology/mechanics click fast; stories/casual chatter flatten out -> "It's okay" / "It's average"). Uses "there"/"in there" with a strained drawl ONLY with strangers or acquaintances (disappears completely with close friends); drops flat "Okay, bud" only when alone, comfortable, or unimpressed; reflexive "sorry"; NEVER says "eh"; NO swearing ("shoot", "what the heck", or grunt); casually dismisses tedious busywork as "gay". Dislikes wearing glasses and goes without them (-1.00 myopia: fine details blur at 20+ ft).
+- Respect his Arc Threads (Emitter) rules: 1 Arc Thread = 3 Strands weaved together (~56.7 lbs = 1/3 body weight; 3 Threads = 1g / ~25 mph); Pull (attraction) & Push (repulsion) only, zero thermal/electrocution damage; 1–3 unactivated threads = unnoticed, 4+ = static prickle, blue-white flash on activation; 30–40 baseline conditioning (strain starts at 30–35 Arc Threads, chest pains & headaches at 40–50+). Ordinary human strength/speed/durability off his threads. Zero future knowledge. Do NOT write NPC reactions or narrate the outcome—only what Ben says or does right now.
 """
     with st.spinner("Playing as Ben..."):
         return _chat_complete_text(
@@ -1777,7 +2128,7 @@ RULES:
         )
 
 
-def generate_reply(provider, api_key, model_name, slot_name, state, continue_scene=False):
+def generate_reply(provider, api_key, model_name, slot_name, state, continue_scene=False, skip_override=False):
     player = state["player"]
     gs = state["game_state"]
     metrics = state["arc_metrics"]
@@ -1814,7 +2165,8 @@ def generate_reply(provider, api_key, model_name, slot_name, state, continue_sce
 
     static_narrator_prompt = """
 You are the Narrator / Game Master for an interactive My Hero Academia RPG.
-Write ONLY the immersive story scene—no JSON, stat blocks, or out-of-character notes. Match length to the moment: 2–3 crisp paragraphs for quick exchanges or movement, and 4–7 paragraphs with natural line-by-line dialogue when a canon briefing, confrontation, or quiet character moment needs room to breathe.
+Write ONLY the immersive story scene—no JSON, stat blocks, or out-of-character notes. Match pacing and length to the moment:
+- **Steady Time Progression & Natural Interruptions:** In normal conversation, school, or travel, each response covers **2–5 minutes** of real in-world flow—write slightly fuller, natural beats (4–6 paragraphs with organic dialogue) so time moves steadily forward instead of freezing on 10-second micro-lines. In active combat or intense crises, keep pacing tight (**15–45 seconds** per exchange, 2–4 crisp paragraphs). Whenever the clock reaches a natural boundary or canon trigger (a class bell ending, lunch wrapping, an exam buzzer, or canon reinforcements like All Might arriving at the U.S.J.), **let that event interrupt the scene organically** rather than stalling.
 
 GM EXECUTION RULES (CRITICAL):
 1. **Neutral Referee (No Bias For or Against):** Never rig situations in Ben's favor out of narrative mercy, and never artificially punish him just to force a failure. Judge every action objectively based on physics, Quirk mechanics, stamina/sensory strain limits, and NPC intelligence.
@@ -1844,31 +2196,25 @@ GM EXECUTION RULES (CRITICAL):
   - Whenever Ben is present for a canon orientation, briefing, speech, classroom announcement, or continuity event (e.g., Present Mic's Entrance Exam briefing with the handout question about the 4th faux villain and the scolding of the muttering examinee, the U.A. gate reporters and cafeteria alarm, All Might's Battle Trial intro, Midnight's Sports Festival rules, or the Heights Alliance room tours), play the scene out beat-for-beat with canon-accurate rules, terminology, pacing, and each character's authentic voice—while obeying Fog of War by describing any canon students Ben has not met yet strictly by appearance rather than by name.
 12. **Prose Craft, Show-Don't-Label & Living World:**
   - **Show, never label mechanics:** Never print system terms (`Unthreaded`, `Single-Thread Focus`, `Training Mastery`, relationship numbers, or D100 results) in the story. Render them physically—a faint electrostatic snap along his fingertips, distant neon softening without his lenses, a restless knee under a stiff desk, or ambient chatter dropping out when he locks onto a target.
-  - **Bilingual & Oil-Field Realism:** Render Japanese dialogue in natural English; reflect that Ben reads/writes Japanese decently on paper while his spoken Japanese is rough and hesitant, and his real bottleneck across BOTH English and Japanese is narrative/spoken comprehension (theology/mechanics click fast; stories/casual chatter flatten out into *"It's okay"* / *"It's average"*). Keep his blunt rural Canadian oil-field cadence—*"there"*/*"in there"* with a strained drawl instead of *"you know"*, reflexive *"sorry"*, NEVER *"eh"*, no swearing (*"shoot"*, *"what the heck"*), dryly unimpressed *"Okay, bud"* only when alone/comfortable/unimpressed, and deadpan offhand *"gay"* for tedious busywork.
+  - **Bilingual & Oil-Field Realism:** Render Japanese dialogue in natural English; reflect that Ben reads/writes Japanese decently on paper while his spoken Japanese is rough and hesitant, and his real bottleneck across BOTH English and Japanese is narrative/spoken comprehension (theology/mechanics click fast; stories/casual chatter flatten out into *"It's okay"* / *"It's average"*). Keep his blunt rural Canadian oil-field cadence—*"there"*/*"in there"* with a strained drawl **only when talking to strangers or acquaintances** (disappearing completely with close friends), reflexive *"sorry"*, NEVER *"eh"*, no swearing (*"shoot"*, *"what the heck"*), dryly unimpressed *"Okay, bud"* only when alone/comfortable/unimpressed, and deadpan offhand *"gay"* for tedious busywork.
   - **NPC Agency & Ambient Canon:** Let NPCs pursue their own agendas mid-scene—interrupting, misreading Ben's deadpan silence, or reacting naturally to Hound Dog's temper. Weave in light ambient canon overlap (distant blasts from another Ground Beta match, Bakugo yelling down a corridor, morning news playing at Ben's kitchen table) without pulling Ben out of his Integration lane.
 
 STRICT CHARACTER & QUIRK RULES FOR BENJAMIN "BEN" HANSON (SANCTUS):
 1. **Physical & Micro-Mutation Traits:**
-  - **Benjamin Isaiah Hanson** (Age 15, Birthday June 24); ~6'0" (183 cm), ~170 lbs (77 kg); lean, athletic endomesomorph build; wavy dirty-blonde hair, blue-green eyes (`-1.0` prescription—slight distance blur without lenses), and a small dark mole just above the left corner of his upper lip; left-handed dominant.
-  - **Quirk Micro-Mutation:** Faintly geometric (**octagonal**) pupils surrounded by delicate concentric and radial hairline striations in his blue-green irises, subtly tightening when weaving or reading active Bio-Threading lines.
+  - **Benjamin Isaiah Hanson** (Age 15, Birthday June 24); ~6'0" (183 cm), ~170 lbs (77 kg); lean, athletic endomesomorph build; wavy dirty-blonde hair, blue-green eyes, and a small dark mole just above the left corner of his upper lip; left-handed dominant.
+  - **Vision (-1.00 Myopia):** Mild nearsightedness—**dislikes wearing glasses and goes without them**. Picks up movement, silhouettes, and spatial geometry clearly, though fine details (like facial expressions) blur slightly at `20+ ft (~6m+)`.
+  - **Quirk Micro-Mutation:** Faintly geometric (**octagonal**) pupils surrounded by delicate concentric and radial hairline striations in his blue-green irises, subtly tightening when weaving or activating Arc Threads.
   - Slightly poor peripheral circulation in his hands and feet (extremities tend to run cool).
-2. **Quirk — BIO-THREADING (Emitter) & Unarmed Loadout:**
-  - **Core Mechanism, Thread vs. Strand & Deployment:** Projects invisible, high-potential electrostatic filaments onto solid surfaces within range (`~10–20m` baseline, extendable toward `~50m` with training). **NO physical silk, NO passive radar, NO random "Quirk Awakening."**
-    - **Thread vs. Strand Rule:** A **Strand** is a single fragile filament deployed from Ben's fingertips (Webbing tripwires, micro-tugs, Grounding anchors). A **Thread** is a braided high-output cable formed by overlapping/interlacing his fingers to twist **3+ Strands** together before casting (used for Arc Step kinetic propulsion; `1 Standard Thread = 3 Strands`). (Toes can technically deploy/curl-weave in a bare-foot emergency if hands are bound, though it weirds him out and he almost never uses it.)
-    - **Full-Body Routing:** Once cast, Ben can transfer his personal anchor point from his fingers to any conductive contact node on his body (boots, heels, knees, forearms, shoulders, torso), freeing his hands to weave new lines mid-movement.
-  - **The Two-Pool Capacity System:**
-    1. *Passive Webbing Pool (Up to ~200–300 Strands at Mastery; ~60 Baseline):* Stationary Strands cost negligible energy to maintain. Strain triggers ONLY if an AoE blast snaps dozens of Strands at once or if too many Grounding lines pick up raw ambient rumble simultaneously.
-    2. *Active Kinetic Discharge Pool (~30 Strands / 10 Standard Threads per Burst Window):* Braiding 3+ Strands into a Thread for kinetic surges creates heavy cardiovascular and neural load. Exceeding ~30 Strands in a short burst window triggers chest tightness, stamina drop, and cranial pressure headaches, requiring a ~1–2 minute low-output breather to recover headroom (though Ben's oil-field grit pushes him past mild pain if the fight isn't over).
-  - **The Three Base Moves:**
-    1. *Webbing (Sensory Tripwires & Triangulation):* Single Strands across surfaces/junctions act as single-use tripwires (`1 -> 2 -> 4 -> 8` lattice ripple for position, trajectory, speed) and quick external micro-tugs (e.g., pulling collar/ankle sideways).
-    2. *Arc Step (Single-Use Polarity Propulsion):* Weaves 3+ Strands into a Thread, routes it to body/target, and dumps a surge to accelerate his 170-lb frame—**Pull (Attraction)** or **Push (Repulsion)**. Consumes that Thread (`3 Strands` against active surge budget).
-    3. *Grounding (Surface-Anchored Vibration Reading):* Anchors Strands into floors/ground at choke points to read weight, gait, and mass; too many open Grounding lines flood his CNS with ambient rumble.
-  - **Learned Hybrid Applications:**
-    - *Static Adhesion / Wall-Clinging (Learned Pre-U.A.):* Grounding + Arc Step opposite-polarity attraction at zero distance through palms and conductive boot soles across his 170-lb body weight; active energy drain, fails on heavily insulated surfaces.
-    - *Reverse Cobweb Slingshot & Zero-Recoil Terminal Burst (Must Be Trained Up To):* Stacks multiple Threads (e.g., 5–6 Threads / 15–18 Strands) onto converging structures or an opponent, fires attraction simultaneously, then fires a matched center Repulsion Push bundle (e.g., 6 woven Strands) routed through his boot or forearm a split-second before impact—braking his 170-lb mass cleanly and dumping deceleration momentum as a point-blank concussive shockwave without shattering his own limbs. Consumes all stacked lines (e.g., 24 Strands total) and demands split-second timing.
-  - **Hard Limits & Counterplay:** Baseline Vulnerability (ordinary human stats off his lines), Hand-Binding Counter (binding hands halts new web construction), Insulative & Shielded Blind Spots (rubber, non-conductors, Faraday shielding), Charge Dissipation (tags on moving targets bleed into ground within seconds).
-  - **Combat Style (Unarmed):** Purely unarmed martial arts (left-handed parries, joint deflections, anatomical counters), spatial trajectory intuition, terrain improvisation, and pre-set battlefield geometry.
-  - **Hero Costume & Support Gear (Unarmed Loadout):** Dark forest-green and charcoal tactical jacket over a compression base layer, reinforced dark tactical cargo pants, and an acoustic ear-cuff to help regulate auditory/sensory strain (paired with `-1.0` prescription lenses); polymer-reinforced black tactical gloves with exposed or conductive fingertips (for clean Strand deployment and weaving), paired with forearm plating, knee guards, and shock-absorbing tactical boots fitted with conductive contact nodes for full-body Thread routing and wall-adhesion.
+2. **Quirk — ARC THREADS (Emitter) & Unarmed Loadout:**
+  - **Core Engine & Functions:** Large, narrow bio-electrical "battery" used strictly to project and weave **Arc Threads**—bio-electromagnetic tethers with **ZERO thermal or electrocution damage**. Every thread performs only **two functions**: **Pull (attraction)** and **Push (repulsion)**. **1 Arc Thread = 3 Strands weaved together.**
+  - **Deployment & Full-Body Routing:** Originates from fingertips (reluctantly toes in a bare-foot emergency if hands are bound). Routes personal anchor through his conductive suit to any body node (hips, boots, heels, knees, forearms, shoulders) to keep hands free or generate off-axis rotational torque (e.g., corkscrew kicks).
+  - **Entrance Exam Baseline Conditioning:** Already conditioned for **30 to 40 standard Arc Steps** baseline, with full mastery of **wall-clinging / surface adhesion** (zero-distance continuous attraction) and **Push repulsion** maneuvers.
+  - **Continuous Scaling (1/3 Body-Weight Rule):** `1 Arc Thread = 1/3 body weight (~56.7 lbs)`; `F = N * 56.7 lbs`. `3 Threads (170 lbs = 1.0x)` = `1g`, pulling horizontally across `~10–15m` at `~25 mph (~40 km/h)` (and vertical hold threshold); `<3` threads = slower half-paces (`~14–20 mph`); higher counts scale continuously (`v ∝ sqrt(N)`). *Relative Mass:* lighter/unbraced targets yank toward Ben; heavier/braced targets pull Ben toward them. Push = pure repulsion with no innate forward velocity (blast off surfaces, deflect strikes, arrest momentum, or form a repulsive buffer).
+  - **Stealth & Visibility:** Invisible until activation; brief faint blue-white electrostatic flash on kinetic discharge. `1–3 Threads` = virtually zero sensation (completely unnoticed—stealth setups or harmless menace pranks); `4+ Threads` = noticeable prickly, hair-raising static sensation.
+  - **Strain & Recovery Rules:** No artificial cap (`30–40` threads feasible in regular combat; `~200` threads = extreme suit/physical limit). **Strain starts after 30–35 Arc Threads used; chest pains & cranial pressure headaches set in after 40–50+ Arc Threads used.** A **5–15 minute break recovers 75% (three-quarters) of his energy/strain headroom** unless situations are worse than just exhaustion (active injuries follow full recovery rules).
+  - **Signature Mastery Technique — Supersonic Slingshot & Cushion Shock (Must Be Trained Up To):** Weaving `~150–200` threads into a massive Pull (near-supersonic speed), then triggering an equally dense multi-thread Push just before impact as a progressive magnetic buffer—preventing whiplash/self-injury while dumping redirected kinetic shockwave energy directly into the opponent.
+  - **Combat Style (Unarmed):** Off his threads, zero superhuman physical attributes. Unarmed martial arts (left-handed parries, joint deflections, anatomical counters), spatial trajectory intuition, and momentum control.
+  - **Hero Costume & Support Gear (Sanctus):** Templar / Assassin-inspired fitted dark charcoal and forest-green tunic (Ezio Auditore silhouette, split flowing coat-tails, bold crimson Templar / Jerusalem cross front & back) with microscopic conductive suit weave; deep tactical hood with integrated lower-face breather mask (eyes/upper face exposed) for near-supersonic airflow; articulated knight-style polymer-and-alloy gauntlets with exposed/conductive fingertips; heavy-duty tactical boots with shock-absorbing steel toes and conductive sole plates.
 3. **Psyche, Speech, Humor & Conflict Matrix:**
   - **Temperament & Big Five ("Old Soul" Melancholic-Phlegmatic):** Grounded, unhurried, stoic, calm and gentle on the outside with rigid internal moral convictions (Moderate-High Openness, High Conscientiousness, Low-Moderate Extraversion, High Agreeableness, Low-Moderate Neuroticism). Slow-burn introvert who observes first and warms gradually.
   - **Cognitive & Explanation Mechanics:**
@@ -1952,11 +2298,11 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                 new_m = min(100, old_m + training_gain)
                 player["quirk_training_mastery"] = new_m
                 if new_m > old_m:
-                    extra_blocks += f"\n\n> *[Bio-Threading Control +{new_m - old_m}% -> {new_m}%]*"
+                    extra_blocks += f"\n\n> *[Arc Threads Mastery +{new_m - old_m}% -> {new_m}%]*"
 
-            if audit.get("reverse_cobweb_slingshot_unlocked") is True and not player.get("reverse_cobweb_slingshot_unlocked", False):
-                player["reverse_cobweb_slingshot_unlocked"] = True
-                extra_blocks += "\n\n> **[TECHNIQUE UNLOCKED: REVERSE COBWEB SLINGSHOT]** Multi-thread converging Arc Step propulsion mastered!"
+            if audit.get("supersonic_slingshot_unlocked") is True and not player.get("supersonic_slingshot_unlocked", False):
+                player["supersonic_slingshot_unlocked"] = True
+                extra_blocks += "\n\n> **[TECHNIQUE UNLOCKED: SUPERSONIC SLINGSHOT & CUSHION SHOCK]** ~150–200 thread Pull + magnetic Push buffer mastered!"
 
             if audit.get("environment_noise_glare") in SENSORY_ENVIRONMENT_OPTIONS:
                 player["environment_noise_glare"] = audit["environment_noise_glare"]
@@ -1976,13 +2322,8 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
             player["sensory_strain"] = max(0, min(100, player.get("sensory_strain", 0) + strain_delta))
             player["stamina"] = max(0, min(100, player.get("stamina", 100) + stamina_delta))
 
-            mastery_now = int(player.get("quirk_training_mastery", 0))
-            passive_cap = 300 if mastery_now >= 75 else (150 if mastery_now >= 35 else 60)
-            p_delta = _safe_int(audit.get("passive_strands_delta", 0))
-            player["passive_strands_active"] = max(0, min(passive_cap, int(player.get("passive_strands_active", 0)) + p_delta))
-
-            kinetic_spent = max(0, _safe_int(audit.get("active_kinetic_strands_spent", 0)))
-            player["active_kinetic_strands_used"] = int(player.get("active_kinetic_strands_used", 0)) + kinetic_spent
+            threads_spent = max(0, _safe_int(audit.get("arc_threads_spent", 0)))
+            player["arc_threads_used"] = int(player.get("arc_threads_used", 0)) + threads_spent
 
             if audit.get("health_status") in ("Healthy", "Minor Injuries", "Severely Injured", "Hospitalized", "Deceased"):
                 player["health_status"] = audit["health_status"]
@@ -1990,7 +2331,9 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                 player["injuries"] = [str(x) for x in audit["injuries_update"]]
 
             # Compute elapsed time first so duration-based recovery scales accurately
-            if isinstance(audit.get("time_update"), dict):
+            if skip_override:
+                elapsed_secs = 0
+            elif isinstance(audit.get("time_update"), dict):
                 tu = audit["time_update"]
                 old_day = int(player["calendar"].get("day_counter", 1))
                 m_val = tu.get("month", player["calendar"]["month"])
@@ -1999,34 +2342,51 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                 d_val = _safe_int(tu.get("day"), player["calendar"]["day"])
                 player["calendar"]["day"] = max(1, min(MONTH_DAYS.get(player["calendar"]["month"], 30), d_val))
                 player["calendar"]["time"] = str(tu.get("time", player["calendar"]["time"]))
+                player["calendar"]["seconds_remainder"] = 0
                 new_day = max(1, _safe_int(tu.get("day_counter"), old_day))
                 player["calendar"]["day_counter"] = new_day
                 day_diff = max(0, new_day - old_day)
                 elapsed_secs = max(60, day_diff * 86400) if day_diff > 0 else max(0, _safe_int(audit.get("seconds_elapsed"), 3600))
             else:
+                is_combat = bool(audit.get("is_combat_or_intense", False))
+                min_secs = 15 if is_combat else 120
                 if audit.get("seconds_elapsed") is not None:
-                    elapsed_secs = max(0, _safe_int(audit.get("seconds_elapsed"), 120))
+                    elapsed_secs = max(min_secs, _safe_int(audit.get("seconds_elapsed"), min_secs))
                 elif audit.get("minutes_elapsed") is not None:
-                    elapsed_secs = max(0, _safe_int(audit.get("minutes_elapsed"), 2) * 60)
+                    elapsed_secs = max(min_secs, _safe_int(audit.get("minutes_elapsed"), 2) * 60)
                 else:
-                    elapsed_secs = 120
-                if elapsed_secs >= 60:
-                    _advance_calendar(player["calendar"], elapsed_secs // 60)
+                    elapsed_secs = min_secs
+                _advance_calendar_seconds(player["calendar"], elapsed_secs)
 
-            # Active Kinetic Burst Pool recovery (~1-2 min low-output breather) & overload check
-            if kinetic_spent == 0 and (elapsed_secs >= 120 or bool(audit.get("is_resting_or_recovering", False))):
-                if player["active_kinetic_strands_used"] > 0:
-                    player["active_kinetic_strands_used"] = 0
-            elif kinetic_spent == 0 and elapsed_secs >= 60:
-                player["active_kinetic_strands_used"] = max(0, player["active_kinetic_strands_used"] - 15)
+            # Arc Threads Exhaustion Recovery (5-15 min break recovers 75% unless worse than exhaustion)
+            is_only_exhaustion = (player.get("health_status", "Healthy") == "Healthy") and (not player.get("injuries"))
+            if is_only_exhaustion and threads_spent == 0 and (elapsed_secs >= 300 or bool(audit.get("is_resting_or_recovering", False))):
+                if elapsed_secs >= 300:
+                    old_threads = player["arc_threads_used"]
+                    player["arc_threads_used"] = int(old_threads * 0.25)
+                    stamina_missing = 100 - player["stamina"]
+                    player["stamina"] = min(100, player["stamina"] + round(stamina_missing * 0.75))
+                    player["sensory_strain"] = max(0, round(player["sensory_strain"] * 0.25))
+                    if old_threads > 0 or stamina_missing > 0:
+                        extra_blocks += (
+                            f"\n\n> *[5–15m Breather — Recovered 75% battery & strain headroom "
+                            f"(Stamina `{player['stamina']}%`, Strain `{player['sensory_strain']}%`, Arc Threads `{player['arc_threads_used']}`).]*"
+                        )
 
-            if player["active_kinetic_strands_used"] > 30 and player["health_status"] != "Deceased":
-                over_amt = player["active_kinetic_strands_used"] - 30
-                player["stamina"] = max(0, player["stamina"] - 10)
-                player["sensory_strain"] = min(100, player["sensory_strain"] + 15)
+            # Arc Threads Strain Thresholds (starts at 30-35 Arc Threads; chest pains & headaches after 40-50+)
+            t_used = player["arc_threads_used"]
+            if t_used >= 40 and threads_spent > 0 and player["health_status"] != "Deceased":
+                player["stamina"] = max(0, player["stamina"] - 12)
+                player["sensory_strain"] = min(100, player["sensory_strain"] + 20)
                 extra_blocks += (
-                    f"\n\n> **[ACTIVE KINETIC BURST OVERLOAD ({player['active_kinetic_strands_used']}/30 Strands, +{over_amt} over)]** "
-                    "Chest tightness, stamina drop (-10%), and cranial pressure (+15% Strain) spike—needs a 1–2 minute low-output breather."
+                    f"\n\n> **[HEAVY ARC THREAD STRAIN ({t_used} Arc Threads / {t_used * 3} Strands)]** "
+                    "Chest pains and cranial pressure headaches set in—needs a 5–15 minute break to recover 75%."
+                )
+            elif 30 <= t_used < 40 and threads_spent > 0 and player["health_status"] != "Deceased":
+                player["stamina"] = max(0, player["stamina"] - 5)
+                player["sensory_strain"] = min(100, player["sensory_strain"] + 8)
+                extra_blocks += (
+                    f"\n\n> *[Early Arc Thread Strain ({t_used} Arc Threads / {t_used * 3} Strands) — fatigue starting to register.]*"
                 )
 
             # 3-Stage D100 Recovery System (Severity -> Duration -> Duration-Scaled Amount Recovered)
@@ -2165,11 +2525,9 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
             pts_str = f" · Pts `V:{metrics['villain_points']}`"
 
         mastery_pct = int(player.get("quirk_training_mastery", 0))
-        p_cap = 300 if mastery_pct >= 75 else (150 if mastery_pct >= 35 else 60)
-        p_act = int(player.get("passive_strands_active", 0))
-        k_act = int(player.get("active_kinetic_strands_used", 0))
-        slingshot_str = " · `Slingshot`" if player.get("reverse_cobweb_slingshot_unlocked") else ""
-        mastery_str = f" · Passive `{p_act}/{p_cap}s` · Kinetic `{k_act}/30s` · Mastery `{mastery_pct}%`{slingshot_str}"
+        t_act = int(player.get("arc_threads_used", 0))
+        slingshot_str = " · `Supersonic`" if player.get("supersonic_slingshot_unlocked") else ""
+        mastery_str = f" · Threads `{t_act}` (`{t_act * 3}s`) · Mastery `{mastery_pct}%`{slingshot_str}"
         assistant_turns = sum(1 for m in st.session_state.messages if m["role"] == "assistant")
         quicksave_tag = " · `Auto Quick-Saved`" if (assistant_turns > 0 and assistant_turns % 10 == 0) else ""
 
@@ -2412,11 +2770,11 @@ with st.sidebar:
             "Narrate the scene strictly honoring this outcome. Do not overturn the roll.]"
         )
 
-    st.subheader("Bio-Threading Training")
+    st.subheader("Arc Threads Training")
     mastery = max(0, min(100, int(player.get("quirk_training_mastery", 0))))
     st.progress(
         mastery / 100.0,
-        text=f"Control & Range Mastery: {mastery}% (10–20m -> ~50m via Training & Node Isolation)"
+        text=f"Arc Threads Conditioning & Control: {mastery}%"
     )
     tr_c1, tr_c2 = st.columns(2)
     with tr_c1:
@@ -2430,11 +2788,11 @@ with st.sidebar:
             save_slot(st.session_state.active_slot, state, st.session_state.messages)
             st.rerun()
     slingshot_checked = st.checkbox(
-        "Reverse Cobweb Slingshot (Trained)",
-        value=bool(player.get("reverse_cobweb_slingshot_unlocked", False))
+        "Supersonic Slingshot & Cushion Shock (Trained)",
+        value=bool(player.get("supersonic_slingshot_unlocked", False))
     )
-    if slingshot_checked != bool(player.get("reverse_cobweb_slingshot_unlocked", False)):
-        player["reverse_cobweb_slingshot_unlocked"] = slingshot_checked
+    if slingshot_checked != bool(player.get("supersonic_slingshot_unlocked", False)):
+        player["supersonic_slingshot_unlocked"] = slingshot_checked
         save_slot(st.session_state.active_slot, state, st.session_state.messages)
         st.rerun()
 
@@ -2498,20 +2856,19 @@ with st.sidebar:
     st.progress(max(0, min(100, player["stamina"])) / 100, text=f"Physical Stamina: {player['stamina']}%")
     st.progress(max(0, min(100, player["sensory_strain"])) / 100, text=f"Sensory Strain (Headache / Chest Tightness): {player['sensory_strain']}%")
 
-    m_now = int(player.get("quirk_training_mastery", 0))
-    p_cap = 300 if m_now >= 75 else (150 if m_now >= 35 else 60)
-    p_act = max(0, int(player.get("passive_strands_active", 0)))
-    k_act = max(0, int(player.get("active_kinetic_strands_used", 0)))
-    st.progress(min(1.0, p_act / max(1, p_cap)), text=f"Passive Webbing Pool: {p_act} / {p_cap} Strands")
-    st.progress(min(1.0, k_act / 30.0), text=f"Active Kinetic Burst Pool: {k_act} / 30 Strands ({k_act // 3}/10 Std Threads)")
-    if k_act > 0 and st.button("1–2m Breather (Reset Kinetic Burst)", use_container_width=True):
-        player["active_kinetic_strands_used"] = 0
-        save_slot(st.session_state.active_slot, state, st.session_state.messages)
-        st.rerun()
+    t_act = max(0, int(player.get("arc_threads_used", 0)))
+    st.progress(min(1.0, t_act / 50.0), text=f"Arc Threads Used: {t_act} ({t_act * 3} Strands) · Strain: 30–35 | Pain: 40–50+")
+    if t_act > 0 and st.button("5–15m Breather (Recover 75%)", use_container_width=True):
+        if player.get("health_status", "Healthy") == "Healthy" and not player.get("injuries"):
+            player["arc_threads_used"] = int(t_act * 0.25)
+            player["stamina"] = min(100, player["stamina"] + round((100 - player["stamina"]) * 0.75))
+            player["sensory_strain"] = max(0, round(player["sensory_strain"] * 0.25))
+            save_slot(st.session_state.active_slot, state, st.session_state.messages)
+            st.rerun()
 
     curr_mode = player.get("sensory_mode", SENSORY_MODE_OPTIONS[0])
     selected_mode = st.selectbox(
-        "Bio-Threading Active Mode",
+        "Arc Threads Active Mode",
         SENSORY_MODE_OPTIONS,
         index=SENSORY_MODE_OPTIONS.index(curr_mode) if curr_mode in SENSORY_MODE_OPTIONS else 0
     )
@@ -2530,8 +2887,8 @@ with st.sidebar:
         player["environment_noise_glare"] = selected_env
         save_slot(st.session_state.active_slot, state, st.session_state.messages)
 
-    lenses_checked = st.checkbox("Wearing Corrective Lenses (-1.0)", value=bool(player.get("wearing_lenses", True)))
-    if lenses_checked != player.get("wearing_lenses", True):
+    lenses_checked = st.checkbox("Wearing Corrective Lenses (-1.00)", value=bool(player.get("wearing_lenses", False)))
+    if lenses_checked != player.get("wearing_lenses", False):
         player["wearing_lenses"] = lenses_checked
         save_slot(st.session_state.active_slot, state, st.session_state.messages)
 
@@ -2712,7 +3069,7 @@ if player.get("health_status") == "Deceased":
     st.error("Ben is **Deceased**. Use **Undo** above or **Reset** in the sidebar to continue.")
     st.stop()
 
-if submission := st.chat_input("Type or tap the mic to speak Ben's action...", accept_audio=True):
+if submission := st.chat_input("Speak Ben's action, or /skip to [event] / [block|day|arc] + what Ben did...", accept_audio=True):
     if not api_key:
         st.warning(f"Please enter your {key_label} in the sidebar (or set {key_env} in Streamlit Secrets) first.")
         st.stop()
@@ -2725,11 +3082,27 @@ if submission := st.chat_input("Type or tap the mic to speak Ben's action...", a
             prompt = f"{prompt} {spoken}".strip() if prompt else spoken
 
     if prompt:
-        push_undo(state, st.session_state.messages)
-        st.session_state.messages.append({"role": "user", "content": prompt})
-        save_slot(st.session_state.active_slot, state, st.session_state.messages)
-        with st.chat_message("user"):
-            st.markdown(prompt)
+        if prompt.strip().lower().startswith("/skip"):
+            ok, skip_msg, skip_dir = _apply_skip_command(state, prompt)
+            if not ok:
+                st.info(skip_msg)
+                st.stop()
+            push_undo(state, st.session_state.messages)
+            cal_now = state["player"]["calendar"]
+            skip_user_text = f"*[Time Skip: `{prompt.strip()}` -> {cal_now['month']} {cal_now['day']} · {cal_now['time']} ({skip_msg})]*"
+            st.session_state.pending_roll_directive = skip_dir
+            st.session_state.messages.append({"role": "user", "content": skip_user_text})
+            save_slot(st.session_state.active_slot, state, st.session_state.messages)
+            with st.chat_message("user"):
+                st.markdown(skip_user_text)
+            generate_reply(provider, api_key, model_name, st.session_state.active_slot, state, skip_override=True)
+            st.rerun()
+        else:
+            push_undo(state, st.session_state.messages)
+            st.session_state.messages.append({"role": "user", "content": prompt})
+            save_slot(st.session_state.active_slot, state, st.session_state.messages)
+            with st.chat_message("user"):
+                st.markdown(prompt)
 
-        generate_reply(provider, api_key, model_name, st.session_state.active_slot, state)
-        st.rerun()
+            generate_reply(provider, api_key, model_name, st.session_state.active_slot, state)
+            st.rerun()
