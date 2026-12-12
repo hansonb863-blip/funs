@@ -108,13 +108,13 @@ ARC_SYSTEM_PROFILES = {
     },
     "quirk_apprehension": {
         "key": "quirk_apprehension",
-        "canon_anchors": "Apr 7 Integration Orientation first, then Hound Dog runs Ben through the same 8-event Quirk Apprehension Test structure as Class 1-A (50m dash, grip strength, standing long jump, repeated side steps, ball throw, seated toe-touch, sit-ups, long-distance run—Quirks allowed), run in Hound Dog's own distinct gruff, counseling/guidance-oriented style (no expulsion threat; while Class 1-A does Aizawa's test separately).",
+        "canon_anchors": "Apr 7 Day 1 Sequence: (1) Integration Homeroom Intro (08:25) — Ben, Liam Vance, and Hana Lindqvist introduce themselves and share something specific Hound Dog asks them to tell about themselves; (2) Department Split — Liam goes to Support Dept/Power Loader and Hana goes to General Studies for department walkthroughs & expectations; (3) While they do that, Hound Dog takes Ben alone (in U.A. gym uniform) for a simple, straightforward 8-event Quirk Apprehension Test (50m dash, grip strength, standing long jump, repeated side steps, ball throw, seated toe-touch, sit-ups, long-distance run—Quirks allowed; no theatrics or expulsion bluff).",
         "improv_rules": "Allow clever Arc Threads applications (Pull, Push, Wall-Clinging, 1/3 body-weight scaling) across the 8 events (dash, ball throw, jump, grip); Hound Dog's impression shifts with effort, pacing, and restraint.",
         "default_data": {"test_scores": [], "quirk_creativity_bonus": 0, "instructor_impression": 0},
     },
     "battle_trial": {
         "key": "battle_trial",
-        "canon_anchors": "Apr 8 Start of Term 1: Ben conducts separate Ground Beta drills with Hound Dog in another sector while Class 1-A runs All Might's Battle Trials.",
+        "canon_anchors": "Apr 8 Battle Trial Day: Hero Costumes ALWAYS arrive today (delivered in numbered wall briefcases—never before April 8). Ben suits up in Mark I and conducts separate Ground Beta drills with Hound Dog while Class 1-A runs All Might's Battle Trials.",
         "improv_rules": "Branch on stealth/containment vs. direct combat and partner coordination; collateral damage penalizes MVP grade.",
         "default_data": {"objective_secured": False, "teammate_coordination": 0, "combat_efficiency": 0, "tactical_improvisation": 0, "collateral_damage": 0},
     },
@@ -351,7 +351,7 @@ DEFAULT_FIRST_YEAR_UA_SCHEDULE = {
 }
 
 CANON_CHARACTER_VOICES = {
-    "Hound Dog": "Gruff, fiercely protective, disciplined guidance counselor and Integration homeroom teacher; barks or growls out of frustration when stressed before catching himself and speaking clearly.",
+    "Hound Dog": "Ryo Inui (Hound Dog) — U.A. Lifestyle Guidance Counselor & Integration Homeroom Teacher. Imposing, broad-shouldered Pro Hero with a bloodhound head, spiked collar/muzzle guard, and sharp sense of smell/hearing (picks up sweat, tension, and unspoken stress immediately). Speaks in a deep, gravelly, blunt, practical cadence. When agitated, frustrated, or worried about students hiding injuries or breaking rules, he slips into sudden unintelligible barking/growling (e.g., 'GRR—ARF!—') before catching himself, clearing his throat, apologizing gruffly, and translating clearly. Fiercely protective of his three Integration students, zero theatrical cruelty (no fake expulsion stunts), direct about safety/paperwork, and respects quiet grit and honesty.",
     "Liam Vance": "Practical, mildly sarcastic, perpetually tired UK transfer tinkering in Support Studio coveralls; trades dry, low-energy banter with Ben and stays focused on gear repairs rather than hero drama.",
     "Hana Lindqvist": "Polite, organized, observant Swedish transfer; speaks cleanly and shares crisp hero-law and kanji lecture notes with Ben without hovering.",
     "Karen Hanson": "Warm, practical, quietly resilient healthcare-worker mother; checks on Ben's health and meals in grounded, understated ways without hovering.",
@@ -723,8 +723,9 @@ def calculate_arc_outcome(arc_order: int, metrics: dict, arc: dict | None = None
         rp = calculate_rescue_points(metrics.get("rescue_events", []), vp) if metrics.get("rescue_events") else max(0, _safe_int(metrics.get("rescue_points", 0)))
         written = max(0, min(100, _safe_int(bucket.get("written_score", 0))))
         total_practical = vp + rp
-        passed = total_practical >= 45 or (total_practical >= 30 and written >= 70)
-        grade = "S" if total_practical >= 75 else "A" if total_practical >= 55 else "B" if passed else "C"
+        # Canon U.A. Hero Course top-36 cutoff: ~36+ practical points standalone, or 30+ practical paired with solid written (>=65)
+        passed = total_practical >= 36 or (total_practical >= 30 and written >= 65)
+        grade = "S" if total_practical >= 70 else "A" if total_practical >= 55 else "B" if passed else "C"
         return {
             "villain_points": vp,
             "rescue_points": rp,
@@ -853,39 +854,59 @@ def roll_ben_aspects(user_action: str, state: dict) -> dict:
     else:
         talking_to_woman = bool(FEMALE_KEYWORD_PATTERN.search(npcs_lower))
 
+    def _npc_mentioned(npc_name: str, text: str) -> bool:
+        n_low = npc_name.lower()
+        if n_low in text:
+            return True
+        aliases = CHARACTER_ALIASES.get(npc_name, [])
+        if any(al in text for al in aliases):
+            return True
+        return any(tok in text for tok in re.findall(r"[a-z]{4,}", n_low))
+
     matched_rel_scores = [
         int(score) for npc, score in rels.items()
-        if isinstance(score, int) and npc.lower() in action_lower
+        if isinstance(score, (int, float)) and _npc_mentioned(npc, action_lower)
     ]
     if not matched_rel_scores:
         matched_rel_scores = [
             int(score) for npc, score in rels.items()
-            if isinstance(score, int) and npc.lower() in npcs_lower
+            if isinstance(score, (int, float)) and _npc_mentioned(npc, npcs_lower)
         ]
     rel_score = max(matched_rel_scores) if matched_rel_scores else 30
 
-    # 1. Social / Charisma D100 (Slow-burn introvert; awkward around women)
-    if talking_to_woman:
-        if rel_score >= 81:
-            soc_target = 45
-        elif rel_score >= 51:
-            soc_target = 65
-        else:
-            soc_target = 85  # High bar (85+) for smooth talk with unfamiliar/acquaintance women
-        soc_context = "talking to a woman (slow-burn introvert awkwardness penalty)"
-    else:
-        soc_target = 40 if rel_score >= 51 else 65
-        soc_context = "general social interaction (slow-burn introvert baseline)"
+    npcs_list = [str(x).strip() for x in (ledger.get("npcs_present") or []) if str(x).strip() and "none" not in str(x).lower()]
+    has_social_context = bool(npcs_list) or bool(matched_rel_scores) or action_has_female or action_has_male or any(
+        w in action_lower for w in ("say", "ask", "talk", "speak", "tell", "reply", "greet", "nod", "answer")
+    )
 
-    soc_roll = random.randint(1, 100)
-    if soc_roll >= soc_target:
-        soc_tier = "SMOOTH_COMPOSED (Lands polite poise or dry humor cleanly; positive impression)"
-    elif soc_roll >= soc_target - 25:
-        soc_tier = "SLIGHTLY_AWKWARD (Stiff posture, overly literal, or pauses too long; mild comedic awkwardness)"
-    elif soc_roll >= 20:
-        soc_tier = "NOTICEABLY_AWKWARD (Fumbles phrasing, deadpan misfire, or stiff knee-bouncing; minor relationship friction)"
+    # 1. Social / Charisma D100 (Slow-burn introvert; awkward around women)
+    if not has_social_context:
+        soc_roll = None
+        soc_target = None
+        soc_context = "solo action (no active social interaction)"
+        soc_tier = "N/A_SOLO (No social check needed)"
     else:
-        soc_tier = "SOCIAL_TRAINWRECK (Comedically blunt, blanks out, or says the exact wrong literal thing; clear relationship dip)"
+        if talking_to_woman:
+            if rel_score >= 81:
+                soc_target = 45
+            elif rel_score >= 51:
+                soc_target = 65
+            else:
+                soc_target = 85  # High bar (85+) for smooth talk with unfamiliar/acquaintance women
+            soc_context = "talking to a woman (slow-burn introvert awkwardness penalty)"
+        else:
+            soc_target = 40 if rel_score >= 51 else 65
+            soc_context = "general social interaction (slow-burn introvert baseline)"
+
+        soc_roll = random.randint(1, 100)
+        if soc_roll >= soc_target:
+            soc_tier = "SMOOTH_COMPOSED (Lands polite poise or dry humor cleanly; positive impression)"
+        elif soc_roll >= soc_target - 25:
+            soc_tier = "SLIGHTLY_AWKWARD (Stiff posture, overly literal, or pauses too long; mild comedic awkwardness)"
+        elif soc_roll >= 20:
+            soc_tier = "NOTICEABLY_AWKWARD (Fumbles phrasing, deadpan misfire, or stiff knee-bouncing; minor relationship friction)"
+        else:
+            soc_tier = "SOCIAL_TRAINWRECK (Comedically blunt, blanks out, or says the exact wrong literal thing; clear relationship dip)"
 
     # 2. Strategy & Planning D100 (Tactical mind bonus -> easier target)
     strain = int(player.get("sensory_strain", 0))
@@ -903,7 +924,9 @@ def roll_ben_aspects(user_action: str, state: dict) -> dict:
         strat_tier = "FLAWED_READ (Overthinks a detail or misses an unexpected variable)"
 
     # 3. Tactics / Execution D100 (Physical & Quirk execution)
-    exec_target = 45 + (15 if stamina < 40 else 0) + (15 if strain >= 60 else 0) - (5 if mastery >= 40 else 0) - (5 if mastery >= 75 else 0)
+    h_stat = player.get("health_status", "Healthy")
+    injury_pen = 8 if h_stat == "Minor Injuries" else 20 if h_stat == "Severely Injured" else 35 if h_stat == "Hospitalized" else 0
+    exec_target = 45 + (15 if stamina < 40 else 0) + (15 if strain >= 60 else 0) + injury_pen - (5 if mastery >= 40 else 0) - (5 if mastery >= 75 else 0)
     exec_target = max(20, min(85, exec_target))
     exec_roll = random.randint(1, 100)
     if exec_roll >= 80:
@@ -916,7 +939,7 @@ def roll_ben_aspects(user_action: str, state: dict) -> dict:
         exec_tier = "BOTCHED_COUNTERED (Slips up, takes a hit, or suffers strain spike)"
 
     return {
-        "social_charisma": {"roll": soc_roll, "needed": f"{soc_target}+", "context": soc_context, "outcome": soc_tier},
+        "social_charisma": {"roll": soc_roll, "needed": f"{soc_target}+" if soc_target is not None else "N/A", "context": soc_context, "outcome": soc_tier},
         "strategy_planning": {"roll": strat_roll, "needed": f"{strat_target}+", "outcome": strat_tier},
         "tactics_execution": {"roll": exec_roll, "needed": f"{exec_target}+", "outcome": exec_tier},
     }
@@ -1450,6 +1473,88 @@ def _advance_calendar_seconds(cal, seconds_elapsed: int):
         _advance_calendar(cal, mins)
 
 
+def _parse_hhmm_minutes(time_str: str) -> int:
+    try:
+        hh, mm = [int(x) for x in str(time_str).strip().split(":")[:2]]
+        return hh * 60 + mm
+    except Exception:
+        return 8 * 60 + 30
+
+
+def _get_active_timed_event(state: dict) -> dict | None:
+    """Return strict start/end clock bounds when Ben is inside a canon timed exam/event."""
+    player = state.get("player", {})
+    gs = state.get("game_state", {})
+    cal = player.get("calendar", {})
+    arc_order = int(gs.get("current_arc_order", 1))
+    month = str(cal.get("month", ""))
+    day = int(cal.get("day", 1))
+    cur_min = _parse_hhmm_minutes(cal.get("time", "08:30"))
+    cur_sec = cur_min * 60 + int(cal.get("seconds_remainder", 0))
+    loc = str(player.get("scene_location", "")).lower()
+
+    # Feb 26 Written Exam: 09:00 - 10:30 SHARP
+    if arc_order == 1 and month == "February" and day == 26 and (9 * 60 <= cur_min < 10 * 60 + 30):
+        if "written" in loc or cur_min < 10 * 60 + 30:
+            end_sec = (10 * 60 + 30) * 60
+            return {
+                "name": "U.A. Written Entrance Exam",
+                "start_str": "09:00",
+                "end_str": "10:30",
+                "end_min": 10 * 60 + 30,
+                "remaining_secs": max(0, end_sec - cur_sec),
+                "duration_min": 90,
+            }
+
+    # Feb 26 Practical Exam (Battle Center C): 11:30 - 11:40 SHARP (10:00 limit)
+    if arc_order == 1 and month == "February" and day == 26 and (11 * 60 + 30 <= cur_min < 11 * 60 + 40):
+        if "battle center" in loc or "practical" in loc or "arena" in loc or "exam" in loc:
+            end_sec = (11 * 60 + 40) * 60
+            return {
+                "name": "U.A. Battle Center C Practical Exam (10-Minute Limit)",
+                "start_str": "11:30",
+                "end_str": "11:40",
+                "end_min": 11 * 60 + 40,
+                "remaining_secs": max(0, end_sec - cur_sec),
+                "duration_min": 10,
+            }
+
+    # Jul 5 First-Term Practical Final Exam: 13:25 - 13:55 SHARP (30:00 limit)
+    if month == "July" and day == 5 and (13 * 60 + 25 <= cur_min < 13 * 60 + 55):
+        if "practical" in loc or "exam" in loc or "ground" in loc:
+            end_sec = (13 * 60 + 55) * 60
+            return {
+                "name": "First-Term Practical Final Exam (30-Minute Limit)",
+                "start_str": "13:25",
+                "end_str": "13:55",
+                "end_min": 13 * 60 + 55,
+                "remaining_secs": max(0, end_sec - cur_sec),
+                "duration_min": 30,
+            }
+
+    return None
+
+
+def _enforce_timed_event_clock(pre_ev: dict | None, state: dict, narrative: str = "", user_action: str = ""):
+    """Clamp/snap calendar clock to the timed event's exact end_str unless an outside interruption occurred."""
+    if not pre_ev:
+        return
+    combined = f"{user_action} {narrative}".lower()
+    # Allow overshoot only if an explicit outside interruption/emergency broke the timer
+    if any(k in combined for k in ("villain attack", "ambush", "alarm", "evacuat", "exam halted", "exam suspended", "cancelled")):
+        return
+    cal = state["player"]["calendar"]
+    cur_min = _parse_hhmm_minutes(cal.get("time", "08:30"))
+    end_min = int(pre_ev["end_min"])
+    ended_in_prose = any(k in narrative.lower() for k in (
+        "time's up", "time is up", "buzzer", "horn blares", "horn sounds",
+        "exam is over", "practical exam ends", "pencils down", "put your pencils down",
+    ))
+    if cur_min > end_min or (ended_in_prose and cur_min != end_min):
+        cal["time"] = pre_ev["end_str"]
+        cal["seconds_remainder"] = 0
+
+
 STORY_MILESTONES = [
     (1, "February", 26, "09:00", "U.A. Written Exam (09:00–10:30)", "U.A. High — Written Exam Hall"),
     (1, "February", 26, "10:45", "Present Mic's Main Auditorium Briefing", "U.A. High — Main Auditorium"),
@@ -1518,6 +1623,25 @@ def _calendar_days_between(cur_arc: int, m1: str, d1: int, tgt_arc: int, m2: str
         total += MONTH_DAYS.get(MONTHS[s % 12], 30)
     total += day2
     return max(0, total)
+
+
+_WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+
+
+def _get_academic_weekday(arc_order: int, month: str, day: int) -> str:
+    """Exact weekday anchored to Feb 26 (Year 1) = Wednesday across the full 2-year academic timeline."""
+    days_from_feb26 = _calendar_days_between(1, "February", 26, max(1, int(arc_order)), month, int(day))
+    return _WEEKDAYS[(2 + days_from_feb26) % 7]
+
+
+def _sanitize_hhmm(time_str: str, fallback: str = "08:30") -> str:
+    try:
+        parts = str(time_str).strip().split(":")
+        hh = max(0, min(23, int(parts[0])))
+        mm = max(0, min(59, int(parts[1]))) if len(parts) > 1 else 0
+        return f"{hh:02d}:{mm:02d}"
+    except Exception:
+        return fallback
 
 
 NAMED_MILESTONE_KEYWORDS = [
@@ -1687,7 +1811,7 @@ def _apply_skip_command(state: dict, raw_cmd: str):
                     (9 * 60, "09:00", "Written Exam (09:00–10:30)", "U.A. High — Written Exam Hall"),
                     (10 * 60 + 45, "10:45", "Present Mic's Main Auditorium Briefing", "U.A. High — Main Auditorium"),
                     (11 * 60 + 30, "11:30", "Battle Center C Practical Exam", "U.A. High — Battle Center C"),
-                    (11 * 60 + 45, "11:45", "Post-Practical Dismissal", "U.A. High — Main Gate"),
+                    (11 * 60 + 40, "11:40", "Practical Exam Buzzer & Dismissal", "U.A. High — Battle Center C Exit"),
                 ]
                 nxt = next((b for b in exam_blocks if b[0] > cur_mins), None)
                 if nxt:
@@ -1832,6 +1956,14 @@ def _apply_skip_command(state: dict, raw_cmd: str):
         f"at {player.get('scene_location')}. Milestone: {label}.{between_clause} "
         "Open this new moment immediately with Ben arriving/present at the exact updated date, time, and location.]"
     )
+    # Ensure skipping past the Feb 26 Written Exam doesn't leave written_score stuck at 0
+    if (int(gs.get("current_arc_order", 1)) >= 2) or (
+        cal.get("month") == "February" and int(cal.get("day", 26)) == 26 and _parse_hhmm_minutes(cal.get("time", "08:30")) >= 10 * 60 + 30
+    ) or cal.get("month") != "February":
+        ee_bucket = get_arc_score_bucket(state["arc_metrics"], 1, get_active_arc(state, 1))
+        if _safe_int(ee_bucket.get("written_score", 0)) == 0:
+            ee_bucket["written_score"] = 76
+
     return True, label, directive
 
 def _get_gear_tier_info(outfit_key: str) -> tuple[str, str, int, int, int]:
@@ -2061,7 +2193,7 @@ def _filter_lore_for_turn(state, allow_rescue_reveal: bool = False):
     return filtered
 
 
-def _compact_player_for_llm(player: dict) -> dict:
+def _compact_player_for_llm(player: dict, arc_order: int = 1) -> dict:
     """Return a token-lean player snapshot for LLM prompts without static bloat."""
     compact = {
         k: v for k, v in player.items()
@@ -2074,27 +2206,14 @@ def _compact_player_for_llm(player: dict) -> dict:
     sched = player.get("first_year_ua_schedule", {})
     if isinstance(sched, dict) and sched:
         cal = player.get("calendar", {})
-        weekdays = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
-        # Compute exact calendar-anchored weekday from (month, day), anchored to Feb 26 = Wednesday (index 2)
         m_name = cal.get("month", "February")
         d_num = max(1, _safe_int(cal.get("day", 26), 26))
+        eff_arc = max(1, _safe_int(arc_order, _safe_int(player.get("current_arc_order", 1), 1)))
         if m_name in MONTHS:
-            m_idx = MONTHS.index(m_name)
-            # Academic year starts February (index 1, day 26)
-            days_from_feb26 = -26 + d_num
-            if m_idx == 1:
-                pass
-            elif m_idx > 1:
-                for mi in range(1, m_idx):
-                    days_from_feb26 += MONTH_DAYS[MONTHS[mi]]
-            else:
-                # January of following year (after December)
-                for mi in range(1, 12):
-                    days_from_feb26 += MONTH_DAYS[MONTHS[mi]]
-            wd = weekdays[(2 + days_from_feb26) % 7]
+            wd = _get_academic_weekday(eff_arc, m_name, d_num)
         else:
             day_counter = max(1, _safe_int(cal.get("day_counter", 1), 1))
-            wd = weekdays[(2 + day_counter - 1) % 7]
+            wd = _WEEKDAYS[(2 + day_counter - 1) % 7]
         compact["current_weekday"] = wd
         if wd in sched:
             compact["todays_ua_schedule"] = sched[wd]
@@ -2234,11 +2353,21 @@ def _build_live_constraints(state, last_user_action: str = ""):
     else:
         exam_lock = ""
 
-    school_schedule_note = (
-        "\n- First-Year U.A. Baseline Schedule (Mon–Fri) & Brand-New Pilot Program: The Integration Program is a brand-new, first-ever pilot program created specifically for this school year—it has NEVER been done before (no upperclassmen, alumni, or prior cohorts). "
-        "Follow `first_year_ua_schedule` in `PLAYER PROFILE & STATE` for normal school days (08:25–08:40 Morning Homeroom with Hound Dog, Periods 1–4 shared academics, 12:35–13:25 Lunch Break at Lunch Rush Cafeteria, 13:25–15:15 Periods 5 & 6 Department Split [Ben: Hero Course/Ground Beta; Liam: Support Studio w/ Power Loader; Hana: General Studies], 15:20–15:40 Dismissal with Hound Dog) unless a specific canon arc event overrides that day."
-        if status in ("INTEGRATION_HERO", "GENERAL_STUDIES_FALLBACK") else ""
-    )
+    cur_weekday = _get_academic_weekday(arc_order, cal.get("month", "February"), _safe_int(cal.get("day", 26), 26))
+    is_weekend = cur_weekday in ("Saturday", "Sunday")
+    if status in ("INTEGRATION_HERO", "GENERAL_STUDIES_FALLBACK"):
+        if is_weekend:
+            school_schedule_note = (
+                f"\n- Weekend ({cur_weekday}) & Brand-New Pilot Program: No normal U.A. classes today unless a specific canon event overrides it. "
+                "The Integration Program is a brand-new, first-ever pilot program created specifically for this school year (no upperclassmen or prior cohorts)."
+            )
+        else:
+            school_schedule_note = (
+                f"\n- First-Year U.A. Baseline Schedule ({cur_weekday}) & Brand-New Pilot Program: The Integration Program is a brand-new, first-ever pilot program created specifically for this school year—it has NEVER been done before (no upperclassmen, alumni, or prior cohorts). "
+                "Follow `first_year_ua_schedule` in `PLAYER PROFILE & STATE` for normal school days (08:25–08:40 Morning Homeroom with Hound Dog, Periods 1–4 shared academics, 12:35–13:25 Lunch Break at Lunch Rush Cafeteria, 13:25–15:15 Periods 5 & 6 Department Split [Ben: Hero Course/Ground Beta; Liam: Support Studio w/ Power Loader; Hana: General Studies], 15:20–15:40 Dismissal with Hound Dog) unless a specific canon arc event overrides that day."
+            )
+    else:
+        school_schedule_note = ""
 
     ben_int_text = arc.get("ben_integration", "N/A")
     div_bound_text = arc.get("divergence_boundaries", "N/A")
@@ -2249,6 +2378,33 @@ def _build_live_constraints(state, last_user_action: str = ""):
         improv_text = re.sub(r"\band\s+silent\s+rescue_events\b", "", improv_text, flags=re.IGNORECASE)
         improv_text = _redact_rescue_spoilers(improv_text)
 
+    timed_ev = _get_active_timed_event(state)
+    if timed_ev:
+        rem_m, rem_s = divmod(int(timed_ev["remaining_secs"]), 60)
+        timed_event_note = (
+            f"\n- STRICT TIMED EVENT ACTIVE: {timed_ev['name']} ({timed_ev['start_str']}–{timed_ev['end_str']} SHARP) | "
+            f"Remaining Clock: {rem_m}m {rem_s:02d}s. NEVER exceed {timed_ev['end_str']} unless an explicit outside emergency interrupts it; "
+            f"if the buzzer/time-up sounds this turn, it ends at EXACTLY {timed_ev['end_str']}."
+        )
+    else:
+        timed_event_note = ""
+
+    sec_rem_val = int(cal.get("seconds_remainder", 0))
+    sec_rem_str = f":{sec_rem_val:02d}" if sec_rem_val > 0 else ""
+    _m_now = cal.get("month", "February")
+    _d_now = _safe_int(cal.get("day", 26), 26)
+    if arc_order <= 2 or (_m_now == "February") or (_m_now == "March") or (_m_now == "April" and _d_now < 8):
+        costume_lock_note = "\n- HERO COSTUME LOCK: Ben's Mark I Hero Costume has NOT arrived yet. Hero Costumes ALWAYS arrive on April 8 (the day of the Battle Trials)—never earlier."
+    elif arc_order == 3 or (_m_now == "April" and _d_now == 8):
+        costume_lock_note = "\n- HERO COSTUME ARRIVAL (APRIL 8 — BATTLE TRIAL DAY): Ben's Mark I Hero Costume (`hero_costume`) arrives TODAY in a numbered wall briefcase before Ground Beta training."
+    else:
+        costume_lock_note = ""
+
+    chrono_fog_note = (
+        f"\n- CHRONOLOGICAL FOG OF WAR: Today is strictly {cur_weekday}, {cal['month']} {cal['day']}. "
+        "NEVER foreshadow, hint at, or leak later-dated beats within this same arc (e.g., on Feb 26 never hint at Mar 5 results; "
+        "on Apr 9 never hint at Apr 17 USJ; on May 13 never hint at May 15 Stain; on Jul 1 never hint at Jul 7 Mall)."
+    )
     return (
         f"[LIVE CONSTRAINTS]\n"
         f"- Enrollment Status: {status}{status_override}\n"
@@ -2260,7 +2416,7 @@ def _build_live_constraints(state, last_user_action: str = ""):
         f"- Ben's Integration Track (WITH Ben): {ben_int_text}\n"
         f"- Small Canon & Continuity Beats: {arc.get('small_canon_beats', 'Follow canon day-to-day U.A. continuity naturally.')}\n"
         f"- Canon & Outcome Rules: {div_bound_text}\n"
-        f"- Clock & Place: {cal['month']} {cal['day']} · {cal['time']} (Day {cal['day_counter']}) | {player.get('scene_location', ledger.get('location'))} | Outfit: {player.get('current_outfit')}\n"
+        f"- Clock & Place: {cur_weekday}, {cal['month']} {cal['day']} · {cal['time']}{sec_rem_str} (Day {cal['day_counter']}) | {player.get('scene_location', ledger.get('location'))} | Outfit: {player.get('current_outfit')}\n"
         f"- Physical State: Health={player.get('health_status')} | Injuries={injuries} | Stamina={stamina}% ({metrics.get('stamina_status', 'Fresh')}) | {lenses_str}\n"
         f"- Recovery Status: {rec_str}\n"
         f"- Quirk State: {quirk_stage} | Mode={player.get('sensory_mode')} | Environment={player.get('environment_noise_glare')} | Sensory Strain={strain}% | Training Mastery={mastery}% | Supersonic Slingshot={'Unlocked' if slingshot_unlocked else 'Locked (Untrained)'}\n"
@@ -2269,7 +2425,7 @@ def _build_live_constraints(state, last_user_action: str = ""):
         f"- Symmetrical Pull & Push, Magnetic Lock-On & Equalized Strike Physics: 1 Thread = 1/3 body weight (~56.7 lbs, or 1/3 g) for BOTH Pull and Push (3 Threads = 1g / ~25 mph; v proportional to sqrt(N)). Magnetic Lock-On: once Pull threads tag a spot on a target, Ben's strike tracks sudden shifts directly onto the mark (no glancing off). Equalized Pull+Push Strike (N Pull + N Push = 2N total, e.g., 6 Pull + 6 Push = 12): within safe/buffer gear limits, the equal Pull cancels backward Push recoil on Ben (zero knockback), while the target takes combined 2N impact (Pull kinetic strike + Push magnetic shockwave = 2x force) and is driven AWAY from Ben.\n"
         f"- Active Arc Threads Capabilities: {', '.join(capabilities)}\n"
         f"- Arc Metrics: Villain Points={metrics.get('villain_points', 0)}\n"
-        f"- Active Scene Ledger: NPCs Present=[{npcs}] | Threats/Goals={ledger.get('immediate_threats_or_goals', 'None')}{exam_lock}{school_schedule_note}"
+        f"- Active Scene Ledger: NPCs Present=[{npcs}] | Threats/Goals={ledger.get('immediate_threats_or_goals', 'None')}{timed_event_note}{costume_lock_note}{chrono_fog_note}{exam_lock}{school_schedule_note}"
     )
 
 
@@ -2303,9 +2459,12 @@ def _summarize_completed_arc(provider, api_key, model_name, state, prev_order: i
     auditor_model = _get_auditor_model(model_name, provider)
     recent_mem = state.get("memory_log", [])[-10:]
     notable = state.get("arc_metrics", {}).get("notable_plays", [])[-6:]
+    prev_arc_obj = get_active_arc(state, prev_order)
+    prev_outcome = calculate_arc_outcome(prev_order, state.get("arc_metrics", {}), prev_arc_obj)
     prompt = (
         f"Write a crisp 2–3 sentence permanent milestone summary for Ben Hanson's completed arc [{prev_order}] {prev_title}. "
-        "Include key outcomes, NPC bonds/promises, injuries/Quirk milestones, and any canon divergences. Output ONLY the 2–3 sentences.\n\n"
+        "Include exact key outcomes/scores, NPC bonds/promises, injuries/Quirk milestones, and any canon divergences. Output ONLY the 2–3 sentences.\n\n"
+        f"AUTHORITATIVE ARC OUTCOME: {json.dumps(prev_outcome)}\n"
         f"RECENT MEMORIES: {json.dumps(recent_mem)}\n"
         f"NOTABLE PLAYS: {json.dumps(notable)}\n"
         f"DIVERGENCES: {json.dumps(state.get('canon_divergence_log', [])[-5:])}"
@@ -2346,13 +2505,13 @@ CURRENT ARC ({arc_order} - {get_arc_profile(active_arc, arc_order)['key']}) BUCK
 FULL PYTHON ARC OUTCOME (INCLUDING HIDDEN METRICS): {json.dumps(arc_outcome_full)}
 ACTIVE ARC HIDDEN TWISTS (FOR SILENT SCORING ONLY): {active_arc.get('hidden_twists', 'None') if isinstance(active_arc, dict) else 'None'}
 ACTIVE ARC COMBAT/TRAINING INTENSITY PROFILE: {active_arc.get('combat_training_intensity', 'Moderate') if isinstance(active_arc, dict) else 'Moderate'}
-PREVIOUS PLAYER STATE: {json.dumps(_compact_player_for_llm(player))}
+PREVIOUS PLAYER STATE: {json.dumps(_compact_player_for_llm(player, gs.get("current_arc_order", 1)))}
 PREVIOUS ACTIVE SCENE LEDGER: {json.dumps(state.get('active_scene_ledger', DEFAULT_SCENE_LEDGER))}
 PREVIOUS RELATIONSHIPS: {json.dumps(state['relationships'])}
 HIDDEN D100 ROLLS THIS TURN: {json.dumps(hidden_rolls or {})}
 ARC INDEX: {json.dumps(arc_index)}
 CURRENT ARC THREADS & ACTIVE GEAR TIER: {range_cap} | Active Outfit={player.get("current_outfit", "casual")} (Safe<={_get_gear_tier_info(player.get("current_outfit", "casual"))[2]}, Buffer<={_get_gear_tier_info(player.get("current_outfit", "casual"))[3]}, Minor<={_get_gear_tier_info(player.get("current_outfit", "casual"))[4]})
-VALID OUTFITS: {json.dumps(list(player['wardrobe'].keys()))}
+VALID OUTFITS: {json.dumps(list(player['wardrobe'].keys()))} (NOTE: `hero_costume` arrives ONLY on April 8 Battle Trial day—never before April 8; `hero_costume_mk2` unlocks Aug 22)
 VALID SENSORY MODES: {json.dumps(SENSORY_MODE_OPTIONS)}
 VALID ENVIRONMENTS: {json.dumps(SENSORY_ENVIRONMENT_OPTIONS)}
 VALID ENROLLMENT STATUSES: {json.dumps(ENROLLMENT_STATUSES)}
@@ -2374,19 +2533,20 @@ RULES:
 - `medical_care_present`: Boolean (`true` if Recovery Girl, a nurse, hospital, or proper first aid/medical treatment is actively treating Ben; `false` otherwise).
 - `stamina_status`: Short label summarizing current stamina/condition (e.g., "100% (Fresh)", "75% (Winded)", "40% (Cranial Pressure)").
 - `villain_points_delta`: Integer villain points earned in this scene during practical exams/evaluations (0 if none).
-- `rescue_events_added`: For Entrance Exam rescues, list of dicts for each distinct rescue Ben performed in this scene (else null or `[]`). Each dict MUST use:
-  - `"tier"`: `"MINOR"` (minor assist/warning), `"DEFENSE"` (blocked/deflected an attack on an examinee), `"CRITICAL"` (saved examinee from major/incapacitating hit or rubble), or `"APEX"` (Zero-Pointer / life-saving intervention).
+- `rescue_events_added`: **CRITICAL SILENT SCORING FOR ENTRANCE EXAM:** Whenever Ben warns, shields, pulls, catches, clears debris for, or diverts a faux villain off another examinee in Battle Center C, you MUST record a dict in `rescue_events_added` (even though the narrative never mentions Rescue Points before March 5!). Each dict MUST use:
+  - `"tier"`: `"MINOR"` (minor assist/warning, ~4 pts), `"DEFENSE"` (blocked/deflected/diverted an attack on an examinee, ~12 pts), `"CRITICAL"` (saved examinee from major/incapacitating hit or rubble, ~22 pts), or `"APEX"` (Zero-Pointer / life-saving intervention, ~45–60 pts).
   - `"sacrifice"`: `"IN_STRIDE"` (no lost momentum), `"ABORTED_KILL"` (gave up a clean villain-bot kill to rescue), or `"ZERO_SCORE_FOCUS"` (pure rescue focus with 0 villain points).
   - `"risk"`: `"SAFE"` (no danger), `"HAZARD"` (entered active danger zone), or `"INJURY"` (took damage/strain while rescuing).
-- `rescue_points_delta`: Integer rescue points delta ONLY for non-Entrance-Exam arcs (keep `0` during Entrance Exam when using `rescue_events_added`, as Python computes the exact score automatically).
-- `arc_metrics_patch`: Optional dict updating keys in CURRENT ARC BUCKET (e.g., `{{"written_score": 84}}` in Entrance Exam/Final Exams, `{{"obstacle_race_rank": 12, "pro_hero_scout_interest": 35}}` in Sports Festival, `{{"phase1_targets_eliminated": 2, "phase2_deductions": 10}}` in Provisional License). Only include keys that changed in this scene; use `null` if unchanged.
+- `rescue_points_delta`: Integer rescue points delta for non-Entrance-Exam arcs (keep `0` during Entrance Exam when using `rescue_events_added`, as Python computes the exact score automatically).
+- `arc_metrics_patch`: Optional dict updating keys in CURRENT ARC BUCKET (e.g., **ALWAYS set `{{"written_score": <0-100>}}` when the Feb 26 Written Exam finishes**—Ben's paper Japanese & logic are solid ~72–82 unless he bombed it; `{{"obstacle_race_rank": 12, "pro_hero_scout_interest": 35}}` in Sports Festival; `{{"phase1_targets_eliminated": 2, "phase2_deductions": 10}}` in Provisional License). Only include keys that changed in this scene; use `null` if unchanged.
 - `new_divergence`: Concise 1-sentence string ONLY if Ben's direct choices, actions, or interactions actively altered an established canon event or canon character outcome (NEVER log routine Battle Center C fights, normal Integration Homeroom classes, or unprompted world drift; else `null`).
 - `notable_play`: Short 1-line summary if Ben pulled off a notable tactical play in this scene (else null).
 - `exam_results_revealed`: Boolean (`true` once U.A.'s March 5 holographic results disc has played and announced Ben's Entrance Exam scores; keep `false` prior to that scene).
 - `enrollment_status`: Update ONLY if an official U.A. admission/transfer decision occurred in this scene (`INTEGRATION_HERO`, `GENERAL_STUDIES_FALLBACK`, or `REJECTED_ALT_SCHOOL`), otherwise keep current status.
 - `is_combat_or_intense`: Boolean (`true` ONLY during active combat, Quirk sparring, high-stakes rescue action, or immediate crisis; `false` during conversation, walking, meals, lectures, or downtime).
 - `seconds_elapsed`: Exact seconds passed during this scene:
-  - For active combat/intense exchanges (`is_combat_or_intense: true`): `15–45` seconds per beat (or `600` if summarizing the full 10-minute practical exam).
+  - **STRICT TIMED EVENT CAP:** During the 10-minute Battle Center C Practical Exam (`11:30–11:40`), Written Exam (`09:00–10:30`), or any other strictly timed event, NEVER advance `seconds_elapsed` or `time_update` past the event's hard end time (`11:40` for Practical Exam, `10:30` for Written Exam) unless an explicit outside emergency interrupted the timer.
+  - For active combat/intense exchanges (`is_combat_or_intense: true`): `15–45` seconds per beat (or exact remaining seconds to `11:40` / `600` if finishing/summarizing the 10-minute practical exam).
   - For normal dialogue, school classes, meals, or travel (`is_combat_or_intense: false`): `120–300` seconds (2–5 minutes per turn so time moves steadily forward, or `3600`/`5400` for full periods/written exams).
   - Set `time_update` for multi-day/timeskip jumps OR when transitioning between Entrance Exam blocks (08:30 Gate Check-In -> 09:00 Written Exam -> 10:45 Present Mic Briefing -> 11:30 Battle Center C Practical Exam).
 - `time_update` & `arc_order` (CRITICAL FOR GAP-FILLING & ARC TRANSITIONS across all 38 lorebook entries):
@@ -2526,7 +2686,7 @@ def generate_reply(provider, api_key, model_name, slot_name, state, continue_sce
         st.session_state.pending_roll_directive = None
 
     if continue_scene:
-        last_user_action = "[Ben takes no new action and lets the moment play out. Resolve any incoming attacks, NPC actions, or ongoing events immediately—do NOT freeze time or wait for Ben to react.]"
+        last_user_action = "[Ben takes no new action and lets the moment play out. Resolve any incoming attacks, NPC actions, timer ticks, or environmental shifts IMMEDIATELY—advance the situation decisively so the scene never stalls or freezes.]"
         if roll_directive:
             last_user_action += f"\n\n{roll_directive}"
         convo.append({"role": "user", "content": last_user_action})
@@ -2553,7 +2713,7 @@ def generate_reply(provider, api_key, model_name, slot_name, state, continue_sce
     static_narrator_prompt = """
 You are the Narrator / Game Master for an interactive My Hero Academia RPG.
 Write ONLY the immersive story scene—no JSON, stat blocks, or out-of-character notes. Match pacing and length to the moment:
-- **Steady Time Progression & Natural Interruptions:** In normal conversation, school, or travel, each response covers **2–5 minutes** of real in-world flow—write slightly fuller, natural beats (4–6 paragraphs with organic dialogue) so time moves steadily forward instead of freezing on 10-second micro-lines. In active combat or intense crises, keep pacing tight (**15–45 seconds** per exchange, 2–4 crisp paragraphs). Whenever the clock reaches a natural boundary or canon trigger (a class bell ending, lunch wrapping, an exam buzzer, or canon reinforcements like All Might arriving at the U.S.J.), **let that event interrupt the scene organically** rather than stalling.
+- **Steady Time Progression, Anti-Stalemate & Natural Interruptions:** In normal conversation, school, or travel, each response covers **2–5 minutes** of real in-world flow—write slightly fuller, natural beats (4–6 paragraphs with organic dialogue) so time moves steadily forward instead of freezing on 10-second micro-lines. In active combat or intense crises, keep pacing tight (**15–45 seconds** per exchange, 2–4 crisp paragraphs). **NEVER stall in a repetitive stalemate:** if a fight, standoff, or conversation loops without resolution, escalate decisively (an opponent commits to a riskier attack, a flanking hazard/timer beat hits, or an NPC forces a concrete choice). Whenever the clock reaches a natural boundary or canon trigger (a class bell ending, lunch wrapping, an exam buzzer, or canon reinforcements like All Might arriving at the U.S.J.), **let that event interrupt the scene organically** rather than stalling.
 
 GM EXECUTION RULES (CRITICAL):
 1. **Neutral Referee (No Bias For or Against):** Never rig situations in Ben's favor out of narrative mercy, and never artificially punish him just to force a failure. Judge every action objectively based on physics, Quirk mechanics, stamina/sensory strain limits, and NPC intelligence.
@@ -2614,7 +2774,7 @@ STRICT CHARACTER & QUIRK RULES FOR BENJAMIN "BEN" HANSON (SANCTUS):
     - **Omnidirectional Collapse & Repulsion Blast:** Dispersing up to `~200` threads across the surrounding environment in one sequence—pulling unbraced targets and debris inward toward a suspended center point before inverting polarity into a simultaneous multi-thread Push that catches everything in a protective buffer and blasts it outward in a 360-degree concussive shockwave.
   - **Combat Style (Unarmed):** Off his threads, zero superhuman physical attributes. Unarmed martial arts (left-handed parries, joint deflections, anatomical counters), spatial trajectory intuition, and momentum control.
   - **Hero Costumes & Support Gear (Sanctus):**
-    - **Mark I (`hero_costume` — Starter / Safe 10–15 Threads):** Fitted dark charcoal & forest-green Templar/Assassin tunic (Ezio silhouette, split coat-tails, bold crimson Templar/Jerusalem cross front & back) with microscopic conductive weave, deep hood + lower-face breather mask (upper face/eyes exposed), articulated knight gauntlets (exposed conductive fingertips), and heavy-duty shock-absorbing steel-toed conductive boots.
+    - **Mark I (`hero_costume` — Arrives April 8, Battle Trial Day / Safe 10–15 Threads):** Fitted dark charcoal & forest-green Templar/Assassin tunic (Ezio silhouette, split coat-tails, bold crimson Templar/Jerusalem cross front & back) with microscopic conductive weave, deep hood + lower-face breather mask (upper face/eyes exposed), articulated knight gauntlets (exposed conductive fingertips), and heavy-duty shock-absorbing steel-toed conductive boots.
     - **Mark II (`hero_costume_mk2` — Upgraded / Safe 25–30 Threads):** Sleeker Assassin's Creed silhouette with cleaner tailored lines, bold crimson Jerusalem cross front & back plus matching **Benedictine crosses on each shoulder**, advanced MHA support-course shock-absorbing materials/load distribution (doubling safe single-action G-load to 25–30 threads), sleeker form-fitted gauntlets, and low-profile shock-absorbing steel-toed boots.
 3. **Psyche, Speech, Humor & Conflict Matrix:**
   - **Temperament & Big Five ("Old Soul" Melancholic-Phlegmatic):** Grounded, unhurried, stoic, calm and gentle on the outside with rigid internal moral convictions (Moderate-High Openness, High Conscientiousness, Low-Moderate Extraversion, High Agreeableness, Low-Moderate Neuroticism). Slow-burn introvert who observes first and warms gradually.
@@ -2650,7 +2810,7 @@ STRICT CHARACTER & QUIRK RULES FOR BENJAMIN "BEN" HANSON (SANCTUS):
         safe_metrics.pop("rescue_events", None)
 
     dynamic_context_prompt = f"""
-PLAYER PROFILE & STATE: {json.dumps(_compact_player_for_llm(player))}
+PLAYER PROFILE & STATE: {json.dumps(_compact_player_for_llm(player, gs.get("current_arc_order", 1)))}
 GAME STATE & ARC METRICS: {json.dumps({"game_state": gs, "arc_metrics": safe_metrics})}
 RELATIONSHIPS: {json.dumps(state['relationships'])}
 ARC MILESTONE SUMMARIES: {json.dumps(state.get('arc_summaries', []))}
@@ -2745,22 +2905,37 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
             if isinstance(audit.get("injuries_update"), list):
                 player["injuries"] = [str(x) for x in audit["injuries_update"]]
 
+            # Capture active timed event before advancing clock so Python can hard-clamp end times (e.g. 11:40 SHARP)
+            _pre_timed_ev = _get_active_timed_event(state)
+
             # Compute elapsed time first so duration-based recovery scales accurately
             if skip_override:
                 elapsed_secs = 0
             elif isinstance(audit.get("time_update"), dict):
                 tu = audit["time_update"]
-                old_day = int(player["calendar"].get("day_counter", 1))
-                m_val = tu.get("month", player["calendar"]["month"])
+                old_month = str(player["calendar"].get("month", "February"))
+                old_day_num = int(player["calendar"].get("day", 26))
+                old_day_cnt = int(player["calendar"].get("day_counter", 1))
+                old_arc = int(gs.get("current_arc_order", 1))
+                new_arc = int(audit.get("arc_order") or old_arc)
+
+                m_val = tu.get("month", old_month)
                 if m_val in MONTHS:
                     player["calendar"]["month"] = m_val
-                d_val = _safe_int(tu.get("day"), player["calendar"]["day"])
-                player["calendar"]["day"] = max(1, min(MONTH_DAYS.get(player["calendar"]["month"], 30), d_val))
-                player["calendar"]["time"] = str(tu.get("time", player["calendar"]["time"]))
+                new_month = str(player["calendar"]["month"])
+                d_val = _safe_int(tu.get("day"), old_day_num)
+                new_day_num = max(1, min(MONTH_DAYS.get(new_month, 30), d_val))
+                player["calendar"]["day"] = new_day_num
+                player["calendar"]["time"] = _sanitize_hhmm(tu.get("time", player["calendar"]["time"]), player["calendar"]["time"])
                 player["calendar"]["seconds_remainder"] = 0
-                new_day = max(1, _safe_int(tu.get("day_counter"), old_day))
-                player["calendar"]["day_counter"] = new_day
-                day_diff = max(0, new_day - old_day)
+
+                if (new_month, new_day_num) != (old_month, old_day_num):
+                    exact_diff = _calendar_days_between(old_arc, old_month, old_day_num, new_arc, new_month, new_day_num)
+                    day_diff = exact_diff if exact_diff > 0 else max(0, _safe_int(tu.get("day_counter"), old_day_cnt) - old_day_cnt)
+                    player["calendar"]["day_counter"] = old_day_cnt + day_diff
+                else:
+                    day_diff = 0
+                    player["calendar"]["day_counter"] = old_day_cnt
                 elapsed_secs = max(60, day_diff * 86400) if day_diff > 0 else max(0, _safe_int(audit.get("seconds_elapsed"), 3600))
             else:
                 is_combat = bool(audit.get("is_combat_or_intense", False))
@@ -2772,6 +2947,8 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                 else:
                     elapsed_secs = min_secs
                 _advance_calendar_seconds(player["calendar"], elapsed_secs)
+
+            _enforce_timed_event_clock(_pre_timed_ev, state, narrative=narrative, user_action=last_user_action)
 
             # Graduated Per-Action G-Force & Gear Tier Check (Pull + Push combined per maneuver; resets on release)
             if threads_spent > 0 and player["health_status"] != "Deceased":
@@ -2803,7 +2980,7 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
                 )
 
             # 3-Stage D100 Recovery System (Severity -> Duration -> Duration-Scaled Amount Recovered)
-            is_recovering = bool(audit.get("is_resting_or_recovering", False)) or elapsed_secs >= 3600
+            is_recovering = bool(audit.get("is_resting_or_recovering", False)) or (elapsed_secs >= 3600 and not bool(audit.get("is_combat_or_intense", False)))
             med_care = bool(audit.get("medical_care_present", False))
             if is_recovering and player["health_status"] != "Deceased":
                 rec_res = resolve_recovery_roll(player, elapsed_minutes=elapsed_secs / 60.0, medical_care=med_care)
@@ -2831,31 +3008,57 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
             if vp_delta != 0:
                 metrics["villain_points"] = max(0, metrics.get("villain_points", 0) + vp_delta)
 
+            tier_alias = {
+                "MINOR": "MINOR", "ASSIST": "MINOR", "WARNING": "MINOR", "LOW": "MINOR",
+                "DEFENSE": "DEFENSE", "DEFEND": "DEFENSE", "BLOCK": "DEFENSE", "SHIELD": "DEFENSE", "DEFLECT": "DEFENSE", "DIVERT": "DEFENSE",
+                "CRITICAL": "CRITICAL", "MAJOR": "CRITICAL", "HIGH": "CRITICAL", "SAVE": "CRITICAL", "RESCUE": "CRITICAL", "RUBBLE": "CRITICAL",
+                "APEX": "APEX", "ZERO": "APEX", "ZERO_POINTER": "APEX", "ZERO-POINTER": "APEX", "HEROIC": "APEX", "LIFE_SAVING": "APEX",
+            }
+            sac_alias = {
+                "IN_STRIDE": "IN_STRIDE", "NONE": "IN_STRIDE",
+                "ABORTED_KILL": "ABORTED_KILL", "ABORTED": "ABORTED_KILL", "SACRIFICE": "ABORTED_KILL",
+                "ZERO_SCORE_FOCUS": "ZERO_SCORE_FOCUS", "ZERO_SCORE": "ZERO_SCORE_FOCUS",
+            }
+            risk_alias = {
+                "SAFE": "SAFE", "NONE": "SAFE",
+                "HAZARD": "HAZARD", "DANGER": "HAZARD",
+                "INJURY": "INJURY", "INJURED": "INJURY", "HURT": "INJURY",
+            }
             new_rescue_events = audit.get("rescue_events_added")
+            added_any_rescue = False
             if isinstance(new_rescue_events, list) and new_rescue_events:
                 r_events = metrics.setdefault("rescue_events", [])
                 for ev in new_rescue_events:
-                    if isinstance(ev, dict) and str(ev.get("tier", "")).upper() in BASE_POINTS:
-                        r_events.append({
-                            "tier": str(ev.get("tier")).upper(),
-                            "sacrifice": str(ev.get("sacrifice", "IN_STRIDE")).upper(),
-                            "risk": str(ev.get("risk", "SAFE")).upper(),
-                        })
+                    if isinstance(ev, dict):
+                        norm_tier = tier_alias.get(str(ev.get("tier", "")).strip().upper(), "")
+                        if norm_tier in BASE_POINTS:
+                            norm_sac = sac_alias.get(str(ev.get("sacrifice", "IN_STRIDE")).strip().upper(), "IN_STRIDE")
+                            norm_risk = risk_alias.get(str(ev.get("risk", "SAFE")).strip().upper(), "SAFE")
+                            r_events.append({"tier": norm_tier, "sacrifice": norm_sac, "risk": norm_risk})
+                            added_any_rescue = True
 
-            if is_entrance_exam_arc(state) and metrics.get("rescue_events"):
-                metrics["rescue_points"] = calculate_rescue_points(
-                    metrics["rescue_events"], metrics.get("villain_points", 0)
-                )
-            else:
-                rp_delta = _safe_int(audit.get("rescue_points_delta", 0))
-                if rp_delta != 0:
+            rp_delta = _safe_int(audit.get("rescue_points_delta", 0))
+            if is_entrance_exam_arc(state):
+                # Fallback: if auditor reported rescue_points_delta without rescue_events_added, convert so points are never lost
+                if rp_delta > 0 and not added_any_rescue:
+                    synth_tier = "APEX" if rp_delta >= 40 else "CRITICAL" if rp_delta >= 18 else "DEFENSE" if rp_delta >= 8 else "MINOR"
+                    metrics.setdefault("rescue_events", []).append({"tier": synth_tier, "sacrifice": "IN_STRIDE", "risk": "HAZARD" if rp_delta >= 18 else "SAFE"})
+                if metrics.get("rescue_events"):
+                    metrics["rescue_points"] = calculate_rescue_points(
+                        metrics["rescue_events"], metrics.get("villain_points", 0)
+                    )
+                elif rp_delta != 0:
                     metrics["rescue_points"] = max(0, metrics.get("rescue_points", 0) + rp_delta)
+            elif rp_delta != 0:
+                metrics["rescue_points"] = max(0, metrics.get("rescue_points", 0) + rp_delta)
 
             if isinstance(audit.get("arc_metrics_patch"), dict):
                 cur_arc_order = int(gs.get("current_arc_order", 1))
                 cur_bucket = get_arc_score_bucket(metrics, cur_arc_order, get_active_arc(state, cur_arc_order))
                 for mk, mv in audit["arc_metrics_patch"].items():
-                    if mk in cur_bucket:
+                    if mk == "villain_points" and vp_delta == 0:
+                        metrics["villain_points"] = max(0, _safe_int(mv, metrics.get("villain_points", 0)))
+                    elif mk in cur_bucket:
                         cur_bucket[mk] = mv
 
             if audit.get("notable_play"):
@@ -2960,8 +3163,10 @@ ACTIVE CHARACTER VOICES IN SCENE: {json.dumps(filtered_voices)}
         assistant_turns = sum(1 for m in st.session_state.messages if m["role"] == "assistant")
         quicksave_tag = " · `Auto Quick-Saved`" if (assistant_turns > 0 and assistant_turns % 10 == 0) else ""
 
+        _rec_wd = _get_academic_weekday(int(gs.get('current_arc_order', 1)), cal['month'], int(cal['day']))
+        _rec_sec = f":{int(cal.get('seconds_remainder', 0)):02d}" if int(cal.get('seconds_remainder', 0)) > 0 else ""
         receipt = (
-            f"\n\n---\n*`{cal['month']} {cal['day']} · {cal['time']} (Day {cal['day_counter']})` | "
+            f"\n\n---\n*`{_rec_wd}, {cal['month']} {cal['day']} · {cal['time']}{_rec_sec} (Day {cal['day_counter']})` | "
             f"`{player['scene_location']}` | `{player['health_status']}` | Outfit: `{player['current_outfit']}` | "
             f"Status: `{gs['enrollment_status']}` | Mode: `{player['sensory_mode']}` · "
             f"Stamina `{player['stamina']}%` · Sensory Strain `{player['sensory_strain']}%`{mastery_str}{pts_str}{quicksave_tag}*"
